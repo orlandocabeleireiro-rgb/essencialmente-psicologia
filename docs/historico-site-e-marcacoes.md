@@ -68,6 +68,8 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
 **Preços (17/12):** a pedido, o site deixou de mostrar preços (serviços, pacotes, SOS, páginas de nicho). Os valores aparecem **só na app de marcações**; no site há botões "Ver valores e horários" para marcacoes.essencialmentepsi.com.
 
+**Consulta SOS e WhatsApp marcáveis (17/12):** no site, a secção SOS tem agora "Marcar consulta SOS" → `marcacoes.essencialmentepsi.com/?servico=sos` (já não há botões de ligar/WhatsApp nessa secção). Nos serviços entrou "Aconselhamento via WhatsApp" → `?servico=whatsapp`. Na app, ambos são serviços fixos no código (SOS 60 € · R$ 360; WhatsApp 30 € · R$ 180, 50 min, por mensagem ou áudio) que usam a mesma agenda; o `tipo` gravado é "Consulta SOS" ou "Aconselhamento via WhatsApp". O link `?servico=` (sos, whatsapp, primeira) abre a marcação já no passo 2.
+
 **Outras alterações no WordPress:**
 - Página inicial corrigida (dava 404 porque "página estática" não tinha página escolhida).
 - 1.746 comentários de spam movidos para o lixo; comentários e pingbacks desligados em todo o site.
