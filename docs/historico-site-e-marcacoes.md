@@ -62,6 +62,8 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
 **Instagram e números (17/12):** o ícone do Instagram no cabeçalho foi retirado a pedido; ficou o link "@essencialmente.psi" na apresentação e no rodapé. Bloco `<!--em-ig--> … <!--/em-ig-->` no início de cada página com `format-detection: telephone=no` e CSS que anula os links automáticos do telemóvel (`a[x-apple-data-detectors]`), para o CRP 21/00803 e a OPP aparecerem só como texto. `.em-site{overflow-x:clip}` evita deslocamento lateral no telemóvel.
 
+**Botão SOS no cabeçalho (17/12):** pílula terracota `#B5523C` com ponto a pulsar, ao lado de "Marcar consulta", em todas as páginas (bloco `<!--em-sos--> … <!--/em-sos-->`). Leva à secção `#sos` da página inicial. No telemóvel os botões encurtam para "SOS" e "Marcar".
+
 **Outras alterações no WordPress:**
 - Página inicial corrigida (dava 404 porque "página estática" não tinha página escolhida).
 - 1.746 comentários de spam movidos para o lixo; comentários e pingbacks desligados em todo o site.
