@@ -7,137 +7,95 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2d4327">
+<meta name="theme-color" content="#1E4D4E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --forest:#2d4327;
-    --sage:#7a9b5c;
-    --teal-text:#2f4f4a;
-    --sage-text:#7a9b8a;
-    --sage-light:#eef1e7;
-    --cream:#faf8f3;
-    --ink:#2b2b26;
-    --sage-deep:#2d4327;
+    --forest:#1E4D4E;
+    --forest-dark:#163B3C;
+    --sage:#5F806A;
+    --teal-text:#1E4D4E;
+    --sage-text:#5F806A;
+    --sage-light:#E4EBE3;
+    --cream:#F7F5F0;
+    --ink:#1D2B2B;
+    --muted:#4E5C5A;
+    --line:#D8D4C9;
+    --sage-deep:#1E4D4E;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    font-family:'Inter', sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    line-height:1.6;
+  body{ font-family:'DM Sans', system-ui, sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased; }
+  .serif, h1, h2{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; letter-spacing:-0.01em; }
+  header{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 6vw; background:rgba(247,245,240,.92); position:sticky; top:0; z-index:10; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid #E3E0D7; }
+  .brand{ display:flex; align-items:center; }
+  .brand img{ height:60px; width:auto; display:block; }
+  .back{ font-size:15px; font-weight:500; color:var(--ink); text-decoration:none; }
+  .back:hover{ color:var(--forest); }
+  .eyebrow{ font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--forest); margin-bottom:16px; }
+  .hero{ padding:72px 6vw 24px; max-width:1280px; margin:0 auto; }
+  .hero h1{ font-size:clamp(2.6rem, 5vw, 4.2rem); line-height:1.05; color:var(--ink); max-width:16ch; }
+  .hero h1 em{ color:var(--forest); }
+  .hero p{ margin-top:20px; max-width:46ch; color:var(--muted); font-size:1.1rem; }
+  .hero-actions{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-actions a{ text-decoration:none; display:inline-flex; align-items:center; min-height:48px; padding:0 26px; border-radius:999px; font-size:15px; font-weight:600; transition:transform .3s ease, opacity .2s; }
+  .hero-actions a:hover{ transform:translateY(-2px); }
+  .primary{ background:var(--forest); color:#fff; }
+  .secondary{ border:1.5px solid var(--forest); color:var(--forest); }
+  section.tipos{ padding:40px 6vw 96px; max-width:1280px; margin:0 auto; }
+  section.tipos h2{ font-size:2.6rem; color:var(--ink); margin-bottom:24px; }
+  #marcacao-box{ background:#fff!important; border:1px solid #E3E0D7!important; border-radius:20px!important; padding:32px!important; max-width:560px!important; box-shadow:0 18px 40px rgba(29,43,43,.06); }
+  #marcacao-box input, #marcacao-box select, #marcacao-box textarea{ font-family:inherit!important; font-size:16px!important; color:var(--ink); background:#fff; border:1px solid var(--line)!important; border-radius:12px!important; padding:13px 14px!important; transition:border-color .2s, box-shadow .2s; }
+  #marcacao-box input:focus, #marcacao-box select:focus, #marcacao-box textarea:focus{ outline:none; border-color:var(--forest)!important; box-shadow:0 0 0 3px rgba(30,77,78,.15); }
+  #btn-marcar, #btn-pedir-espera{ font-family:inherit!important; background:var(--forest)!important; color:#fff!important; border-radius:999px!important; min-height:50px; font-size:15px!important; font-weight:600; transition:background .2s, transform .2s; }
+  #btn-marcar:hover, #btn-pedir-espera:hover{ background:var(--forest-dark)!important; transform:translateY(-1px); }
+  #btn-mostrar-espera{ font-family:inherit!important; color:var(--forest)!important; }
+  .card{ background:#fff; border:1px solid #E3E0D7; border-radius:20px; padding:28px; }
+  .card h3{ font-size:1.05rem; margin-bottom:8px; color:var(--forest); }
+  .card p{ font-size:0.95rem; color:var(--muted); }
+  .help{ margin-top:20px; font-size:15px; color:var(--muted); max-width:560px; }
+  .help a{ color:var(--forest); font-weight:600; }
+  footer{ background:var(--ink); color:#D7E1D9; padding:56px 6vw 40px; font-size:15px; }
+  footer .row{ max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; }
+  footer a{ color:#D7E1D9; }
+  footer .small{ max-width:1280px; margin:32px auto 0; padding-top:20px; border-top:1px solid #34474A; font-size:13px; color:#A9B8AE; }
+  .logo-chip{ display:inline-block; background:var(--cream); border-radius:14px; padding:8px 12px; }
+  .logo-chip img{ height:44px; width:auto; display:block; }
+  .layout{ max-width:1280px; margin:0 auto; }
+  @media (min-width:980px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px); gap:64px; align-items:start; padding:72px 6vw 96px; }
+    .layout .hero{ padding:24px 0 0; position:sticky; top:130px; }
+    .layout section.tipos{ padding:0; }
+    .layout .hero-actions .primary{ display:none; }
   }
-  header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:24px 6vw;
-    background:var(--cream);
-  }
-  .brand{ display:flex; align-items:center; gap:14px; }
-  .brand span{
-    font-family:'Fraunces', serif;
-    font-size:3.4rem;
-    font-weight:500;
-    color:var(--teal-text);
-    letter-spacing:0.01em;
-  }
-  .hero{
-    display:grid;
-    grid-template-columns:1fr;
-    align-items:center;
-    gap:40px;
-    padding:6vw;
-  }
-  .hero h1{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:clamp(2.2rem, 4vw, 3.4rem);
-    color:var(--sage-deep);
-    max-width:14ch;
-    line-height:1.15;
-  }
-  .hero p{
-    margin-top:20px;
-    max-width:42ch;
-    color:#4a4a42;
-    font-size:1.05rem;
-  }
-  .hero-actions{ margin-top:32px; display:flex; gap:16px; }
-  .hero-actions a{
-    text-decoration:none;
-    padding:13px 26px;
-    border-radius:6px;
-    font-size:0.95rem;
-  }
-  .primary{ background:var(--sage-deep); color:var(--cream); }
-  .secondary{ border:1px solid var(--sage-deep); color:var(--sage-deep); }
-  section.tipos{ padding:4vw 6vw; }
-  section.tipos h2{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:1.8rem;
-    color:var(--sage-deep);
-    margin-bottom:28px;
-  }
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
-    gap:20px;
-  }
-  .card{
-    background:#fff;
-    border:1px solid #e7e3d9;
-    border-radius:10px;
-    padding:26px;
-  }
-  .card h3{ font-size:1.05rem; margin-bottom:8px; color:var(--sage-deep); }
-  .card p{ font-size:0.9rem; color:#5c5c52; }
-  footer{
-    padding:5vw 6vw;
-    background:var(--sage-deep);
-    color:var(--sage-light);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:16px;
-    margin-top:4vw;
-  }
-  footer a{ color:var(--sage-light); }
-  @media (max-width:760px){
-    header{ flex-wrap:wrap; gap:12px; }
-    .brand img{ width:56px; height:56px; }
-    .brand span{ font-size:1.8rem; }
-  }
-  @media (max-width:400px){
-    .brand span{ font-size:1.5rem; }
-  }
+  @media (max-width:760px){ .brand img{ height:44px; } .back{ font-size:14px; } .hero{ padding-top:48px; } #marcacao-box{ padding:22px!important; } }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none!important; } }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <img src="logo.png" alt="Essencialmente" width="80" height="80" style="border-radius:50%;">
-    <span>Essencial<em style="font-style:normal; color:var(--sage-text);">Mente</em></span>
-  </div>
+  <a class="brand" href="https://essencialmentepsi.com/" aria-label="EssencialMente — voltar ao site">
+    <img src="https://essencialmentepsi.com/wp-content/uploads/2023/11/Copia-de-Copia-de-Copy-of-Vermelho-Livro-Explosao-de-Cor-Divertida-Logotipo-Para-Educacao-2-e1790966569403.png" alt="EssencialMente — Psicologia Online" width="1242" height="320">
+  </a>
+  <a class="back" href="https://essencialmentepsi.com/">← Voltar ao site</a>
 </header>
 
+<main class="layout">
 <section class="hero">
   <div>
-    <h1>Espaço para pensar, sentir e crescer</h1>
-    <p>Consultas de psicologia online, com uma equipa de psicólogos disponível para te acompanhar onde quer que estejas.</p>
+    <p class="eyebrow">Marcação online</p>
+    <h1>Marque a sua consulta <em>em poucos minutos.</em></h1>
+    <p>Consultas de psicologia online para Portugal e Brasil. Escolha o tipo de consulta e o horário que lhe for mais conveniente.</p>
     <div class="hero-actions">
       <a href="#marcar" class="primary">Marcar consulta</a>
-      <a href="https://essencialmentepsi.com" class="secondary" target="_blank" rel="noopener">Ver tipos de consulta</a>
+      <a href="https://essencialmentepsi.com/#servicos" class="secondary">Ver serviços e valores</a>
     </div>
   </div>
 </section>
 
 <section class="tipos" id="marcar">
-  <h2>Marcar consulta</h2>
+  <h2 class="serif">Marcar consulta</h2>
   <div id="marcacao-box" style="max-width:480px; background:#fff; border:1px solid #e7e3d9; border-radius:10px; padding:28px;">
     <div style="display:flex; flex-direction:column; gap:14px;">
       <input type="text" id="m-nome" placeholder="Nome" style="padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
@@ -159,7 +117,7 @@
         </select>
         <p style="font-size:0.8rem; color:#888; margin-top:6px;">O psicólogo será atribuído pela nossa equipa após a marcação.</p>
 
-        <button type="button" id="btn-mostrar-espera" style="background:none; border:none; color:var(--forest); text-decoration:underline; font-size:0.85rem; padding:0; margin-top:10px; cursor:pointer;">Nenhum destes horários serve? Pede que te contactemos</button>
+        <button type="button" id="btn-mostrar-espera" style="background:none; border:none; color:var(--forest); text-decoration:underline; font-size:0.85rem; padding:0; margin-top:10px; cursor:pointer;">Nenhum destes horários serve? Peça-nos que o contactemos</button>
 
         <div id="bloco-lista-espera" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #e7e3d9;">
           <textarea id="m-espera-notas" placeholder="Preferências de dia/hora (opcional) — ex: de manhã, ou qualquer dia da próxima semana" style="width:100%; min-height:70px; padding:10px; border:1px solid #ccc; border-radius:6px; font-family:inherit; font-size:0.9rem; resize:vertical;"></textarea>
@@ -183,13 +141,17 @@
       <p id="msg-marcar" style="font-size:0.9rem;"></p>
     </div>
   </div>
+  <p class="help">Prefere falar connosco primeiro? <a href="https://wa.me/351918398277">WhatsApp Portugal</a> · <a href="https://wa.me/5586994324278">WhatsApp Brasil</a></p>
 </section>
+</main>
 
 <footer>
-  <span>Essencialmente — Consultas de psicologia online</span>
-  <div>
-    <a href="https://www.instagram.com/essencialmente.psi" target="_blank">Instagram</a>
+  <div class="row">
+    <div><span class="logo-chip"><img src="https://essencialmentepsi.com/wp-content/uploads/2023/11/Copia-de-Copia-de-Copy-of-Vermelho-Livro-Explosao-de-Cor-Divertida-Logotipo-Para-Educacao-2-e1790966569403.png" alt="EssencialMente — Psicologia Online" width="1242" height="320"></span>
+      <p style="margin-top:12px;color:#B9C6BD;">Psicologia · Comportamento · Vida</p></div>
+    <div><a href="https://essencialmentepsi.com/">essencialmentepsi.com</a><br><a href="mailto:contato@essencialmentepsi.com">contato@essencialmentepsi.com</a><br><a href="https://www.instagram.com/essencialmente.psi/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
+  <p class="small">Em caso de crise ou emergência, ligue 112 (Portugal) ou 188 / 192 (Brasil).</p>
 </footer>
 
 <!-- Firebase -->
@@ -432,7 +394,7 @@
     const aberto = blocoListaEspera.style.display === "block";
     blocoListaEspera.style.display = aberto ? "none" : "block";
     btnMostrarEspera.textContent = aberto
-      ? "Nenhum destes horários serve? Pede que te contactemos"
+      ? "Nenhum destes horários serve? Peça-nos que o contactemos"
       : "Esconder";
   });
 
