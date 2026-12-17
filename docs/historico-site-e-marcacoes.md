@@ -102,3 +102,5 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 - [ ] Registo da EssencialMente na ERS (depois, acrescentar o n.º no rodapé do site).
 - [ ] SEO: instalar Yoast SEO (descrições por página) e registar o site no Google Search Console.
 - [ ] Possíveis evoluções da app: escolha de pacote na marcação, NIF para faturação, pagamento online — exigem campos novos no Firestore e atualização das regras de segurança e do admin.
+
+**E-mail de contacto (17/12):** o endereço público passou a ser **geral@essencialmentepsi.com** em todo o site (5 páginas) e no rodapé da app de marcações, em vez de contato@essencialmentepsi.com.
