@@ -62,7 +62,11 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
 **Instagram e números (17/12):** o ícone do Instagram no cabeçalho foi retirado a pedido; ficou o link "@essencialmente.psi" na apresentação e no rodapé. Bloco `<!--em-ig--> … <!--/em-ig-->` no início de cada página com `format-detection: telephone=no` e CSS que anula os links automáticos do telemóvel (`a[x-apple-data-detectors]`), para o CRP 21/00803 e a OPP aparecerem só como texto. `.em-site{overflow-x:clip}` evita deslocamento lateral no telemóvel.
 
-**Botão SOS no cabeçalho (17/12):** pílula terracota `#B5523C` com ponto a pulsar, ao lado de "Marcar consulta", em todas as páginas (bloco `<!--em-sos--> … <!--/em-sos-->`). Leva à secção `#sos` da página inicial. No telemóvel os botões encurtam para "SOS" e "Marcar".
+**Botão SOS no cabeçalho (17/12):** pílula âmbar `#E3A63B` com texto escuro e ponto a pulsar (cor escolhida para não copiar o coral da Saúde da Mente), ao lado de "Marcar consulta", em todas as páginas (bloco `<!--em-sos--> … <!--/em-sos-->`). Leva à secção `#sos` da página inicial. No telemóvel os botões encurtam para "SOS" e "Marcar".
+
+**Menu (17/12):** abaixo de 1100 px de largura, a navegação do cabeçalho é substituída por um botão "Menu" (só ícone no telemóvel) que abre um painel com os mesmos links (gerado por JS a partir de `.em-nav`).
+
+**Preços (17/12):** a pedido, o site deixou de mostrar preços (serviços, pacotes, SOS, páginas de nicho). Os valores aparecem **só na app de marcações**; no site há botões "Ver valores e horários" para marcacoes.essencialmentepsi.com.
 
 **Outras alterações no WordPress:**
 - Página inicial corrigida (dava 404 porque "página estática" não tinha página escolhida).
