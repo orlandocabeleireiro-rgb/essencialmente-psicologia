@@ -60,6 +60,8 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
 **Movimento** (bloco `<!--em-motion--> … <!--/em-motion-->` no fim de cada página): entrada do herói, aparecimento das secções com IntersectionObserver, forma orgânica animada atrás da foto, contadores 18/16, faixa de temas em loop, cabeçalho fixo translúcido ao descer, hover em cartões/botões. Tudo desligado com `prefers-reduced-motion`.
 
+**Instagram e números (17/12):** ícone do Instagram no cabeçalho de todas as páginas, link "@essencialmente.psi" na apresentação e no rodapé. Bloco `<!--em-ig--> … <!--/em-ig-->` no início de cada página com `format-detection: telephone=no` e CSS que anula os links automáticos do telemóvel (`a[x-apple-data-detectors]`), para o CRP 21/00803 e a OPP aparecerem só como texto. `.em-site{overflow-x:clip}` evita deslocamento lateral no telemóvel.
+
 **Outras alterações no WordPress:**
 - Página inicial corrigida (dava 404 porque "página estática" não tinha página escolhida).
 - 1.746 comentários de spam movidos para o lixo; comentários e pingbacks desligados em todo o site.
