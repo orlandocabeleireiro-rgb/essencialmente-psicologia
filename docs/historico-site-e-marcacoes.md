@@ -141,3 +141,11 @@ Pacotes (não aparecem na página pública; são combinados na primeira consulta
 **Tipos de consulta (17/12):** removido o tipo "Acompanhamento", porque é o mesmo que "Psicoterapia individual". Ficam: Psicoterapia individual, Orientação de carreira, Orientação a pais de adolescentes, Psicoterapia de casal, Psicoterapia breve / Triagem (mais os fixos no código: Primeira consulta, Aconselhamento via WhatsApp, Consulta SOS).
 
 **Primeira consulta = Triagem (17/12):** a "Primeira consulta" passou a ser a triagem: 30 min, 30 € · R$ 180, com o título "Primeira consulta / Triagem". O nome gravado no Firestore continua a ser "Primeira consulta" (campo `nome`; o título visível é o campo `titulo`), para não estragar o separador Triagem, a lista de espera e as consultas. Removido o tipo separado "Psicoterapia breve / Triagem".
+
+**Três áreas em vez de quatro nichos (17/12):** a secção "Áreas" da página inicial tem agora 3 eixos, cada um com uma linha "Na adolescência", e por baixo uma faixa em destaque "Adolescentes e famílias · 16 anos de experiência":
+- 01 Mudanças e recomeços: página 2631, `/mudancas-perdas-e-recomecos/` (o endereço manteve-se). Inclui a mudança de carreira, com ligação à página de orientação de carreira.
+- 02 Relacionamentos: página nova 2716, `/relacionamentos/` (casal, família, amizades, limites; formato individual, casal, orientação a pais).
+- 03 Ansiedade e emoções: página 2632, `/ansiedade-autoestima-e-relacoes/` (o endereço manteve-se; o casal passou para Relacionamentos).
+As páginas de Adolescentes (2629) e de Carreira (2630) mantêm-se: a de adolescentes aparece "em todas as áreas"; a de carreira fica dentro de Mudanças. Todas as páginas das áreas têm o bloco "Na adolescência" e os novos cartões "Outras áreas". O mu-plugin de SEO ganhou a página 2716 e novos títulos para 2631 e 2632. A indexação de `/relacionamentos/` foi pedida no Search Console.
+
+**Cabeçalho (17/12):** o menu completo só aparece a partir de 1381 px. Abaixo disso aparece o botão Menu (antes era a partir de 1100 px), porque com os botões SOS e Menu o cabeçalho partia em duas linhas nos portáteis (bloco `<!--em-sos-->`, em todas as 6 páginas).

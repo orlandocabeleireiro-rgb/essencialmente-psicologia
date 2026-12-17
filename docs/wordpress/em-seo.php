@@ -21,12 +21,16 @@ function em_seo_dados() {
             'Orientação vocacional e de carreira online: escolher um curso, mudar de área ou recomeçar a vida profissional, com o apoio de uma psicóloga.',
         ),
         2631 => array(
-            'Mudanças, Perdas e Recomeços: Psicologia Online | EssencialMente',
-            'Apoio psicológico online em mudanças de país, perdas, separações e recomeços. Consultas por videochamada em Portugal, no Brasil ou longe de casa.',
+            'Mudanças e Recomeços: Psicologia Online | EssencialMente',
+            'Apoio psicológico online em mudanças de país, luto, separações, maternidade e mudança de carreira. Para adultos e adolescentes, em Portugal e no Brasil.',
         ),
         2632 => array(
-            'Ansiedade, Autoestima e Relações: Psicologia Online | EssencialMente',
-            'Terapia cognitivo-comportamental online para ansiedade, autoestima e dificuldades nas relações. Consultas por videochamada em Portugal e no Brasil.',
+            'Ansiedade e Emoções: Terapia Online | EssencialMente',
+            'Terapia cognitivo-comportamental online para ansiedade, autoestima, autocobrança e regulação emocional. Para adultos e adolescentes, em Portugal e no Brasil.',
+        ),
+        2716 => array(
+            'Relacionamentos: Terapia Online e de Casal | EssencialMente',
+            'Terapia online para relacionamentos: casal, família, amizades, limites e padrões que se repetem. Sessões individuais, de casal ou de orientação a pais.',
         ),
     );
     $id = get_queried_object_id();
