@@ -139,3 +139,5 @@ Pacotes (não aparecem na página pública; são combinados na primeira consulta
 **Correção (17/12):** a Consulta SOS **não** é por WhatsApp. É uma consulta por videochamada, marcada na página de marcações, e os textos voltaram a dizer isso (app e site).
 
 **Tipos de consulta (17/12):** removido o tipo "Acompanhamento", porque é o mesmo que "Psicoterapia individual". Ficam: Psicoterapia individual, Orientação de carreira, Orientação a pais de adolescentes, Psicoterapia de casal, Psicoterapia breve / Triagem (mais os fixos no código: Primeira consulta, Aconselhamento via WhatsApp, Consulta SOS).
+
+**Primeira consulta = Triagem (17/12):** a "Primeira consulta" passou a ser a triagem: 30 min, 30 € · R$ 180, com o título "Primeira consulta / Triagem". O nome gravado no Firestore continua a ser "Primeira consulta" (campo `nome`; o título visível é o campo `titulo`), para não estragar o separador Triagem, a lista de espera e as consultas. Removido o tipo separado "Psicoterapia breve / Triagem".

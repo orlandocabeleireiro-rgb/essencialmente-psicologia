@@ -291,7 +291,6 @@
     { chave: /pais|parental/i, eur: "45 €", brl: "R$ 280", dur: "50 min", desc: "Apoio a pais e mães de adolescentes." },
     { chave: /adolesc/i, eur: "45 €", brl: "R$ 280", dur: "50 min", desc: "Acompanhamento para adolescentes e jovens." },
     { chave: /grupo/i, eur: "", brl: "", dur: "90 min", desc: "Ciclos de 6 a 8 encontros online." },
-    { chave: /breve|triagem/i, eur: "30 €", brl: "R$ 180", dur: "30 min", desc: "Consulta curta para uma questão pontual ou para perceber qual o acompanhamento mais indicado." },
     { chave: /./, eur: "45 €", brl: "R$ 280", dur: "50 min", desc: "Acompanhamento regular em Terapia Cognitivo-Comportamental." },
   ];
   const infoServico = (nome) => PRECOS.find(p => p.chave.test(nome));
@@ -349,13 +348,13 @@
   function cartaoServico(s, i) {
     const precoHtml = s.eur ? `<div class="price"><strong>${esc(precoPrincipal(s))}</strong><span>${esc(precoSecundario(s))}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
     return `<button class="svc${s.sos ? " sos" : ""}" data-i="${i}" type="button">
-      <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
+      <div><h3>${esc(s.titulo || s.nome)}</h3><p>${esc(s.desc)}</p>
       <div class="meta"><span>⏱ ${esc(s.dur)}</span>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div></div>
       ${precoHtml}</button>`;
   }
   function renderServico() {
     const servicos = [
-      { nome: "Primeira consulta", primeira: true, eur: "45 €", brl: "R$ 280", dur: "50 min", tag: "Recomendada para começar", desc: tx("Conversamos sobre o que a/o traz e definimos objetivos. A psicóloga é atribuída pela equipa.", "Conversamos sobre o que traz você até aqui e definimos objetivos. A psicóloga é designada pela equipe.") },
+      { nome: "Primeira consulta", titulo: "Primeira consulta / Triagem", primeira: true, eur: "30 €", brl: "R$ 180", dur: "30 min", tag: "Recomendada para começar", desc: tx("Uma conversa inicial para perceber o que a/o traz e definir o acompanhamento e a psicóloga mais indicados.", "Uma conversa inicial para entender o que traz você até aqui e definir o acompanhamento e a psicóloga mais indicados.") },
       ...S.tipos.filter(t => !/sos|whatsapp/i.test(t.nome)).map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
       { nome: "Aconselhamento via WhatsApp", whatsapp: true, eur: "25 €", brl: "R$ 150", dur: "50 min", tag: "Por mensagem ou áudio", desc: "Aconselhamento psicológico à distância, por chat ou áudio no WhatsApp, na hora marcada." },
       { nome: "Consulta SOS", sos: true, eur: "55 €", brl: "R$ 330", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição. Mostramos as vagas mais próximas, incluindo no próprio dia." },
@@ -438,7 +437,7 @@
         </div></div>` : "";
 
     ui.innerHTML = `<section class="panel">
-      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.nome)}${S.servico.eur ? " · " + esc(precoPrincipal(S.servico)) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
+      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.titulo || S.servico.nome)}${S.servico.eur ? " · " + esc(precoPrincipal(S.servico)) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
       <h1 class="serif">Escolha o dia e a hora</h1>
       <p class="lead">${S.servico.sos ? tx("Atendimento prioritário: o calendário abre na vaga mais próxima. Escolha o primeiro horário que lhe for possível.", "Atendimento prioritário: o calendário abre na vaga mais próxima. Escolha o primeiro horário possível para você.") : S.servico.whatsapp ? tx("Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp, por mensagem ou áudio.", "No horário agendado, a psicóloga entra em contato com você pelo WhatsApp, por mensagem ou áudio.") : "O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres."}</p>
       <div class="cal">
@@ -505,7 +504,7 @@
     const s = S.servico, sl = S.slot;
     ui.innerHTML = `<section class="panel">
       <div class="recap">
-        <div><span>Serviço</span><strong>${esc(s.nome)}</strong></div>
+        <div><span>Serviço</span><strong>${esc(s.titulo || s.nome)}</strong></div>
         <div><span>Psicóloga</span><strong>${s.primeira ? tx("Atribuída pela equipa", "Designada pela equipe") : esc(sl.psicologoNome)}</strong></div>
         <div><span>Data e hora</span><strong>${fmtDia(sl.vData)} · ${sl.vHora}</strong><small>Na hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? ` (${esc(notaHoraPsicologa(sl))})` : ""}</small></div>
         <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(precoPrincipal(s))} · ${esc(precoSecundario(s))}` : "A combinar"}</strong></div>
@@ -582,7 +581,7 @@
     ui.innerHTML = `<section class="panel success">
       <div class="icon">✓</div>
       <h1 class="serif">Consulta marcada</h1>
-      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. ${tx("A marcação de", "O agendamento de")} <strong>${esc(s.nome)}</strong> ${tx("ficou feita para", "foi feito para")} <strong>${fmtDia(sl.vData)}, às ${sl.vHora}</strong> (hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? `, ou seja, ${esc(notaHoraPsicologa(sl))}` : ""}).</p>
+      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. ${tx("A marcação de", "O agendamento de")} <strong>${esc(s.titulo || s.nome)}</strong> ${tx("ficou feita para", "foi feito para")} <strong>${fmtDia(sl.vData)}, às ${sl.vHora}</strong> (hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? `, ou seja, ${esc(notaHoraPsicologa(sl))}` : ""}).</p>
       <div class="pay">
         <p><strong>Próximos passos</strong></p>
         <p style="margin-top:6px">${s.whatsapp ? tx("Vamos confirmar a marcação e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp.", "Vamos confirmar o agendamento e enviar os dados de pagamento. No horário agendado, a psicóloga entra em contato com você pelo WhatsApp.") : s.sos ? tx("Vamos contactá-la/o com a maior brevidade para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato com você o mais rápido possível para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada.") : tx("Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.")}</p>
