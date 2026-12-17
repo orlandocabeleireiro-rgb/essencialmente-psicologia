@@ -126,6 +126,51 @@
       Toca numa célula: <span style="color:#888;">cinzento</span> = fechado, toca para abrir · <span style="color:#3c5a2f;">verde</span> = livre, toca para fechar · <span style="color:#8a3a3a;">laranja</span> = reservado, toca para ver detalhes/nota.
     </p>
 
+    <details id="bloco-abrir-horarios-lote" style="margin-bottom:18px; background:var(--sage-light); border-radius:8px; padding:14px 16px;">
+      <summary style="cursor:pointer; font-weight:600; color:var(--forest); font-size:0.9rem;">Abrir vários horários de uma vez</summary>
+      <div style="margin-top:14px; display:flex; flex-direction:column; gap:10px; max-width:460px;">
+        <div>
+          <label style="font-size:0.82rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:4px;">Psicólogo</label>
+          <select id="lote-psicologo" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;"></select>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <label style="font-size:0.82rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:4px;">De</label>
+            <input type="date" id="lote-data-inicio" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;">
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:0.82rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:4px;">Até</label>
+            <input type="date" id="lote-data-fim" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;">
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.82rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:6px;">Dias da semana</label>
+          <div id="lote-dias-semana" style="display:flex; flex-wrap:wrap; gap:10px;">
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="1" checked>Seg</label>
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="2" checked>Ter</label>
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="3" checked>Qua</label>
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="4" checked>Qui</label>
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="5" checked>Sex</label>
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="6">Sáb</label>
+            <label style="display:flex; align-items:center; gap:4px; font-size:0.82rem; cursor:pointer;"><input type="checkbox" value="0">Dom</label>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <label style="font-size:0.82rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:4px;">Da hora</label>
+            <select id="lote-hora-inicio" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;"></select>
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:0.82rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:4px;">Até à hora</label>
+            <select id="lote-hora-fim" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;"></select>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:#888; margin:0;">Só cria horários que ainda não existam — nunca mexe em horas já reservadas ou já abertas.</p>
+        <button id="btn-abrir-horarios-lote" style="padding:10px 16px; background:var(--forest); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:0.88rem;">Abrir horários</button>
+        <p id="msg-lote-horarios" style="font-size:0.85rem; margin:0;"></p>
+      </div>
+    </details>
+
     <div style="overflow-x:auto;">
       <div id="agenda-grid"></div>
     </div>
@@ -259,6 +304,10 @@
       <button id="btn-criar-tipo" style="padding:10px 16px; background:var(--forest); color:#fff; border:none; border-radius:6px; cursor:pointer;">Adicionar</button>
     </div>
     <p id="msg-criar-tipo" style="font-size:0.85rem; margin-bottom:10px;"></p>
+
+    <button id="btn-criar-tipos-site" style="width:100%; padding:10px; background:none; border:1px solid var(--forest); color:var(--forest); border-radius:6px; cursor:pointer; font-size:0.85rem; margin-bottom:14px;">Criar os 4 tipos do site (um clique)</button>
+    <p id="msg-criar-tipos-site" style="font-size:0.85rem; margin-bottom:14px;"></p>
+
     <div id="lista-tipos-consulta" style="display:flex; flex-direction:column; gap:6px;"></div>
   </div>
 
@@ -990,6 +1039,38 @@
     }
   });
 
+  // Cria de uma vez os 4 tipos de consulta usados no site principal (nomes
+  // que correspondem aos preços definidos em PRECOS, no index.html) — ignora
+  // os que já existirem, por isso é seguro clicar mais do que uma vez.
+  const TIPOS_DO_SITE = [
+    "Psicoterapia individual",
+    "Orientação de carreira",
+    "Orientação a pais de adolescentes",
+    "Psicoterapia de casal",
+  ];
+
+  document.getElementById("btn-criar-tipos-site").addEventListener("click", async () => {
+    const msg = document.getElementById("msg-criar-tipos-site");
+    msg.style.color = "var(--ink)";
+    msg.textContent = "A criar...";
+    try {
+      const existentes = new Set(listaTiposConsulta.map(t => t.nome));
+      const emFalta = TIPOS_DO_SITE.filter(nome => !existentes.has(nome));
+      for (const nome of emFalta) {
+        await addDoc(collection(db, "tiposConsulta"), { nome, criadoEm: serverTimestamp() });
+      }
+      await carregarListaTiposConsulta();
+      msg.style.color = "#3c6b2f";
+      msg.textContent = emFalta.length > 0
+        ? `Criados: ${emFalta.join(", ")}.`
+        : "Já estavam todos criados.";
+    } catch (err) {
+      console.error("Erro ao criar tipos do site:", err);
+      msg.style.color = "#b3452c";
+      msg.textContent = "Não foi possível criar: " + err.message;
+    }
+  });
+
   async function editarTipoConsulta(id, nomeAtual) {
     const novoNome = prompt("Novo nome para este tipo de consulta:", nomeAtual);
     if (novoNome === null) return;
@@ -1413,6 +1494,120 @@
     renderAgendaDias();
     renderAgendaGrid();
   }
+
+  // ---- Abrir vários horários de uma vez ----
+  // Poupa ter de clicar célula a célula: cria, para um psicólogo, todas as
+  // combinações de data (dentro do intervalo e dos dias da semana
+  // escolhidos) x hora (dentro do intervalo escolhido) que ainda não
+  // existam — nunca mexe num horário já aberto ou já reservado.
+
+  function preencherSelectPsicologoLote() {
+    const select = document.getElementById("lote-psicologo");
+    const psicologosAVer = temPermissao("verTodasConsultas")
+      ? listaPsicologosParaAtribuir
+      : listaPsicologosParaAtribuir.filter(p => p.id === window.meuUid);
+    select.innerHTML = psicologosAVer.map(p => `<option value="${p.id}">${escapeHtml(p.nome)}</option>`).join("");
+  }
+
+  function preencherSelectsHoraLote() {
+    const opcoes = HORAS_DIA.map(h => `<option value="${h}">${h}</option>`).join("");
+    const selectInicio = document.getElementById("lote-hora-inicio");
+    const selectFim = document.getElementById("lote-hora-fim");
+    selectInicio.innerHTML = opcoes;
+    selectFim.innerHTML = opcoes;
+    selectInicio.value = "09:00";
+    selectFim.value = "18:00";
+  }
+
+  document.getElementById("bloco-abrir-horarios-lote").addEventListener("toggle", (ev) => {
+    if (!ev.target.open) return;
+    preencherSelectPsicologoLote();
+    preencherSelectsHoraLote();
+    const inicioInput = document.getElementById("lote-data-inicio");
+    const fimInput = document.getElementById("lote-data-fim");
+    if (!inicioInput.value) {
+      const hoje = new Date();
+      const daqui4Semanas = new Date(hoje);
+      daqui4Semanas.setDate(hoje.getDate() + 28);
+      inicioInput.value = formatarDataStr(hoje);
+      fimInput.value = formatarDataStr(daqui4Semanas);
+    }
+  });
+
+  document.getElementById("btn-abrir-horarios-lote").addEventListener("click", async () => {
+    const msg = document.getElementById("msg-lote-horarios");
+    const psicologoSelect = document.getElementById("lote-psicologo");
+    const psicologoId = psicologoSelect.value;
+    const psicologoNome = psicologoSelect.selectedOptions[0]?.textContent || "";
+    const dataInicio = document.getElementById("lote-data-inicio").value;
+    const dataFim = document.getElementById("lote-data-fim").value;
+    const horaInicio = document.getElementById("lote-hora-inicio").value;
+    const horaFim = document.getElementById("lote-hora-fim").value;
+    const diasSelecionados = new Set(
+      Array.from(document.querySelectorAll('#lote-dias-semana input[type="checkbox"]:checked')).map(c => Number(c.value))
+    );
+
+    msg.style.color = "#b3452c";
+    if (!psicologoId) { msg.textContent = "Escolhe um psicólogo."; return; }
+    if (!dataInicio || !dataFim || dataInicio > dataFim) { msg.textContent = "Confirma as datas — \"De\" tem de ser antes ou igual a \"Até\"."; return; }
+    if (!horaInicio || !horaFim || horaInicio > horaFim) { msg.textContent = "Confirma as horas — \"Da hora\" tem de ser antes ou igual a \"Até à hora\"."; return; }
+    if (diasSelecionados.size === 0) { msg.textContent = "Escolhe pelo menos um dia da semana."; return; }
+
+    const horasEscolhidas = HORAS_DIA.filter(h => h >= horaInicio && h <= horaFim);
+    const datasEscolhidas = [];
+    const cursor = new Date(dataInicio + "T00:00:00");
+    const fimDate = new Date(dataFim + "T00:00:00");
+    while (cursor <= fimDate) {
+      if (diasSelecionados.has(cursor.getDay())) datasEscolhidas.push(formatarDataStr(cursor));
+      cursor.setDate(cursor.getDate() + 1);
+      if (datasEscolhidas.length > 400) break; // limite de segurança
+    }
+
+    const totalCandidatos = datasEscolhidas.length * horasEscolhidas.length;
+    if (totalCandidatos === 0) {
+      msg.textContent = "Não há nenhuma combinação de data/hora com estas opções.";
+      return;
+    }
+    if (totalCandidatos > 3000) {
+      msg.textContent = `Isso seriam ${totalCandidatos} horários — reduz o intervalo de datas ou de horas antes de tentar outra vez.`;
+      return;
+    }
+
+    msg.style.color = "var(--ink)";
+    msg.textContent = `A verificar e a abrir horários (até ${totalCandidatos})...`;
+
+    let criados = 0;
+    let jaExistiam = 0;
+    try {
+      for (const dataStr of datasEscolhidas) {
+        for (const hora of horasEscolhidas) {
+          const slotId = `${psicologoId}_${dataStr}_${hora}`;
+          const slotRef = doc(db, "disponibilidade", slotId);
+          const slotSnap = await getDoc(slotRef);
+          if (slotSnap.exists()) {
+            jaExistiam++;
+            continue;
+          }
+          await setDoc(slotRef, {
+            psicologoId,
+            psicologoNome,
+            data: dataStr,
+            hora,
+            reservado: false,
+            consultaId: "",
+          });
+          criados++;
+        }
+      }
+      msg.style.color = "#3c6b2f";
+      msg.textContent = `${criados} horário(s) aberto(s). ${jaExistiam} já existiam (não foram alterados).`;
+      renderAgendaGrid();
+    } catch (err) {
+      console.error("Erro ao abrir horários em lote:", err);
+      msg.style.color = "#b3452c";
+      msg.textContent = `Parou com um erro depois de abrir ${criados}: ${err.message}`;
+    }
+  });
 
   // Liberta o slot de disponibilidade antigo (psicologoId/data/hora), mas só
   // se ele ainda pertencer a esta consulta — evita libertar por engano um
