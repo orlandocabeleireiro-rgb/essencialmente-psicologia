@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Essencialmente | Consultas de Psicologia Online</title>
+<title>EssencialMente | Marcar consulta de psicologia online</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
@@ -12,64 +12,122 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --forest:#1E4D4E;
-    --forest-dark:#163B3C;
-    --sage:#5F806A;
-    --teal-text:#1E4D4E;
-    --sage-text:#5F806A;
-    --sage-light:#E4EBE3;
-    --cream:#F7F5F0;
-    --ink:#1D2B2B;
-    --muted:#4E5C5A;
-    --line:#D8D4C9;
-    --sage-deep:#1E4D4E;
+    --forest:#1E4D4E; --forest-dark:#163B3C; --sage:#5F806A; --sage-light:#E4EBE3; --sage-soft:#F0F4EF;
+    --cream:#F7F5F0; --ink:#1D2B2B; --muted:#4E5C5A; --line:#D8D4C9; --card-line:#E3E0D7; --error:#A33A22; --ok:#2F5D3A;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{ font-family:'DM Sans', system-ui, sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased; }
-  .serif, h1, h2{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; letter-spacing:-0.01em; }
-  header{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 6vw; background:rgba(247,245,240,.92); position:sticky; top:0; z-index:10; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid #E3E0D7; }
-  .brand{ display:flex; align-items:center; }
-  .brand img{ height:60px; width:auto; display:block; }
+  body{ font-family:'DM Sans', system-ui, sans-serif; background:var(--cream); color:var(--ink); line-height:1.55; font-size:16px; -webkit-font-smoothing:antialiased; }
+  button{ font-family:inherit; }
+  .serif{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; letter-spacing:-0.01em; }
+  a{ color:var(--forest); }
+
+  header{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 5vw; background:#fff; border-bottom:1px solid var(--card-line); position:sticky; top:0; z-index:20; }
+  .brand img{ height:52px; width:auto; display:block; }
   .back{ font-size:15px; font-weight:500; color:var(--ink); text-decoration:none; }
-  .back:hover{ color:var(--forest); }
-  .eyebrow{ font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--forest); margin-bottom:16px; }
-  .hero{ padding:72px 6vw 24px; max-width:1280px; margin:0 auto; }
-  .hero h1{ font-size:clamp(2.6rem, 5vw, 4.2rem); line-height:1.05; color:var(--ink); max-width:16ch; }
-  .hero h1 em{ color:var(--forest); }
-  .hero p{ margin-top:20px; max-width:46ch; color:var(--muted); font-size:1.1rem; }
-  .hero-actions{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
-  .hero-actions a{ text-decoration:none; display:inline-flex; align-items:center; min-height:48px; padding:0 26px; border-radius:999px; font-size:15px; font-weight:600; transition:transform .3s ease, opacity .2s; }
-  .hero-actions a:hover{ transform:translateY(-2px); }
-  .primary{ background:var(--forest); color:#fff; }
-  .secondary{ border:1.5px solid var(--forest); color:var(--forest); }
-  section.tipos{ padding:40px 6vw 96px; max-width:1280px; margin:0 auto; }
-  section.tipos h2{ font-size:2.6rem; color:var(--ink); margin-bottom:24px; }
-  #marcacao-box{ background:#fff!important; border:1px solid #E3E0D7!important; border-radius:20px!important; padding:32px!important; max-width:560px!important; box-shadow:0 18px 40px rgba(29,43,43,.06); }
-  #marcacao-box input, #marcacao-box select, #marcacao-box textarea{ font-family:inherit!important; font-size:16px!important; color:var(--ink); background:#fff; border:1px solid var(--line)!important; border-radius:12px!important; padding:13px 14px!important; transition:border-color .2s, box-shadow .2s; }
-  #marcacao-box input:focus, #marcacao-box select:focus, #marcacao-box textarea:focus{ outline:none; border-color:var(--forest)!important; box-shadow:0 0 0 3px rgba(30,77,78,.15); }
-  #btn-marcar, #btn-pedir-espera{ font-family:inherit!important; background:var(--forest)!important; color:#fff!important; border-radius:999px!important; min-height:50px; font-size:15px!important; font-weight:600; transition:background .2s, transform .2s; }
-  #btn-marcar:hover, #btn-pedir-espera:hover{ background:var(--forest-dark)!important; transform:translateY(-1px); }
-  #btn-mostrar-espera{ font-family:inherit!important; color:var(--forest)!important; }
-  .card{ background:#fff; border:1px solid #E3E0D7; border-radius:20px; padding:28px; }
-  .card h3{ font-size:1.05rem; margin-bottom:8px; color:var(--forest); }
-  .card p{ font-size:0.95rem; color:var(--muted); }
-  .help{ margin-top:20px; font-size:15px; color:var(--muted); max-width:560px; }
-  .help a{ color:var(--forest); font-weight:600; }
-  footer{ background:var(--ink); color:#D7E1D9; padding:56px 6vw 40px; font-size:15px; }
-  footer .row{ max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; }
+
+  .steps{ background:#fff; border-bottom:1px solid var(--card-line); padding:20px 5vw 18px; }
+  .steps ol{ list-style:none; display:flex; justify-content:center; gap:8px; max-width:760px; margin:0 auto; }
+  .steps li{ flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; position:relative; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#9AA5A2; text-align:center; }
+  .steps li:not(:last-child)::after{ content:""; position:absolute; top:17px; left:calc(50% + 24px); right:calc(-50% + 24px); height:2px; background:var(--card-line); }
+  .steps li.done:not(:last-child)::after{ background:var(--sage); }
+  .steps .dot{ width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--card-line); color:#9AA5A2; font-size:15px; letter-spacing:0; transition:all .3s; }
+  .steps li.active{ color:var(--forest); }
+  .steps li.active .dot{ background:var(--forest); border-color:var(--forest); color:#fff; box-shadow:0 0 0 5px rgba(30,77,78,.12); }
+  .steps li.done{ color:var(--sage); }
+  .steps li.done .dot{ background:var(--sage-light); border-color:var(--sage); color:var(--forest); }
+
+  main{ max-width:820px; margin:0 auto; padding:36px 5vw 80px; }
+  .panel{ background:#fff; border:1px solid var(--card-line); border-radius:24px; padding:36px; box-shadow:0 18px 40px rgba(29,43,43,.05); animation:fade .45s ease both; }
+  @keyframes fade{ from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
+  .panel h1{ font-size:clamp(2rem, 4vw, 2.6rem); line-height:1.1; }
+  .lead{ color:var(--muted); margin-top:8px; }
+  .group-label{ margin:30px 0 12px; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); }
+
+  .svc{ width:100%; text-align:left; background:#fff; border:1.5px solid var(--card-line); border-radius:18px; padding:20px 22px; display:flex; justify-content:space-between; gap:16px; align-items:flex-start; cursor:pointer; transition:border-color .2s, box-shadow .25s, transform .25s; color:var(--ink); text-decoration:none; margin-bottom:12px; }
+  .svc:hover{ border-color:var(--forest); box-shadow:0 12px 28px rgba(29,43,43,.08); transform:translateY(-2px); }
+  .svc h3{ font-size:18px; font-weight:600; }
+  .svc p{ font-size:14px; color:var(--muted); margin-top:4px; }
+  .svc .meta{ margin-top:10px; font-size:13px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .svc .tag{ background:var(--sage-light); color:var(--forest); border-radius:999px; padding:3px 10px; font-weight:600; font-size:12px; }
+  .svc .price{ text-align:right; white-space:nowrap; }
+  .svc .price strong{ display:block; font-family:'Cormorant Garamond', Georgia, serif; font-size:28px; font-weight:600; color:var(--forest); line-height:1; }
+  .svc .price span{ font-size:13px; color:var(--muted); }
+  .svc.sos{ background:#FBF3EF; border-color:#EFD9CF; }
+  .svc.sos:hover{ border-color:var(--error); }
+  .svc.sos .price strong{ color:var(--error); }
+  .packs{ margin-top:18px; background:var(--sage-soft); border-radius:16px; padding:16px 20px; font-size:14px; color:var(--muted); }
+  .packs strong{ color:var(--ink); }
+
+  .summary{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; background:var(--sage-soft); border-radius:16px; padding:14px 18px; margin-bottom:24px; }
+  .summary .lbl{ font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--sage); }
+  .summary .val{ font-weight:600; }
+  .link-btn{ background:none; border:none; color:var(--forest); font-weight:600; font-size:14px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+
+  .cal{ border:1px solid var(--card-line); border-radius:20px; padding:18px; margin-top:22px; }
+  .cal-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .cal-head h2{ font-size:24px; }
+  .cal-nav{ width:40px; height:40px; border-radius:50%; border:1px solid var(--card-line); background:#fff; cursor:pointer; font-size:18px; color:var(--forest); }
+  .cal-nav:disabled{ opacity:.35; cursor:default; }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; text-align:center; }
+  .cal-grid .wd{ font-size:12px; font-weight:600; color:#9AA5A2; padding:4px 0; }
+  .day{ aspect-ratio:1; max-height:56px; width:100%; border-radius:50%; border:none; background:transparent; color:#B3BBB8; font-size:15px; font-weight:500; cursor:default; }
+  .day.avail{ background:var(--sage-light); color:var(--forest); font-weight:700; cursor:pointer; transition:transform .15s, background .2s; }
+  .day.avail:hover{ transform:scale(1.06); }
+  .day.sel{ background:var(--forest); color:#fff; box-shadow:0 0 0 4px rgba(30,77,78,.15); }
+  .cal-note{ font-size:13px; color:var(--muted); margin-top:10px; }
+
+  .slots{ margin-top:24px; }
+  .slots h3{ font-size:22px; margin-bottom:12px; }
+  .pro{ border:1px solid var(--card-line); border-radius:18px; padding:18px; margin-bottom:12px; }
+  .pro-name{ font-weight:600; }
+  .pro-role{ font-size:13px; color:var(--muted); }
+  .times{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .time{ border:1.5px solid var(--card-line); background:#fff; border-radius:999px; padding:9px 16px; font-size:15px; font-weight:600; color:var(--forest); cursor:pointer; transition:all .2s; min-height:44px; }
+  .time:hover{ border-color:var(--forest); background:var(--sage-soft); }
+
+  .empty{ text-align:center; padding:28px 12px; color:var(--muted); }
+  .wait{ margin-top:22px; border-top:1px solid var(--card-line); padding-top:18px; }
+  .wait-form{ display:none; margin-top:14px; gap:10px; flex-direction:column; }
+
+  .recap{ border:1px solid var(--card-line); border-radius:18px; overflow:hidden; margin-bottom:26px; }
+  .recap div{ display:flex; justify-content:space-between; gap:14px; padding:14px 18px; border-bottom:1px solid var(--card-line); flex-wrap:wrap; }
+  .recap div:last-child{ border-bottom:none; background:var(--sage-soft); }
+  .recap span{ color:var(--muted); font-size:14px; }
+  .recap strong{ text-align:right; }
+
+  label{ display:block; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px; }
+  input, textarea{ width:100%; font-family:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px; transition:border-color .2s, box-shadow .2s; }
+  input:focus, textarea:focus{ outline:none; border-color:var(--forest); box-shadow:0 0 0 3px rgba(30,77,78,.15); }
+  .check{ display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-size:14px; color:var(--muted); text-transform:none; letter-spacing:0; font-weight:400; }
+  .check input{ width:20px; height:20px; margin-top:1px; flex:none; accent-color:var(--forest); }
+
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 28px; border-radius:999px; border:none; background:var(--forest); color:#fff; font-size:16px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .2s, transform .2s; }
+  .btn:hover{ background:var(--forest-dark); transform:translateY(-1px); }
+  .btn:disabled{ opacity:.6; cursor:default; transform:none; }
+  .btn.full{ width:100%; margin-top:24px; }
+  .btn.line{ background:#fff; color:var(--forest); border:1.5px solid var(--forest); }
+  .msg{ margin-top:12px; font-size:14px; }
+  .msg.err{ color:var(--error); } .msg.ok{ color:var(--ok); }
+
+  .success{ text-align:center; }
+  .success .icon{ width:72px; height:72px; border-radius:50%; background:var(--sage-light); color:var(--forest); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:34px; }
+  .pay{ margin-top:22px; text-align:left; background:var(--sage-soft); border-radius:16px; padding:18px 20px; font-size:15px; color:var(--muted); }
+  .pay strong{ color:var(--ink); }
+
+  footer{ background:var(--ink); color:#D7E1D9; padding:40px 5vw; font-size:14px; }
+  footer .row{ max-width:820px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
   footer a{ color:#D7E1D9; }
-  footer .small{ max-width:1280px; margin:32px auto 0; padding-top:20px; border-top:1px solid #34474A; font-size:13px; color:#A9B8AE; }
-  .logo-chip{ display:inline-block; background:var(--cream); border-radius:14px; padding:8px 12px; }
-  .logo-chip img{ height:44px; width:auto; display:block; }
-  .layout{ max-width:1280px; margin:0 auto; }
-  @media (min-width:980px){
-    .layout{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px); gap:64px; align-items:start; padding:72px 6vw 96px; }
-    .layout .hero{ padding:24px 0 0; position:sticky; top:130px; }
-    .layout section.tipos{ padding:0; }
-    .layout .hero-actions .primary{ display:none; }
+  footer .small{ max-width:820px; margin:20px auto 0; padding-top:16px; border-top:1px solid #34474A; font-size:12px; color:#A9B8AE; }
+
+  @media (max-width:640px){
+    .brand img{ height:40px; } .back{ font-size:14px; }
+    .steps li{ font-size:10px; letter-spacing:.04em; } .steps .dot{ width:30px; height:30px; font-size:13px; }
+    .steps li:not(:last-child)::after{ top:14px; left:calc(50% + 20px); right:calc(-50% + 20px); }
+    .panel{ padding:22px; border-radius:20px; }
+    .svc{ flex-direction:column; } .svc .price{ text-align:left; }
+    .cal{ padding:10px; } .cal-grid{ gap:3px; } .day{ font-size:14px; }
   }
-  @media (max-width:760px){ .brand img{ height:44px; } .back{ font-size:14px; } .hero{ padding-top:48px; } #marcacao-box{ padding:22px!important; } }
-  @media (prefers-reduced-motion:reduce){ *{ transition:none!important; } }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } }
 </style>
 </head>
 <body>
@@ -81,84 +139,32 @@
   <a class="back" href="https://essencialmentepsi.com/">← Voltar ao site</a>
 </header>
 
-<main class="layout">
-<section class="hero">
-  <div>
-    <p class="eyebrow">Marcação online</p>
-    <h1>Marque a sua consulta <em>em poucos minutos.</em></h1>
-    <p>Consultas de psicologia online para Portugal e Brasil. Escolha o tipo de consulta e o horário que lhe for mais conveniente.</p>
-    <div class="hero-actions">
-      <a href="#marcar" class="primary">Marcar consulta</a>
-      <a href="https://essencialmentepsi.com/#servicos" class="secondary">Ver serviços e valores</a>
-    </div>
-  </div>
-</section>
+<nav class="steps" aria-label="Passos da marcação">
+  <ol>
+    <li data-step="1"><span class="dot">1</span>Serviço</li>
+    <li data-step="2"><span class="dot">2</span>Dia e hora</li>
+    <li data-step="3"><span class="dot">3</span>Os seus dados</li>
+    <li data-step="4"><span class="dot">4</span>Confirmação</li>
+  </ol>
+</nav>
 
-<section class="tipos" id="marcar">
-  <h2 class="serif">Marcar consulta</h2>
-  <div id="marcacao-box" style="max-width:480px; background:#fff; border:1px solid #e7e3d9; border-radius:10px; padding:28px;">
-    <div style="display:flex; flex-direction:column; gap:14px;">
-      <input type="text" id="m-nome" placeholder="Nome" style="padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-      <input type="email" id="m-email" placeholder="Email" style="padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-      <input type="tel" id="m-telefone" placeholder="Telefone" style="padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-
-      <!-- "Primeira consulta" é fixa (tem lógica própria, só escolha de
-           horário). As restantes opções vêm da coleção "tiposConsulta",
-           geridas pelo admin. -->
-      <select id="m-tipo" style="padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-        <option value="" disabled selected>Tipos de consulta</option>
-        <option value="Primeira consulta">Primeira consulta</option>
-      </select>
-
-      <!-- Para "Primeira consulta": só escolha de horário disponível, sem escolher psicólogo -->
-      <div id="bloco-primeira-consulta">
-        <select id="m-horario-disponivel" style="width:100%; padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-          <option value="">A carregar horários disponíveis...</option>
-        </select>
-        <p style="font-size:0.8rem; color:#888; margin-top:6px;">O psicólogo será atribuído pela nossa equipa após a marcação.</p>
-
-        <button type="button" id="btn-mostrar-espera" style="background:none; border:none; color:var(--forest); text-decoration:underline; font-size:0.85rem; padding:0; margin-top:10px; cursor:pointer;">Nenhum destes horários serve? Peça-nos que o contactemos</button>
-
-        <div id="bloco-lista-espera" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #e7e3d9;">
-          <textarea id="m-espera-notas" placeholder="Preferências de dia/hora (opcional) — ex: de manhã, ou qualquer dia da próxima semana" style="width:100%; min-height:70px; padding:10px; border:1px solid #ccc; border-radius:6px; font-family:inherit; font-size:0.9rem; resize:vertical;"></textarea>
-          <button type="button" id="btn-pedir-espera" style="margin-top:8px; padding:11px; width:100%; background:var(--forest); color:#faf8f3; border:none; border-radius:6px; font-size:0.95rem; cursor:pointer;">Pedir que me contactem</button>
-          <p id="msg-espera" style="font-size:0.85rem; margin-top:8px;"></p>
-        </div>
-      </div>
-
-      <!-- Para outros tipos: escolha de psicólogo, depois só uma hora que
-           esse psicólogo já tenha marcado como disponível na agenda. -->
-      <div id="bloco-outros-tipos" style="display:none; flex-direction:column; gap:14px;">
-        <select id="m-psicologo" style="width:100%; padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-          <option value="">A carregar psicólogos...</option>
-        </select>
-        <select id="m-horario-psicologo" style="width:100%; padding:11px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
-          <option value="">Escolhe primeiro um psicólogo</option>
-        </select>
-      </div>
-
-      <button id="btn-marcar" style="padding:13px; background:var(--forest); color:#faf8f3; border:none; border-radius:6px; font-size:0.95rem; cursor:pointer;">Marcar consulta</button>
-      <p id="msg-marcar" style="font-size:0.9rem;"></p>
-    </div>
-  </div>
-  <p class="help">Prefere falar connosco primeiro? <a href="https://wa.me/351918398277">WhatsApp Portugal</a> · <a href="https://wa.me/5586994324278">WhatsApp Brasil</a></p>
-</section>
+<main id="app" aria-live="polite">
+  <div class="panel"><p class="lead">A carregar…</p></div>
 </main>
 
 <footer>
   <div class="row">
-    <div><span class="logo-chip"><img src="https://essencialmentepsi.com/wp-content/uploads/2023/11/Copia-de-Copia-de-Copy-of-Vermelho-Livro-Explosao-de-Cor-Divertida-Logotipo-Para-Educacao-2-e1790966569403.png" alt="EssencialMente — Psicologia Online" width="1242" height="320"></span>
-      <p style="margin-top:12px;color:#B9C6BD;">Psicologia · Comportamento · Vida</p></div>
-    <div><a href="https://essencialmentepsi.com/">essencialmentepsi.com</a><br><a href="mailto:contato@essencialmentepsi.com">contato@essencialmentepsi.com</a><br><a href="https://www.instagram.com/essencialmente.psi/" target="_blank" rel="noopener">Instagram</a></div>
+    <div>EssencialMente · Psicologia online para Portugal e Brasil</div>
+    <div><a href="mailto:contato@essencialmentepsi.com">contato@essencialmentepsi.com</a> · <a href="https://wa.me/351918398277">WhatsApp</a> · <a href="https://www.instagram.com/essencialmente.psi/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
-  <p class="small">Em caso de crise ou emergência, ligue 112 (Portugal) ou 188 / 192 (Brasil).</p>
+  <p class="small">Em caso de crise ou emergência, ligue 112 (Portugal) ou 188 / 192 (Brasil). As consultas online não substituem os serviços de urgência.</p>
 </footer>
 
 <!-- Firebase -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
   import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-check.js";
-  import { getFirestore, enableIndexedDbPersistence, collection, getDocs, addDoc, setDoc, doc, query, where, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  import { getFirestore, enableIndexedDbPersistence, collection, getDocs, addDoc, doc, query, where, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
   import { getAuth } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 
   const firebaseConfig = {
@@ -171,402 +177,332 @@
   };
 
   const app = initializeApp(firebaseConfig);
-  // App Check (Fraud Defense / reCAPTCHA Enterprise) — protege os pedidos
-  // públicos (marcar consulta, lista de espera) contra scripts/bots,
-  // sem mostrar nenhum desafio a visitantes reais.
+  // App Check (reCAPTCHA Enterprise) — protege os pedidos públicos contra bots.
   initializeAppCheck(app, {
     provider: new ReCaptchaEnterpriseProvider("6LfK2wYuAAAAAPkaH17v5ki8q0uFETzqMLW5k12Q"),
     isTokenAutoRefreshEnabled: true,
   });
   const db = getFirestore(app);
-  // Ativa a cache offline do Firestore: se a ligação cair, os dados já
-  // vistos continuam acessíveis e as escritas ficam em fila até haver rede.
-  enableIndexedDbPersistence(db).catch((err) => {
-    // Falha normal se houver mais do que um separador aberto ao mesmo tempo,
-    // ou se o browser não suportar — a app continua a funcionar sem isso.
-    console.warn("Persistência offline não ativada:", err.code);
-  });
-
-  // Data/hora atuais, no mesmo formato usado nos documentos (YYYY-MM-DD /
-  // HH:MM) — usadas para nunca mostrar nem aceitar horários já passados.
-  function dataHojeStr() {
-    const agora = new Date();
-    return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
-  }
-  function horaAgoraStr() {
-    const agora = new Date();
-    return `${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
-  }
-
-  // Regista o service worker (cache do "esqueleto" da app para abrir offline)
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  }
-
+  enableIndexedDbPersistence(db).catch((err) => console.warn("Persistência offline não ativada:", err.code));
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
   const auth = getAuth(app);
-  window.db = db;
-  window.auth = auth;
+  window.db = db; window.auth = auth;
 
-  // Carrega os psicólogos da coleção "psicologos" para preencher o menu do
-  // formulário de marcação (para tipos que não sejam "Primeira consulta").
-  // A apresentação da equipa passou a viver só no site principal.
-  async function carregarPsicologos() {
-    const select = document.getElementById("m-psicologo");
-    try {
-      const snap = await getDocs(collection(db, "psicologos"));
-      if (snap.empty) {
-        select.innerHTML = '<option value="">Sem psicólogos disponíveis</option>';
-        return;
-      }
-      select.innerHTML = '<option value="">Escolhe um psicólogo</option>';
-      snap.forEach(docSnap => {
-        const p = docSnap.data();
-        const opt = document.createElement("option");
-        opt.value = docSnap.id;
-        opt.textContent = p.nome || "Sem nome";
-        opt.dataset.nome = p.nome || "";
-        select.appendChild(opt);
-      });
-    } catch (err) {
-      console.error("Erro ao carregar psicólogos:", err);
-      select.innerHTML = '<option value="">Não foi possível carregar os psicólogos</option>';
-    }
+  // ---------- Utilitários ----------
+  const pad = (n) => String(n).padStart(2, "0");
+  const dataHojeStr = () => { const a = new Date(); return `${a.getFullYear()}-${pad(a.getMonth() + 1)}-${pad(a.getDate())}`; };
+  const horaAgoraStr = () => { const a = new Date(); return `${pad(a.getHours())}:${pad(a.getMinutes())}`; };
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  const fmtDia = (iso) => { const [y, m, d] = iso.split("-").map(Number); const dt = new Date(y, m - 1, d); return `${DIAS[dt.getDay()]}, ${d} de ${MESES[m - 1]}`; };
+
+  // Valores mostrados ao cliente (o nome vem da coleção "tiposConsulta").
+  const PRECOS = [
+    { chave: /casal/i, eur: "65 €", brl: "R$ 390", dur: "60 min", desc: "Comunicação, conflitos e padrões da relação." },
+    { chave: /carreira|vocacional/i, eur: "45 €", brl: "R$ 270", dur: "50 min", desc: "Pacote de 4 sessões, com plano de ação no fim.", nota: "por sessão" },
+    { chave: /pais|parental/i, eur: "50 €", brl: "R$ 300", dur: "50 min", desc: "Apoio a pais e mães de adolescentes." },
+    { chave: /adolesc/i, eur: "50 €", brl: "R$ 300", dur: "50 min", desc: "Acompanhamento para adolescentes e jovens." },
+    { chave: /grupo/i, eur: "", brl: "", dur: "90 min", desc: "Ciclos de 6 a 8 encontros online." },
+    { chave: /./, eur: "50 €", brl: "R$ 300", dur: "50 min", desc: "Acompanhamento regular em Terapia Cognitivo-Comportamental." },
+  ];
+  const infoServico = (nome) => PRECOS.find(p => p.chave.test(nome));
+
+  // ---------- Estado ----------
+  const S = { passo: 1, servico: null, mes: null, dia: null, slot: null, psicologos: new Map(), slots: [], tipos: [] };
+  const ui = document.getElementById("app");
+
+  function marcarPassos() {
+    document.querySelectorAll(".steps li").forEach(li => {
+      const n = Number(li.dataset.step);
+      li.classList.toggle("active", n === S.passo);
+      li.classList.toggle("done", n < S.passo);
+      li.querySelector(".dot").textContent = n < S.passo ? "✓" : n;
+    });
   }
-  carregarPsicologos();
+  function irPara(passo) { S.passo = passo; marcarPassos(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-  // Carrega as horas que o psicólogo escolhido marcou como disponíveis na
-  // agenda (para qualquer tipo de consulta que não seja "Primeira consulta")
-  // — o cliente só pode escolher entre essas, nunca uma hora livre à parte.
-  async function carregarHorariosDoPsicologo(psicologoId) {
-    const select = document.getElementById("m-horario-psicologo");
-    if (!psicologoId) {
-      select.innerHTML = '<option value="">Escolhe primeiro um psicólogo</option>';
-      return;
-    }
-    select.innerHTML = '<option value="">A carregar horários...</option>';
-    try {
-      const q = query(
-        collection(db, "disponibilidade"),
-        where("psicologoId", "==", psicologoId),
-        where("reservado", "==", false)
-      );
-      const snap = await getDocs(q);
-      const agoraChave = dataHojeStr() + horaAgoraStr();
-      const horarios = snap.docs
-        .map(d => d.data())
-        .filter(d => `${d.data}${d.hora}` > agoraChave)
-        .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
-
-      if (horarios.length === 0) {
-        select.innerHTML = '<option value="">Sem horários disponíveis de momento</option>';
-        return;
-      }
-      select.innerHTML = '<option value="">Escolhe um horário</option>';
-      horarios.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = `${d.data}_${d.hora}`;
-        opt.dataset.data = d.data;
-        opt.dataset.hora = d.hora;
-        const [ano, mes, dia] = (d.data || "").split("-");
-        opt.textContent = `${dia}/${mes}/${ano} às ${d.hora}`;
-        select.appendChild(opt);
-      });
-    } catch (err) {
-      console.error("Erro ao carregar horários do psicólogo:", err);
-      select.innerHTML = `<option value="">Erro: ${err.message}</option>`;
-    }
+  // ---------- Dados ----------
+  async function carregarDados() {
+    const agoraChave = dataHojeStr() + horaAgoraStr();
+    const [snapPsi, snapDisp, snapTipos] = await Promise.all([
+      getDocs(collection(db, "psicologos")),
+      getDocs(query(collection(db, "disponibilidade"), where("reservado", "==", false))),
+      getDocs(query(collection(db, "tiposConsulta"), orderBy("criadoEm", "asc"))).catch(() => ({ docs: [] })),
+    ]);
+    snapPsi.forEach(d => S.psicologos.set(d.id, { id: d.id, ...d.data() }));
+    S.slots = snapDisp.docs.map(d => d.data())
+      .filter(d => d.data && d.hora && `${d.data}${d.hora}` > agoraChave && S.psicologos.has(d.psicologoId))
+      .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+    S.tipos = snapTipos.docs.map(d => d.data()).filter(t => t.nome && t.nome !== "Primeira consulta");
   }
-  document.getElementById("m-psicologo").addEventListener("change", (ev) => {
-    carregarHorariosDoPsicologo(ev.target.value);
-  });
 
-  // Carrega os horários disponíveis (definidos pelo admin) para a "Primeira consulta"
-  async function carregarHorariosDisponiveis() {
-    const select = document.getElementById("m-horario-disponivel");
-    select.innerHTML = '<option value="">A carregar horários disponíveis...</option>';
-    try {
-      // Só consideramos horas de psicólogos marcados pelo admin para
-      // atender "Primeira consulta" — os restantes ficam de fora, mesmo
-      // que também tenham horas abertas na agenda.
-      const snapPsicologos = await getDocs(
-        query(collection(db, "psicologos"), where("atendePrimeiraConsulta", "==", true))
-      );
-      const idsElegiveis = new Set(snapPsicologos.docs.map(d => d.id));
-
-      if (idsElegiveis.size === 0) {
-        select.innerHTML = '<option value="">Sem horários disponíveis de momento</option>';
-        return;
-      }
-
-      // Junta as horas livres desses psicólogos, sem mostrar quem é —
-      // o cliente só escolhe a hora; o psicólogo é atribuído mais tarde.
-      const q = query(collection(db, "disponibilidade"), where("reservado", "==", false));
-      const snap = await getDocs(q);
-
-      // Remove duplicados (a mesma data+hora pode estar aberta por mais do
-      // que um psicólogo), descarta horários já passados e ordena
-      // cronologicamente.
-      const agoraChave = dataHojeStr() + horaAgoraStr();
+  // Horas disponíveis para o serviço escolhido.
+  function slotsDoServico() {
+    if (!S.servico) return [];
+    if (S.servico.primeira) {
       const unicos = new Map();
-      snap.docs.forEach(docSnap => {
-        const d = docSnap.data();
-        if (!idsElegiveis.has(d.psicologoId)) return;
-        if (`${d.data}${d.hora}` <= agoraChave) return;
-        const chave = `${d.data}|${d.hora}`;
-        if (!unicos.has(chave)) unicos.set(chave, d);
+      S.slots.forEach(s => {
+        if (!S.psicologos.get(s.psicologoId)?.atendePrimeiraConsulta) return;
+        const k = `${s.data}|${s.hora}`;
+        if (!unicos.has(k)) unicos.set(k, s);
       });
-      const horarios = Array.from(unicos.values()).sort((a, b) =>
-        (a.data + a.hora).localeCompare(b.data + b.hora)
-      );
+      return [...unicos.values()];
+    }
+    return S.slots;
+  }
 
-      if (horarios.length === 0) {
-        select.innerHTML = '<option value="">Sem horários disponíveis de momento</option>';
-        return;
+  // ---------- Passo 1: Serviço ----------
+  function cartaoServico(s, i) {
+    const precoHtml = s.eur ? `<div class="price"><strong>${esc(s.eur)}</strong><span>${esc(s.brl)}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
+    return `<button class="svc" data-i="${i}" type="button">
+      <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
+      <div class="meta"><span>⏱ ${esc(s.dur)}</span>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div></div>
+      ${precoHtml}</button>`;
+  }
+  function renderServico() {
+    const servicos = [
+      { nome: "Primeira consulta", primeira: true, eur: "50 €", brl: "R$ 300", dur: "50 min", tag: "Recomendada para começar", desc: "Conversamos sobre o que a/o traz e definimos objetivos. A psicóloga é atribuída pela equipa." },
+      ...S.tipos.map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
+    ];
+    S._servicos = servicos;
+    ui.innerHTML = `<section class="panel">
+      <h1 class="serif">Que tipo de consulta procura?</h1>
+      <p class="lead">Escolha o serviço para ver os dias e horários disponíveis.</p>
+      <p class="group-label">É a primeira vez?</p>
+      ${cartaoServico(servicos[0], 0)}
+      ${servicos.length > 1 ? `<p class="group-label">Acompanhamento</p>${servicos.slice(1).map((s, i) => cartaoServico(s, i + 1)).join("")}` : ""}
+      <div class="packs"><strong>Pacotes de psicoterapia individual:</strong> 4 sessões a 45 € · R$ 270 cada, ou 8 sessões a 42,50 € · R$ 255 cada. Combinamos consigo depois da primeira consulta.</div>
+      <p class="group-label">Precisa de ajuda hoje?</p>
+      <a class="svc sos" href="https://wa.me/351918398277?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20consulta%20SOS." target="_blank" rel="noopener">
+        <div><h3>Consulta SOS</h3><p>Consulta no próprio dia, sujeita a disponibilidade. Pedido pelo WhatsApp.</p><div class="meta"><span>⏱ 50 min</span></div></div>
+        <div class="price"><strong>60 €</strong><span>R$ 360</span></div></a>
+    </section>`;
+    ui.querySelectorAll("button.svc").forEach(b => b.addEventListener("click", () => {
+      S.servico = S._servicos[Number(b.dataset.i)];
+      S.dia = null; S.slot = null; S.mes = null;
+      irPara(2);
+    }));
+  }
+
+  // ---------- Passo 2: Dia e hora ----------
+  function renderDiaHora() {
+    const lista = slotsDoServico();
+    const dias = new Set(lista.map(s => s.data));
+    if (!S.mes) {
+      const primeiro = lista[0]?.data || dataHojeStr();
+      const [y, m] = primeiro.split("-").map(Number);
+      S.mes = { y, m };
+      if (lista.length && !S.dia) S.dia = lista[0].data;
+    }
+    const { y, m } = S.mes;
+    const hoje = new Date(); const mesAtual = hoje.getFullYear() * 12 + hoje.getMonth();
+    const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+    const nDias = new Date(y, m, 0).getDate();
+    let cells = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d => `<div class="wd">${d}</div>`).join("");
+    for (let i = 0; i < offset; i++) cells += "<div></div>";
+    for (let d = 1; d <= nDias; d++) {
+      const iso = `${y}-${pad(m)}-${pad(d)}`;
+      const av = dias.has(iso);
+      cells += `<button type="button" class="day${av ? " avail" : ""}${S.dia === iso ? " sel" : ""}" ${av ? `data-dia="${iso}" aria-label="${fmtDia(iso)}, com horários"` : "disabled"}>${d}</button>`;
+    }
+
+    let slotsHtml = "";
+    if (!lista.length) {
+      slotsHtml = `<div class="empty"><p>De momento não há horários disponíveis para este serviço.</p></div>`;
+    } else if (S.dia) {
+      const doDia = lista.filter(s => s.data === S.dia);
+      if (S.servico.primeira) {
+        slotsHtml = `<div class="pro"><div class="pro-name">Horários disponíveis</div><div class="pro-role">A psicóloga é atribuída pela equipa depois da marcação.</div>
+          <div class="times">${doDia.map(s => `<button type="button" class="time" data-k="${esc(s.psicologoId)}|${s.data}|${s.hora}">${s.hora}</button>`).join("")}</div></div>`;
+      } else {
+        const porPsi = new Map();
+        doDia.forEach(s => { if (!porPsi.has(s.psicologoId)) porPsi.set(s.psicologoId, []); porPsi.get(s.psicologoId).push(s); });
+        slotsHtml = [...porPsi.entries()].map(([id, arr]) => {
+          const p = S.psicologos.get(id) || {};
+          const nome = p.nome || arr[0].psicologoNome || "Psicóloga";
+          const papel = p.titulo || p.especialidade || "Psicóloga";
+          return `<div class="pro"><div class="pro-name">${esc(nome)}</div><div class="pro-role">${esc(papel)}</div>
+            <div class="times">${arr.map(s => `<button type="button" class="time" data-k="${esc(id)}|${s.data}|${s.hora}">${s.hora}</button>`).join("")}</div></div>`;
+        }).join("");
       }
-      select.innerHTML = '<option value="">Escolhe um horário</option>';
-      horarios.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = `${d.data}_${d.hora}`;
-        opt.dataset.data = d.data;
-        opt.dataset.hora = d.hora;
-        opt.dataset.psicologoId = d.psicologoId;
-        opt.dataset.psicologoNome = d.psicologoNome || "";
-        const [ano, mes, dia] = (d.data || "").split("-");
-        opt.textContent = `${dia}/${mes}/${ano} às ${d.hora}`;
-        select.appendChild(opt);
-      });
-    } catch (err) {
-      console.error("Erro ao carregar horários disponíveis:", err);
-      select.innerHTML = `<option value="">Erro: ${err.message}</option>`;
+      slotsHtml = `<h3 class="serif">${cap(fmtDia(S.dia))}</h3>` + slotsHtml;
+    }
+
+    const espera = S.servico.primeira ? `<div class="wait">
+        <button type="button" class="link-btn" id="btn-espera">Nenhum horário serve? Peça-nos que entremos em contacto</button>
+        <div class="wait-form" id="wait-form">
+          <input id="w-nome" placeholder="Nome" autocomplete="name">
+          <input id="w-email" type="email" placeholder="E-mail" autocomplete="email">
+          <input id="w-tel" type="tel" placeholder="Telemóvel" autocomplete="tel">
+          <textarea id="w-notas" rows="3" placeholder="Preferências de dia ou hora (opcional)"></textarea>
+          <button type="button" class="btn" id="w-enviar">Pedir contacto</button>
+          <p class="msg" id="w-msg"></p>
+        </div></div>` : "";
+
+    ui.innerHTML = `<section class="panel">
+      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.nome)}${S.servico.eur ? " · " + esc(S.servico.eur) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
+      <h1 class="serif">Escolha o dia e a hora</h1>
+      <p class="lead">O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres.</p>
+      <div class="cal">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="mes-ant" aria-label="Mês anterior" ${y * 12 + (m - 1) <= mesAtual ? "disabled" : ""}>‹</button>
+          <h2 class="serif">${cap(MESES[m - 1])} de ${y}</h2>
+          <button type="button" class="cal-nav" id="mes-seg" aria-label="Mês seguinte">›</button>
+        </div>
+        <div class="cal-grid">${cells}</div>
+        <p class="cal-note">Horas de Portugal continental (Lisboa).</p>
+      </div>
+      <div class="slots">${slotsHtml}</div>
+      ${espera}
+    </section>`;
+
+    document.getElementById("alt-servico").onclick = () => irPara(1);
+    document.getElementById("mes-ant").onclick = () => { S.mes = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }; S.dia = null; renderDiaHora(); };
+    document.getElementById("mes-seg").onclick = () => { S.mes = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 }; S.dia = null; renderDiaHora(); };
+    ui.querySelectorAll(".day.avail").forEach(b => b.onclick = () => { S.dia = b.dataset.dia; renderDiaHora(); });
+    ui.querySelectorAll(".time").forEach(b => b.onclick = () => {
+      const [psicologoId, data, hora] = b.dataset.k.split("|");
+      const p = S.psicologos.get(psicologoId) || {};
+      const orig = lista.find(s => s.psicologoId === psicologoId && s.data === data && s.hora === hora) || {};
+      S.slot = { psicologoId, data, hora, psicologoNome: p.nome || orig.psicologoNome || "" };
+      irPara(3);
+    });
+    const be = document.getElementById("btn-espera");
+    if (be) {
+      be.onclick = () => { const f = document.getElementById("wait-form"); f.style.display = f.style.display === "flex" ? "none" : "flex"; };
+      document.getElementById("w-enviar").onclick = pedirContacto;
     }
   }
-  carregarHorariosDisponiveis();
 
-  // Carrega os tipos de consulta adicionais (geridos pelo admin) e junta-os
-  // ao select, a seguir à opção fixa "Primeira consulta".
-  async function carregarTiposConsulta() {
-    const select = document.getElementById("m-tipo");
-    try {
-      const snap = await getDocs(
-        query(collection(db, "tiposConsulta"), orderBy("criadoEm", "asc"))
-      );
-      snap.forEach(docSnap => {
-        const t = docSnap.data();
-        if (!t.nome) return;
-        const opt = document.createElement("option");
-        opt.value = t.nome;
-        opt.textContent = t.nome;
-        select.appendChild(opt);
-      });
-    } catch (err) {
-      console.error("Erro ao carregar tipos de consulta:", err);
-    }
-  }
-  carregarTiposConsulta();
-
-  // Alterna entre os dois blocos consoante o tipo de consulta escolhido
-  const selectTipo = document.getElementById("m-tipo");
-  const blocoPrimeira = document.getElementById("bloco-primeira-consulta");
-  const blocoOutros = document.getElementById("bloco-outros-tipos");
-
-  function atualizarBlocoTipo() {
-    if (selectTipo.value === "Primeira consulta") {
-      blocoPrimeira.style.display = "block";
-      blocoOutros.style.display = "none";
-    } else if (selectTipo.value) {
-      blocoPrimeira.style.display = "none";
-      blocoOutros.style.display = "flex";
-    } else {
-      // Nenhum tipo escolhido ainda (continua no placeholder "Tipos de consulta")
-      blocoPrimeira.style.display = "none";
-      blocoOutros.style.display = "none";
-    }
-  }
-  selectTipo.addEventListener("change", atualizarBlocoTipo);
-  atualizarBlocoTipo();
-
-  // "Pedir que me contactem" — para quem não encontra um horário que sirva
-  // na lista de "Primeira consulta". Fica guardado em "listaEspera" para a
-  // equipa ligar/escrever e agendar manualmente.
-  const btnMostrarEspera = document.getElementById("btn-mostrar-espera");
-  const blocoListaEspera = document.getElementById("bloco-lista-espera");
-  btnMostrarEspera.addEventListener("click", () => {
-    const aberto = blocoListaEspera.style.display === "block";
-    blocoListaEspera.style.display = aberto ? "none" : "block";
-    btnMostrarEspera.textContent = aberto
-      ? "Nenhum destes horários serve? Peça-nos que o contactemos"
-      : "Esconder";
-  });
-
-  document.getElementById("btn-pedir-espera").addEventListener("click", async () => {
-    const msg = document.getElementById("msg-espera");
-    const nome = document.getElementById("m-nome").value.trim();
-    const email = document.getElementById("m-email").value.trim();
-    const telefone = document.getElementById("m-telefone").value.trim();
-    const notas = document.getElementById("m-espera-notas").value.trim();
-
-    if (!nome || !email) {
-      msg.style.color = "#b3452c";
-      msg.textContent = "Preenche pelo menos o nome e o email, lá em cima.";
-      return;
-    }
-
-    msg.style.color = "var(--ink)";
-    msg.textContent = "A enviar...";
+  async function pedirContacto() {
+    const msg = document.getElementById("w-msg");
+    const nome = document.getElementById("w-nome").value.trim();
+    const email = document.getElementById("w-email").value.trim();
+    const telefone = document.getElementById("w-tel").value.trim();
+    const notas = document.getElementById("w-notas").value.trim();
+    if (!nome || !email) { msg.className = "msg err"; msg.textContent = "Indique pelo menos o nome e o e-mail."; return; }
+    msg.className = "msg"; msg.textContent = "A enviar…";
     try {
       await addDoc(collection(db, "listaEspera"), {
-        clienteNome: nome,
-        clienteEmail: email,
-        clienteTelefone: telefone,
-        tipo: "Primeira consulta",
-        notas: notas,
-        visualizado: false,
-        criadoEm: serverTimestamp(),
+        clienteNome: nome, clienteEmail: email, clienteTelefone: telefone,
+        tipo: "Primeira consulta", notas: notas, visualizado: false, criadoEm: serverTimestamp(),
       });
-      msg.style.color = "#3c5a2f";
-      msg.textContent = "Pedido enviado! Entraremos em contacto para marcar a tua consulta.";
-      document.getElementById("m-espera-notas").value = "";
+      msg.className = "msg ok"; msg.textContent = "Pedido enviado! Vamos entrar em contacto para marcar a sua consulta.";
     } catch (err) {
       console.error("Erro ao enviar pedido de contacto:", err);
-      msg.style.color = "#b3452c";
-      msg.textContent = "Não foi possível enviar. Tenta novamente.";
+      msg.className = "msg err"; msg.textContent = "Não foi possível enviar. Tente novamente.";
     }
-  });
+  }
 
-  // Submissão do formulário de marcação
-  document.getElementById("btn-marcar").addEventListener("click", async () => {
+  // ---------- Passo 3: Dados ----------
+  function renderDados() {
+    const s = S.servico, sl = S.slot;
+    ui.innerHTML = `<section class="panel">
+      <div class="recap">
+        <div><span>Serviço</span><strong>${esc(s.nome)}</strong></div>
+        <div><span>Psicóloga</span><strong>${s.primeira ? "Atribuída pela equipa" : esc(sl.psicologoNome)}</strong></div>
+        <div><span>Data e hora</span><strong>${fmtDia(sl.data)} · ${sl.hora}</strong></div>
+        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(s.eur)} · ${esc(s.brl)}` : "A combinar"}</strong></div>
+      </div>
+      <h1 class="serif">Os seus dados de contacto</h1>
+      <p class="lead">Precisamos destes dados para confirmar a consulta e enviar o link da videochamada.</p>
+      <label for="m-nome">Nome completo *</label><input id="m-nome" autocomplete="name" placeholder="Ex.: Maria Silva">
+      <label for="m-telefone">Telemóvel *</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="Ex.: +351 912 345 678">
+      <label for="m-email">E-mail *</label><input id="m-email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com">
+      <label class="check"><input type="checkbox" id="m-consent"> <span>Autorizo o tratamento dos meus dados para a marcação e o acompanhamento da consulta, com total sigilo.</span></label>
+      <button type="button" class="btn full" id="btn-marcar">Confirmar marcação</button>
+      <p class="msg" id="msg-marcar"></p>
+      <p style="margin-top:16px; text-align:center;"><button type="button" class="link-btn" id="voltar-hora">← Escolher outra hora</button></p>
+    </section>`;
+    document.getElementById("voltar-hora").onclick = () => irPara(2);
+    document.getElementById("btn-marcar").onclick = marcar;
+  }
+
+  async function marcar() {
     const msg = document.getElementById("msg-marcar");
+    const btn = document.getElementById("btn-marcar");
     const nome = document.getElementById("m-nome").value.trim();
     const email = document.getElementById("m-email").value.trim();
     const telefone = document.getElementById("m-telefone").value.trim();
-    const tipo = selectTipo.value;
+    if (!nome || !email || !telefone) { msg.className = "msg err"; msg.textContent = "Preencha o nome, o telemóvel e o e-mail."; return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Verifique o endereço de e-mail."; return; }
+    if (!document.getElementById("m-consent").checked) { msg.className = "msg err"; msg.textContent = "Para continuar, confirme a autorização do tratamento de dados."; return; }
 
-    if (!tipo) {
-      msg.style.color = "#b3452c";
-      msg.textContent = "Escolhe um tipo de consulta.";
-      return;
-    }
-
-    let dadosConsulta = null;
-    let slotEscolhido = null; // { psicologoId, data, hora } — para fechar depois
-
-    if (tipo === "Primeira consulta") {
-      const horarioSelect = document.getElementById("m-horario-disponivel");
-      const opt = horarioSelect.selectedOptions[0];
-
-      if (!nome || !email || !horarioSelect.value) {
-        msg.style.color = "#b3452c";
-        msg.textContent = "Preenche pelo menos nome, email e um horário.";
-        return;
-      }
-
-      slotEscolhido = {
-        psicologoId: opt.dataset.psicologoId,
-        data: opt.dataset.data,
-        hora: opt.dataset.hora,
-      };
-
-      dadosConsulta = {
-        clienteNome: nome,
-        psicologoId: opt.dataset.psicologoId,
-        psicologoNome: opt.dataset.psicologoNome || "",
-        tipo: tipo,
-        data: opt.dataset.data,
-        hora: opt.dataset.hora,
-        estado: "confirmada",
-        visualizada: false,
-        notaInterna: "",
-        criadoEm: serverTimestamp(),
-      };
-    } else {
-      const psicologoSelect = document.getElementById("m-psicologo");
-      const psicologoId = psicologoSelect.value;
-      const psicologoNome = psicologoSelect.selectedOptions[0]?.dataset.nome || "";
-      const horarioSelect = document.getElementById("m-horario-psicologo");
-      const opt = horarioSelect.selectedOptions[0];
-
-      if (!nome || !email || !psicologoId || !horarioSelect.value) {
-        msg.style.color = "#b3452c";
-        msg.textContent = "Preenche pelo menos nome, email, psicólogo e um horário.";
-        return;
-      }
-
-      slotEscolhido = {
-        psicologoId: psicologoId,
-        data: opt.dataset.data,
-        hora: opt.dataset.hora,
-      };
-
-      dadosConsulta = {
-        clienteNome: nome,
-        psicologoId: psicologoId,
-        psicologoNome: psicologoNome,
-        tipo: tipo,
-        data: opt.dataset.data,
-        hora: opt.dataset.hora,
-        estado: "confirmada",
-        visualizada: false,
-        notaInterna: "",
-        criadoEm: serverTimestamp(),
-      };
-    }
-
-    msg.style.color = "var(--ink)";
-    msg.textContent = "A marcar...";
-
+    const sl = S.slot;
+    const dadosConsulta = {
+      clienteNome: nome,
+      psicologoId: sl.psicologoId,
+      psicologoNome: sl.psicologoNome || "",
+      tipo: S.servico.nome,
+      data: sl.data,
+      hora: sl.hora,
+      estado: "confirmada",
+      visualizada: false,
+      notaInterna: "",
+      criadoEm: serverTimestamp(),
+    };
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "A marcar…";
     const novaConsultaRef = doc(collection(db, "consultas"));
-
+    const slotRef = doc(db, "disponibilidade", `${sl.psicologoId}_${sl.data}_${sl.hora}`);
+    const privadoRef = doc(db, "consultas", novaConsultaRef.id, "privado", "dados");
     try {
-      if (slotEscolhido) {
-        // Cria a consulta, os dados de contacto e reserva a hora como uma
-        // única operação atómica: se a hora já tiver sido reservada por
-        // outra pessoa entretanto, a transação aborta e NADA é escrito —
-        // evita "consultas fantasma" (criadas mas sem hora reservada) se
-        // este último passo falhasse à parte, como podia acontecer antes.
-        const slotId = `${slotEscolhido.psicologoId}_${slotEscolhido.data}_${slotEscolhido.hora}`;
-        const slotRef = doc(db, "disponibilidade", slotId);
-        const privadoRef = doc(db, "consultas", novaConsultaRef.id, "privado", "dados");
-
-        await runTransaction(db, async (tx) => {
-          const slotSnap = await tx.get(slotRef);
-          if (!slotSnap.exists() || slotSnap.data().reservado) {
-            throw new Error("HORA_OCUPADA");
-          }
-          tx.set(novaConsultaRef, dadosConsulta);
-          tx.set(privadoRef, { clienteEmail: email, clienteTelefone: telefone });
-          tx.update(slotRef, { reservado: true, consultaId: novaConsultaRef.id });
-        });
-      } else {
-        await setDoc(novaConsultaRef, dadosConsulta);
-        await setDoc(doc(db, "consultas", novaConsultaRef.id, "privado", "dados"), {
-          clienteEmail: email,
-          clienteTelefone: telefone,
-        });
-      }
-
-      msg.style.color = "#3c5a2f";
-      msg.textContent = "Consulta marcada com sucesso! Entraremos em contacto para confirmar.";
-      document.getElementById("m-nome").value = "";
-      document.getElementById("m-email").value = "";
-      document.getElementById("m-telefone").value = "";
-      carregarHorariosDisponiveis();
-      if (slotEscolhido && tipo !== "Primeira consulta") {
-        carregarHorariosDoPsicologo(slotEscolhido.psicologoId);
-      }
+      // Cria a consulta, os dados de contacto e reserva a hora numa única
+      // transação: se a hora já tiver sido reservada, nada é escrito.
+      await runTransaction(db, async (tx) => {
+        const slotSnap = await tx.get(slotRef);
+        if (!slotSnap.exists() || slotSnap.data().reservado) throw new Error("HORA_OCUPADA");
+        tx.set(novaConsultaRef, dadosConsulta);
+        tx.set(privadoRef, { clienteEmail: email, clienteTelefone: telefone });
+        tx.update(slotRef, { reservado: true, consultaId: novaConsultaRef.id });
+      });
+      S.slots = S.slots.filter(s => !(s.psicologoId === sl.psicologoId && s.data === sl.data && s.hora === sl.hora));
+      S.cliente = { nome, email };
+      irPara(4);
     } catch (err) {
       console.error("Erro ao marcar consulta:", err);
-      msg.style.color = "#b3452c";
+      btn.disabled = false; msg.className = "msg err";
       if (err.message === "HORA_OCUPADA") {
-        msg.textContent = "Essa hora acabou de ser reservada por outra pessoa. Escolhe outra, por favor.";
-        if (tipo === "Primeira consulta") {
-          carregarHorariosDisponiveis();
-        } else if (slotEscolhido) {
-          carregarHorariosDoPsicologo(slotEscolhido.psicologoId);
-        }
+        msg.textContent = "Essa hora acabou de ser reservada por outra pessoa. Escolha outra, por favor.";
+        S.slots = S.slots.filter(s => !(s.psicologoId === sl.psicologoId && s.data === sl.data && s.hora === sl.hora));
       } else {
-        msg.textContent = "Não foi possível marcar a consulta. Tenta novamente.";
+        msg.textContent = "Não foi possível marcar a consulta. Tente novamente ou fale connosco pelo WhatsApp.";
       }
     }
+  }
+
+  // ---------- Passo 4: Confirmação ----------
+  function renderConfirmacao() {
+    const s = S.servico, sl = S.slot;
+    ui.innerHTML = `<section class="panel success">
+      <div class="icon">✓</div>
+      <h1 class="serif">Consulta marcada</h1>
+      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. A sua ${esc(s.nome.toLowerCase())} ficou marcada para <strong>${fmtDia(sl.data)}, às ${sl.hora}</strong>.</p>
+      <div class="pay">
+        <p><strong>Próximos passos</strong></p>
+        <p style="margin-top:6px">Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.</p>
+        <p style="margin-top:10px"><strong>Formas de pagamento:</strong> MB Way ou transferência bancária em Portugal; Pix no Brasil.</p>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px;">
+        <a class="btn" href="https://essencialmentepsi.com/">Voltar ao site</a>
+        <a class="btn line" href="https://wa.me/351918398277">Falar pelo WhatsApp</a>
+      </div>
+    </section>`;
+  }
+
+  function render() {
+    if (S.passo === 1) renderServico();
+    else if (S.passo === 2) renderDiaHora();
+    else if (S.passo === 3) renderDados();
+    else renderConfirmacao();
+  }
+
+  marcarPassos();
+  carregarDados().then(render).catch(err => {
+    console.error("Erro ao carregar dados:", err);
+    ui.innerHTML = `<section class="panel"><h1 class="serif">Não foi possível carregar a agenda</h1>
+      <p class="lead">Atualize a página ou marque a sua consulta pelo <a href="https://wa.me/351918398277">WhatsApp</a>.</p></section>`;
   });
 </script>
 
