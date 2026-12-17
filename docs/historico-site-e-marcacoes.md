@@ -54,7 +54,7 @@ Resumo do trabalho feito com o Claude sobre o site principal (WordPress) e a app
 
 A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
-**Secções da página inicial:** cabeçalho fixo com logótipo · herói com foto da Hérica (`/wp-content/uploads/2026/12/herica-melo-psicologa.jpg`) · faixa de credenciais (18 anos, 16 anos com adolescentes, doutoramento, TCC) · faixa de temas a deslizar · "Reconhece-se nisto?" · Áreas de acompanhamento (4 cartões com "Saber mais" para as páginas dos nichos) · Serviços e pacotes · Consulta SOS · Grupos e leitura · Psicologia e consumo (palestras) · Direção técnica · Como funciona · Rodapé (contactos, OPP/CRP, Livro de Reclamações, números de emergência).
+**Secções da página inicial:** cabeçalho fixo com logótipo · herói com foto da Hérica (`/wp-content/uploads/2026/12/herica-melo-psicologa-hd.jpg`, média 2697, 1000×1295; substituiu a de 600×777 em 17/12) · faixa de credenciais (18 anos, 16 anos com adolescentes, doutoramento, TCC) · faixa de temas a deslizar · "Reconhece-se nisto?" · Áreas de acompanhamento (4 cartões com "Saber mais" para as páginas dos nichos) · Serviços e pacotes · Consulta SOS · Grupos e leitura · Psicologia e consumo (palestras) · Direção técnica · Como funciona · Rodapé (contactos, OPP/CRP, Livro de Reclamações, números de emergência).
 
 **Páginas de nicho:** herói, temas/sinais, "Como trabalhamos" (4 passos), formato e valores, perguntas frequentes (`<details>`), apresentação da Hérica, links para as outras áreas.
 
