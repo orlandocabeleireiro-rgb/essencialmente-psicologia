@@ -358,7 +358,7 @@
       { nome: "Primeira consulta", primeira: true, eur: "45 €", brl: "R$ 280", dur: "50 min", tag: "Recomendada para começar", desc: tx("Conversamos sobre o que a/o traz e definimos objetivos. A psicóloga é atribuída pela equipa.", "Conversamos sobre o que traz você até aqui e definimos objetivos. A psicóloga é designada pela equipe.") },
       ...S.tipos.filter(t => !/sos|whatsapp/i.test(t.nome)).map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
       { nome: "Aconselhamento via WhatsApp", whatsapp: true, eur: "25 €", brl: "R$ 150", dur: "50 min", tag: "Por mensagem ou áudio", desc: "Aconselhamento psicológico à distância, por chat ou áudio no WhatsApp, na hora marcada." },
-      { nome: "Consulta SOS", sos: true, eur: "55 €", brl: "R$ 330", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição, via WhatsApp. Mostramos as vagas mais próximas, incluindo no próprio dia." },
+      { nome: "Consulta SOS", sos: true, eur: "55 €", brl: "R$ 330", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição. Mostramos as vagas mais próximas, incluindo no próprio dia." },
     ];
     S._servicos = servicos;
     ui.innerHTML = `<section class="panel">
@@ -511,9 +511,9 @@
         <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(precoPrincipal(s))} · ${esc(precoSecundario(s))}` : "A combinar"}</strong></div>
       </div>
       <h1 class="serif">${tx("Os seus dados de contacto", "Seus dados de contato")}</h1>
-      <p class="lead">${(s.whatsapp || s.sos) ? tx("Indique o número de telemóvel com WhatsApp onde quer ser contactada/o.", "Informe o número de celular com WhatsApp em que quer ser contatada/o.") : "Precisamos destes dados para confirmar a consulta e enviar o link da videochamada."}</p>
+      <p class="lead">${s.whatsapp ? tx("Indique o número de telemóvel com WhatsApp onde quer ser contactada/o.", "Informe o número de celular com WhatsApp em que quer ser contatada/o.") : "Precisamos destes dados para confirmar a consulta e enviar o link da videochamada."}</p>
       <label for="m-nome">Nome completo *</label><input id="m-nome" autocomplete="name" placeholder="Ex.: Maria Silva">
-      <label for="m-telefone">${(s.whatsapp || s.sos) ? tx("Telemóvel com WhatsApp *", "Celular com WhatsApp *") : tx("Telemóvel *", "Celular *")}</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="${tx("Ex.: +351 912 345 678", "Ex.: +55 11 91234-5678")}">
+      <label for="m-telefone">${s.whatsapp ? tx("Telemóvel com WhatsApp *", "Celular com WhatsApp *") : tx("Telemóvel *", "Celular *")}</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="${tx("Ex.: +351 912 345 678", "Ex.: +55 11 91234-5678")}">
       <label for="m-email">E-mail *</label><input id="m-email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com">
       <label class="check"><input type="checkbox" id="m-consent"> <span>${tx("Autorizo o tratamento dos meus dados para a marcação e o acompanhamento da consulta, com total sigilo.", "Autorizo o tratamento dos meus dados para o agendamento e o acompanhamento da consulta, com total sigilo.")}</span></label>
       <button type="button" class="btn full" id="btn-marcar">${tx("Confirmar marcação", "Confirmar agendamento")}</button>
@@ -585,7 +585,7 @@
       <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. ${tx("A marcação de", "O agendamento de")} <strong>${esc(s.nome)}</strong> ${tx("ficou feita para", "foi feito para")} <strong>${fmtDia(sl.vData)}, às ${sl.vHora}</strong> (hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? `, ou seja, ${esc(notaHoraPsicologa(sl))}` : ""}).</p>
       <div class="pay">
         <p><strong>Próximos passos</strong></p>
-        <p style="margin-top:6px">${s.whatsapp ? tx("Vamos confirmar a marcação e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp.", "Vamos confirmar o agendamento e enviar os dados de pagamento. No horário agendado, a psicóloga entra em contato com você pelo WhatsApp.") : s.sos ? tx("Vamos contactá-la/o com a maior brevidade para confirmar a consulta SOS e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp.", "Vamos entrar em contato com você o mais rápido possível para confirmar a consulta SOS e enviar os dados de pagamento. No horário agendado, a psicóloga entra em contato com você pelo WhatsApp.") : tx("Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.")}</p>
+        <p style="margin-top:6px">${s.whatsapp ? tx("Vamos confirmar a marcação e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp.", "Vamos confirmar o agendamento e enviar os dados de pagamento. No horário agendado, a psicóloga entra em contato com você pelo WhatsApp.") : s.sos ? tx("Vamos contactá-la/o com a maior brevidade para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato com você o mais rápido possível para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada.") : tx("Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.")}</p>
         <p style="margin-top:10px"><strong>Formas de pagamento:</strong> MB Way ou transferência bancária em Portugal; Pix no Brasil.</p>
       </div>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px;">
