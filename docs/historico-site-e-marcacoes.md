@@ -104,3 +104,7 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 - [ ] Possíveis evoluções da app: escolha de pacote na marcação, NIF para faturação, pagamento online — exigem campos novos no Firestore e atualização das regras de segurança e do admin.
 
 **E-mail de contacto (17/12):** o endereço público passou a ser **geral@essencialmentepsi.com** em todo o site (5 páginas) e no rodapé da app de marcações, em vez de contato@essencialmentepsi.com.
+
+**Google (17/12):**
+- Perfil da Empresa "EssencialMente Psicologia | Dra. Hérica Melo" (conta essencialmente.p@gmail.com, verificado): nova descrição sem hipnoterapia, site submetido de novo (https://essencialmentepsi.com/), link de marcação para marcacoes.essencialmentepsi.com, telefone adicional +351 918 398 277. Faltam a foto e o logótipo, que têm de ser carregados à mão. O horário (seg–sex, 8h–18h) está no fuso do Brasil.
+- Google Search Console: propriedade de domínio `essencialmentepsi.com` validada por registo TXT no DNS da HostGator (`google-site-verification=…`; **não apagar** esse registo). Mapa do site `https://essencialmentepsi.com/wp-sitemap.xml` enviado. Pedida a indexação da página inicial (estava marcada como 404 desde 14/12) e das 4 páginas dos nichos.
