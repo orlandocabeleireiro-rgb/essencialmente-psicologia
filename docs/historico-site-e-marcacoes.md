@@ -137,3 +137,5 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 Pacotes (não aparecem na página pública; são combinados na primeira consulta): 4 sessões a 35 € · R$ 210 por sessão; 8 sessões a 32,50 € · R$ 200 por sessão.
 
 **Correção (17/12):** a Consulta SOS **não** é por WhatsApp. É uma consulta por videochamada, marcada na página de marcações, e os textos voltaram a dizer isso (app e site).
+
+**Tipos de consulta (17/12):** removido o tipo "Acompanhamento", porque é o mesmo que "Psicoterapia individual". Ficam: Psicoterapia individual, Orientação de carreira, Orientação a pais de adolescentes, Psicoterapia de casal, Psicoterapia breve / Triagem (mais os fixos no código: Primeira consulta, Aconselhamento via WhatsApp, Consulta SOS).
