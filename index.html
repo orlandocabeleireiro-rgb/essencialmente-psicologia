@@ -368,7 +368,6 @@
       ${(() => { const acomp = servicos.map((s, i) => [s, i]).filter(([s]) => !s.primeira && !s.sos && !s.whatsapp); return acomp.length ? `<p class="group-label">Acompanhamento</p>${acomp.map(([s, i]) => cartaoServico(s, i)).join("")}` : ""; })()}
       <p class="group-label">${tx("À distância, por WhatsApp", "A distância, por WhatsApp")}</p>
       ${cartaoServico(servicos.find(s => s.whatsapp), servicos.findIndex(s => s.whatsapp))}
-      <div class="packs"><strong>Pacotes de psicoterapia individual:</strong> 4 sessões a 45 € · R$ 270 cada, ou 8 sessões a 42,50 € · R$ 255 cada. ${tx("Combinamos consigo depois da primeira consulta.", "Combinamos com você depois da primeira consulta.")}</div>
       <p class="group-label">Precisa de ajuda hoje?</p>
       ${cartaoServico(servicos.find(s => s.sos), servicos.findIndex(s => s.sos))}
       <p class="cal-note">A consulta SOS não substitui os serviços de urgência. Em perigo imediato, ligue 112 (Portugal) ou 188 / 192 (Brasil).</p>
