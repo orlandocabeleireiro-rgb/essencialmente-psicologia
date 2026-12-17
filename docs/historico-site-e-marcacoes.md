@@ -1,0 +1,94 @@
+# Histórico — site essencialmentepsi.com e app de marcações (15–17 dez. 2026)
+
+Resumo do trabalho feito com o Claude sobre o site principal (WordPress) e a app de marcações deste repositório.
+
+---
+
+## 1. Posicionamento definido
+
+**Diretora técnica:** Hérica Melo — psicóloga há 18 anos (16 anos como psicóloga escolar na UFPI / Colégio Técnico de Teresina), doutoramento em Psicologia em Portugal (consumo conspícuo e sustentável), mestrado em Desenvolvimento e Meio Ambiente, especialização avançada em TCC, especialização em Neuropsicologia em curso. OPP n.º 029584 · CRP 21/00803. Coordena o clube de leitura **Livros e Conexões** (só este aparece no site).
+
+**Quatro nichos clínicos:**
+1. Adolescentes e famílias (inclui orientação a pais)
+2. Carreira e escolhas de vida (orientação vocacional e de carreira)
+3. Mudanças, perdas e recomeços (imigração, luto, separações, maternidade)
+4. Ansiedade, autoestima e relações (inclui terapia de casal)
+
+**Assinaturas (não são nichos de atendimento):**
+- Psicologia e literatura → clube Livros e Conexões (aberto, não terapêutico) + grupos terapêuticos "Leituras que cuidam" (fechados, 6–10 pessoas, 6–8 encontros, entrevista prévia, acordo de sigilo). Inscrições "em breve".
+- Comportamento de consumo → secção "Psicologia, consumo e vida contemporânea" com palestras/workshops para escolas, universidades e empresas.
+
+**Preços** (euros baseados na Saúde da Mente; reais = euros × 6):
+
+| Serviço | Portugal | Brasil |
+|---|---|---|
+| Primeira consulta / Psicoterapia individual (50 min) | 50 € | R$ 300 |
+| Pacote 4 sessões | 45 €/sessão | R$ 270/sessão |
+| Pacote 8 sessões | 42,50 €/sessão | R$ 255/sessão |
+| Orientação de carreira (pacote de 4 sessões) | 45 €/sessão | R$ 270/sessão |
+| Orientação a pais de adolescentes | 50 € | R$ 300 |
+| Psicoterapia de casal (60 min) | 65 € | R$ 390 |
+| Consulta SOS (50 min, no próprio dia, via WhatsApp) | 60 € | R$ 360 |
+
+**Pagamento:** MB Way ou transferência bancária (Portugal); Pix (Brasil). Não há pagamento online.
+
+**Contactos:** WhatsApp Portugal +351 918 398 277 (principal) · WhatsApp Brasil +55 86 99432-4278 · contato@essencialmentepsi.com · Instagram @essencialmente.psi.
+
+---
+
+## 2. Site principal (WordPress — não está neste repositório)
+
+- Tema Kava + Elementor (grátis). As páginas novas **não** usam Elementor: cada uma é um bloco "HTML personalizado" (Gutenberg) com template `elementor_canvas` (sem cabeçalho/rodapé do tema). O cabeçalho, rodapé, CSS e JS vivem dentro do próprio HTML da página.
+- Todas as classes CSS têm prefixo `em-` (ex.: `em-btn`, `em-card`, `em-row`, `em-wrap`) dentro de `.em-site`, porque o tema tem classes Bootstrap (`.row`, `.btn`, `.card`) que entravam em conflito.
+- A ModSecurity do alojamento bloqueia uploads `.webp` pela REST API (erro 406). Usar JPEG/PNG.
+
+**Páginas publicadas:**
+
+| ID | Página | Endereço |
+|---|---|---|
+| 2615 | Início (página inicial) | `/` (slug `inicio`) |
+| 2629 | Psicologia para adolescentes e famílias | `/psicologia-adolescentes-online/` |
+| 2630 | Orientação vocacional e de carreira | `/orientacao-de-carreira-online/` |
+| 2631 | Mudanças, perdas e recomeços | `/mudancas-perdas-e-recomecos/` |
+| 2632 | Ansiedade, autoestima e relações | `/ansiedade-autoestima-e-relacoes/` |
+
+A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
+
+**Secções da página inicial:** cabeçalho fixo com logótipo · herói com foto da Hérica (`/wp-content/uploads/2026/12/herica-melo-psicologa.jpg`) · faixa de credenciais (18 anos, 16 anos com adolescentes, doutoramento, TCC) · faixa de temas a deslizar · "Reconhece-se nisto?" · Áreas de acompanhamento (4 cartões com "Saber mais" para as páginas dos nichos) · Serviços e pacotes · Consulta SOS · Grupos e leitura · Psicologia e consumo (palestras) · Direção técnica · Como funciona · Rodapé (contactos, OPP/CRP, Livro de Reclamações, números de emergência).
+
+**Páginas de nicho:** herói, temas/sinais, "Como trabalhamos" (4 passos), formato e valores, perguntas frequentes (`<details>`), apresentação da Hérica, links para as outras áreas.
+
+**Movimento** (bloco `<!--em-motion--> … <!--/em-motion-->` no fim de cada página): entrada do herói, aparecimento das secções com IntersectionObserver, forma orgânica animada atrás da foto, contadores 18/16, faixa de temas em loop, cabeçalho fixo translúcido ao descer, hover em cartões/botões. Tudo desligado com `prefers-reduced-motion`.
+
+**Outras alterações no WordPress:**
+- Página inicial corrigida (dava 404 porque "página estática" não tinha página escolhida).
+- 1.746 comentários de spam movidos para o lixo; comentários e pingbacks desligados em todo o site.
+- Plugins ativos: Elementor, Essential Addons, Header Footer Builder, Smash Balloon Instagram, Templately, UAE, Ultimate Post Kit, UpdraftPlus, Widgets Google Avaliações, WPForms Lite, Yoast Duplicate Post. **Não há plugin de SEO.**
+
+**E-mail:** contato@essencialmentepsi.com é Titan Email (via HostGator). DNS na HostGator Brasil (ns706/ns707.hostgator.com.br). SPF do Titan já existia; DKIM (`titan1._domainkey`) foi criado em 17/12 pelo assistente do Titan.
+
+---
+
+## 3. App de marcações (este repositório)
+
+**Commits de 17/12/2026 (ramo `main`):**
+1. `78b518a` — visual igual ao site (cores, letras, logótipo, rodapé, textos com "você").
+2. `c40c8c9` — marcação por passos, inspirada em marcacoes.saudedamente.pt:
+   1. **Serviço** — cartões com preço €/R$ e duração; "Primeira consulta" (fixa) + tipos de `tiposConsulta`; informação dos pacotes; cartão "Consulta SOS" que abre o WhatsApp.
+   2. **Dia e hora** — calendário mensal com dias com vagas destacados (abre no primeiro dia livre); horas agrupadas por psicóloga; na primeira consulta só aparecem horas (psicóloga atribuída pela equipa, só psicólogas com `atendePrimeiraConsulta`); pedido de contacto para a lista de espera.
+   3. **Os seus dados** — resumo (serviço, psicóloga, data/hora, valor) + nome, telemóvel, e-mail e autorização de tratamento de dados (não é gravada).
+   4. **Confirmação** — próximos passos e formas de pagamento.
+- Os preços mostrados vêm do objeto `PRECOS` em `index.html`, por correspondência com o **nome** do tipo de consulta (casal, carreira/vocacional, pais/parental, adolesc, grupo; o resto = psicoterapia individual). Tipos novos com outros nomes precisam de entrada nova em `PRECOS`.
+- `sw.js`: cache passou para `essencialmente-shell-v2`.
+- `admin.html` não foi alterado.
+
+---
+
+## 4. Pendentes
+
+- [ ] Abrir horários na agenda (admin.html) — hoje não há vagas, por isso o calendário aparece vazio.
+- [ ] Criar tipos de consulta com os nomes do site: Psicoterapia individual, Orientação de carreira, Orientação a pais de adolescentes, Psicoterapia de casal (hoje só existe "Acompanhamento").
+- [ ] Ativar o encaminhamento contato@essencialmentepsi.com → essencialmente.p@gmail.com no Titan (Definições → Preferências → Encaminhamento → "Encaminhe e-mails"), quando o Titan reconhecer o DKIM; confirmar com o código enviado para o Gmail.
+- [ ] Registo da EssencialMente na ERS (depois, acrescentar o n.º no rodapé do site).
+- [ ] SEO: instalar Yoast SEO (descrições por página) e registar o site no Google Search Console.
+- [ ] Possíveis evoluções da app: escolha de pacote na marcação, NIF para faturação, pagamento online — exigem campos novos no Firestore e atualização das regras de segurança e do admin.
