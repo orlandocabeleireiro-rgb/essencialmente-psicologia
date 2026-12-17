@@ -479,7 +479,11 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
       <h3 style="margin-bottom:0;">Detalhes do psicólogo</h3>
     </div>
-    <div class="modal-linha"><b>Nome:</b> <span id="dp-nome"></span></div>
+    <div class="modal-linha" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><b>Nome:</b>
+      <input type="text" id="dp-nome" style="flex:1; min-width:160px; padding:7px 9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;">
+      <button type="button" id="btn-guardar-nome-psicologo" style="padding:7px 12px; background:var(--forest); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:0.85rem;">Guardar</button>
+    </div>
+    <p id="msg-dp-nome" style="font-size:0.8rem; margin:-4px 0 8px;"></p>
     <div class="modal-linha"><b>Email:</b> <span id="dp-email"></span></div>
     <div class="modal-linha"><b>Telefone:</b> <span id="dp-telefone"></span></div>
     <div class="modal-linha"><b>Especialidade:</b> <span id="dp-especialidade"></span></div>
@@ -886,7 +890,8 @@
     if (!p) return;
     psicologoAtualId = id;
 
-    document.getElementById("dp-nome").textContent = p.nome || "-";
+    document.getElementById("dp-nome").value = p.nome && p.nome !== "Sem nome" ? p.nome : "";
+    document.getElementById("msg-dp-nome").textContent = "";
     document.getElementById("dp-email").textContent = p.email || "(ainda não disponível — entra no painel para sincronizar)";
     document.getElementById("dp-telefone").textContent = p.telefone || "-";
     document.getElementById("dp-especialidade").textContent = p.especialidade || "-";
@@ -913,6 +918,34 @@
 
     document.getElementById("modal-fundo-psicologo").classList.add("ativo");
   }
+
+  // Mudar o nome do psicólogo (é o nome que aparece no site público e na agenda).
+  document.getElementById("btn-guardar-nome-psicologo").addEventListener("click", async () => {
+    if (!psicologoAtualId) return;
+    const nome = document.getElementById("dp-nome").value.trim();
+    const msg = document.getElementById("msg-dp-nome");
+    if (!nome) {
+      msg.style.color = "#b3452c";
+      msg.textContent = "Escreva um nome.";
+      return;
+    }
+    msg.style.color = "var(--ink)";
+    msg.textContent = "A guardar...";
+    try {
+      await updateDoc(doc(db, "psicologos", psicologoAtualId), { nome });
+      const p = listaPsicologosParaAtribuir.find(x => x.id === psicologoAtualId);
+      if (p) p.nome = nome;
+      if (psicologoAtualId === window.meuUid) window.meuNome = nome;
+      carregarListaGerirPsicologos();
+      carregarAgenda();
+      msg.style.color = "#3c6b2f";
+      msg.textContent = "Nome guardado.";
+    } catch (err) {
+      console.error("Erro ao guardar nome:", err);
+      msg.style.color = "#b3452c";
+      msg.textContent = "Não foi possível guardar: " + err.message;
+    }
+  });
 
   document.getElementById("btn-fechar-modal-psicologo").addEventListener("click", () => {
     document.getElementById("modal-fundo-psicologo").classList.remove("ativo");
