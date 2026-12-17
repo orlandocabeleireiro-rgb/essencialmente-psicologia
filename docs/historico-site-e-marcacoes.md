@@ -103,6 +103,12 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 - Mudar o fuso de uma psicóloga não altera horários já abertos nem consultas marcadas (o admin avisa antes de gravar).
 - `sw.js`: cache `essencialmente-shell-v5`.
 
+**Português de Portugal / do Brasil (17/12):**
+- A app escolhe a variante pelo fuso do cliente (Brasil → PT-BR; Portugal, Açores, Madeira → PT-PT). Noutros países decide pela língua do navegador (`pt-BR` → Brasil; tudo o resto → Portugal). Ao trocar o fuso no seletor, a variante acompanha.
+- Muda: telemóvel/celular, contacto/contato, marcação/agendamento, equipa/equipe, "contacta-a/o"/"entra em contato com você", "consigo"/"com você", exemplo do número (+351 / +55), `lang` da página e o passo 3 ("Os seus dados"/"Seus dados").
+- Clientes PT-BR veem o preço em R$ primeiro e os botões de WhatsApp vão para o número do Brasil (+55 86 99432-4278); os restantes para o de Portugal (+351 918 398 277).
+- O que é gravado no Firestore não muda. Os textos estão em `tx("PT", "BR")` em `index.html`.
+
 ## 4. Pendentes
 
 - [ ] Abrir horários na agenda (admin.html) — hoje não há vagas, por isso o calendário aparece vazio.
