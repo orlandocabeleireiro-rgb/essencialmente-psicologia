@@ -126,3 +126,9 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 - Google Search Console: propriedade de domínio `essencialmentepsi.com` validada por registo TXT no DNS da HostGator (`google-site-verification=…`; **não apagar** esse registo). Mapa do site `https://essencialmentepsi.com/wp-sitemap.xml` enviado. Pedida a indexação da página inicial (estava marcada como 404 desde 14/12) e das 4 páginas dos nichos.
 
 **Pacotes (17/12):** retirada da página de marcações a faixa "Pacotes de psicoterapia individual" (4/8 sessões com valor por sessão mais baixo), por precaução com o art. 20 d) do Código de Ética do CFP (preço como propaganda). Os pacotes passam a ser combinados na primeira consulta. Os valores de cada serviço continuam visíveis, de forma neutra.
+
+**SEO no WordPress (17/12):** criado o mu-plugin `wp-content/mu-plugins/em-seo.php` (cópia em `docs/wordpress/em-seo.php`). Dá a cada uma das 5 páginas um título e uma descrição próprios, mais as etiquetas Open Graph com a foto HD. Para mudar os textos, edita-se o mapa em `em_seo_dados()` (pelo Gestor de Ficheiros do cPanel).
+
+**"Programa" em vez de "Pacote" (17/12):** na app ("Orientação de carreira") e no site (página inicial e página de carreira), "Pacote de 4 sessões" passou a "Programa de 4 sessões". A frase "Valores, pacotes de sessões e horários…" passou a "Valores e horários disponíveis na página de marcações."
+
+**Agenda (17/12):** horário da Hérica (hora de Portugal): terça a sexta às 10:00, 16:00, 17:00 e 18:00; sábado às 10:00 e 11:00. São inícios de hora em hora, porque as consultas têm 50 min. Abertos os horários de 18/12 a 30/12, exceto 24 e 25/12. Fechadas as meias-horas e as 19:00 que estavam livres em 17, 18 e 22/12.
