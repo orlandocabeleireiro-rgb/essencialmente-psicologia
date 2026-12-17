@@ -95,6 +95,10 @@
   .recap div:last-child{ border-bottom:none; background:var(--sage-soft); }
   .recap span{ color:var(--muted); font-size:14px; }
   .recap strong{ text-align:right; }
+  .recap small{ flex-basis:100%; text-align:right; color:var(--muted); font-size:13px; margin-top:-8px; }
+  .fuso{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:12px; font-size:13px; color:var(--muted); }
+  .fuso select{ flex:1 1 220px; min-width:0; padding:8px 10px; border:1px solid var(--card-line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; }
+  .fuso label{ display:inline; margin:0; font-size:13px; font-weight:500; letter-spacing:0; text-transform:none; }
 
   label{ display:block; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px; }
   input, textarea{ width:100%; font-family:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px; transition:border-color .2s, box-shadow .2s; }
@@ -191,13 +195,72 @@
 
   // ---------- Utilitários ----------
   const pad = (n) => String(n).padStart(2, "0");
-  const dataHojeStr = () => { const a = new Date(); return `${a.getFullYear()}-${pad(a.getMonth() + 1)}-${pad(a.getDate())}`; };
-  const horaAgoraStr = () => { const a = new Date(); return `${pad(a.getHours())}:${pad(a.getMinutes())}`; };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   const DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
   const fmtDia = (iso) => { const [y, m, d] = iso.split("-").map(Number); const dt = new Date(y, m - 1, d); return `${DIAS[dt.getDay()]}, ${d} de ${MESES[m - 1]}`; };
+
+  // ---------- Fusos horários ----------
+  // Cada psicóloga abre os horários na hora do seu país (campo "fuso" em
+  // psicologos/{id}, definido no admin; sem campo = hora de Lisboa). Os
+  // documentos guardam "data"/"hora" nesse fuso e NÃO mudam. Aqui só se
+  // converte para mostrar ao cliente na hora do sítio onde ele está.
+  const FUSO_PADRAO = "Europe/Lisbon";
+  const FUSOS = [
+    ["Europe/Lisbon", "Portugal continental e Madeira"],
+    ["Atlantic/Azores", "Açores"],
+    ["America/Sao_Paulo", "Brasil — Brasília, São Paulo, Rio, Nordeste"],
+    ["America/Manaus", "Brasil — Amazonas, Mato Grosso, Rondônia, Roraima"],
+    ["America/Rio_Branco", "Brasil — Acre"],
+    ["America/Noronha", "Brasil — Fernando de Noronha"],
+    ["Europe/London", "Reino Unido e Irlanda"],
+    ["Europe/Paris", "Europa Central (Espanha, França, Alemanha, Suíça…)"],
+    ["America/New_York", "EUA e Canadá — costa leste"],
+  ];
+  const FUSOS_BRASIL = /^America\/(Sao_Paulo|Manaus|Rio_Branco|Noronha|Fortaleza|Recife|Bahia|Belem|Maceio|Araguaina|Santarem|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Eirunepe)$/;
+  const fusoValido = (tz) => { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; } };
+  const nomeFuso = (tz) => (FUSOS.find(f => f[0] === tz) || [])[1] || String(tz).split("/").pop().replace(/_/g, " ");
+  const cidadeFuso = (tz) => ({ "Europe/Lisbon": "Lisboa", "Atlantic/Madeira": "Lisboa", "Atlantic/Azores": "Açores", "America/Sao_Paulo": "Brasília", "America/Noronha": "Fernando de Noronha", "Europe/London": "Londres", "Europe/Paris": "Paris", "America/New_York": "Nova Iorque" })[tz] || String(tz).split("/").pop().replace(/_/g, " ");
+  // Data e hora (AAAA-MM-DD, HH:MM) de um instante num fuso.
+  function partesNoFuso(ms, tz) {
+    const o = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
+    return { data: `${o.year}-${o.month}-${o.day}`, hora: `${o.hour === "24" ? "00" : o.hour}:${o.minute}` };
+  }
+  function desvioMin(ms, tz) {
+    const p = partesNoFuso(ms, tz);
+    const [y, m, d] = p.data.split("-").map(Number); const [h, mi] = p.hora.split(":").map(Number);
+    return (Date.UTC(y, m - 1, d, h, mi) - Math.floor(ms / 60000) * 60000) / 60000;
+  }
+  // Instante (ms) de uma data/hora "de parede" num fuso.
+  function instante(data, hora, tz) {
+    const [y, m, d] = data.split("-").map(Number); const [h, mi] = hora.split(":").map(Number);
+    const local = Date.UTC(y, m - 1, d, h, mi);
+    let t = local - desvioMin(local, tz) * 60000;
+    t = local - desvioMin(t, tz) * 60000; // segunda passagem acerta mudanças de hora
+    return t;
+  }
+  const fusoPsicologa = (id) => { const f = S.psicologos.get(id)?.fuso; return f && fusoValido(f) ? f : FUSO_PADRAO; };
+  function fusoInicialCliente() {
+    try { const g = localStorage.getItem("em-fuso"); if (g && fusoValido(g)) return g; } catch {}
+    try { const d = Intl.DateTimeFormat().resolvedOptions().timeZone; if (d && fusoValido(d)) return d; } catch {}
+    return FUSO_PADRAO;
+  }
+  const hojeCliente = () => partesNoFuso(Date.now(), S.fuso).data;
+  const clienteNoBrasil = () => FUSOS_BRASIL.test(S.fuso);
+  // Preço na moeda do país do cliente primeiro.
+  const precoPrincipal = (s) => clienteNoBrasil() ? s.brl : s.eur;
+  const precoSecundario = (s) => clienteNoBrasil() ? s.eur : s.brl;
+  // Converte cada horário para o fuso do cliente (vData / vHora).
+  function aplicarFuso() { S.slots.forEach(s => { const v = partesNoFuso(s.ms, S.fuso); s.vData = v.data; s.vHora = v.hora; }); }
+  // "15:00 (hora de Lisboa)" quando a psicóloga está noutro fuso.
+  function notaHoraPsicologa(sl) {
+    const tz = fusoPsicologa(sl.psicologoId);
+    if (desvioMin(sl.ms, tz) === desvioMin(sl.ms, S.fuso)) return "";
+    return `${sl.data !== sl.vData ? fmtDia(sl.data) + ", " : ""}${sl.hora} na hora de ${cidadeFuso(tz)}`;
+  }
 
   // Valores mostrados ao cliente (o nome vem da coleção "tiposConsulta").
   const PRECOS = [
@@ -211,7 +274,8 @@
   const infoServico = (nome) => PRECOS.find(p => p.chave.test(nome));
 
   // ---------- Estado ----------
-  const S = { passo: 1, servico: null, mes: null, dia: null, slot: null, psicologos: new Map(), slots: [], tipos: [] };
+  const S = { passo: 1, servico: null, mes: null, dia: null, slot: null, psicologos: new Map(), slots: [], tipos: [], fuso: FUSO_PADRAO };
+  S.fuso = fusoInicialCliente();
   const ui = document.getElementById("app");
 
   function marcarPassos() {
@@ -226,16 +290,19 @@
 
   // ---------- Dados ----------
   async function carregarDados() {
-    const agoraChave = dataHojeStr() + horaAgoraStr();
     const [snapPsi, snapDisp, snapTipos] = await Promise.all([
       getDocs(collection(db, "psicologos")),
       getDocs(query(collection(db, "disponibilidade"), where("reservado", "==", false))),
       getDocs(query(collection(db, "tiposConsulta"), orderBy("criadoEm", "asc"))).catch(() => ({ docs: [] })),
     ]);
     snapPsi.forEach(d => S.psicologos.set(d.id, { id: d.id, ...d.data() }));
+    const agora = Date.now();
     S.slots = snapDisp.docs.map(d => d.data())
-      .filter(d => d.data && d.hora && `${d.data}${d.hora}` > agoraChave && S.psicologos.has(d.psicologoId))
-      .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+      .filter(d => d.data && d.hora && S.psicologos.has(d.psicologoId))
+      .map(d => ({ ...d, ms: instante(d.data, d.hora, fusoPsicologa(d.psicologoId)) }))
+      .filter(d => d.ms > agora)
+      .sort((a, b) => a.ms - b.ms);
+    aplicarFuso();
     S.tipos = snapTipos.docs.map(d => d.data()).filter(t => t.nome && t.nome !== "Primeira consulta");
   }
 
@@ -246,8 +313,8 @@
       const unicos = new Map();
       S.slots.forEach(s => {
         if (!S.psicologos.get(s.psicologoId)?.atendePrimeiraConsulta) return;
-        const k = `${s.data}|${s.hora}`;
-        if (!unicos.has(k)) unicos.set(k, s);
+        // Psicólogas em fusos diferentes podem ter o mesmo instante com horas diferentes.
+        if (!unicos.has(s.ms)) unicos.set(s.ms, s);
       });
       return [...unicos.values()];
     }
@@ -256,7 +323,7 @@
 
   // ---------- Passo 1: Serviço ----------
   function cartaoServico(s, i) {
-    const precoHtml = s.eur ? `<div class="price"><strong>${esc(s.eur)}</strong><span>${esc(s.brl)}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
+    const precoHtml = s.eur ? `<div class="price"><strong>${esc(precoPrincipal(s))}</strong><span>${esc(precoSecundario(s))}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
     return `<button class="svc${s.sos ? " sos" : ""}" data-i="${i}" type="button">
       <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
       <div class="meta"><span>⏱ ${esc(s.dur)}</span>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div></div>
@@ -293,15 +360,17 @@
   // ---------- Passo 2: Dia e hora ----------
   function renderDiaHora() {
     const lista = slotsDoServico();
-    const dias = new Set(lista.map(s => s.data));
+    const dias = new Set(lista.map(s => s.vData));
     if (!S.mes) {
-      const primeiro = lista[0]?.data || dataHojeStr();
+      const primeiro = lista[0]?.vData || hojeCliente();
       const [y, m] = primeiro.split("-").map(Number);
       S.mes = { y, m };
-      if (lista.length && !S.dia) S.dia = lista[0].data;
+      if (lista.length && !S.dia) S.dia = lista[0].vData;
     }
     const { y, m } = S.mes;
-    const hoje = new Date(); const mesAtual = hoje.getFullYear() * 12 + hoje.getMonth();
+    const [hy, hm] = hojeCliente().split("-").map(Number); const mesAtual = hy * 12 + (hm - 1);
+    const opcoesFuso = (FUSOS.some(f => f[0] === S.fuso) ? FUSOS : [[S.fuso, nomeFuso(S.fuso)], ...FUSOS])
+      .map(([tz, nome]) => `<option value="${esc(tz)}"${tz === S.fuso ? " selected" : ""}>${esc(nome)}</option>`).join("");
     const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;
     const nDias = new Date(y, m, 0).getDate();
     let cells = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d => `<div class="wd">${d}</div>`).join("");
@@ -316,10 +385,10 @@
     if (!lista.length) {
       slotsHtml = `<div class="empty"><p>De momento não há horários disponíveis para este serviço.</p></div>`;
     } else if (S.dia) {
-      const doDia = lista.filter(s => s.data === S.dia);
+      const doDia = lista.filter(s => s.vData === S.dia);
       if (S.servico.primeira) {
         slotsHtml = `<div class="pro"><div class="pro-name">Horários disponíveis</div><div class="pro-role">A psicóloga é atribuída pela equipa depois da marcação.</div>
-          <div class="times">${doDia.map(s => `<button type="button" class="time" data-k="${esc(s.psicologoId)}|${s.data}|${s.hora}">${s.hora}</button>`).join("")}</div></div>`;
+          <div class="times">${doDia.map(s => `<button type="button" class="time" data-k="${esc(s.psicologoId)}|${s.data}|${s.hora}">${s.vHora}</button>`).join("")}</div></div>`;
       } else {
         const porPsi = new Map();
         doDia.forEach(s => { if (!porPsi.has(s.psicologoId)) porPsi.set(s.psicologoId, []); porPsi.get(s.psicologoId).push(s); });
@@ -328,7 +397,7 @@
           const nome = p.nome || arr[0].psicologoNome || "Psicóloga";
           const papel = p.titulo || p.especialidade || "Psicóloga";
           return `<div class="pro"><div class="pro-name">${esc(nome)}</div><div class="pro-role">${esc(papel)}</div>
-            <div class="times">${arr.map(s => `<button type="button" class="time" data-k="${esc(id)}|${s.data}|${s.hora}">${s.hora}</button>`).join("")}</div></div>`;
+            <div class="times">${arr.map(s => `<button type="button" class="time" data-k="${esc(id)}|${s.data}|${s.hora}">${s.vHora}</button>`).join("")}</div></div>`;
         }).join("");
       }
       slotsHtml = `<h3 class="serif">${cap(fmtDia(S.dia))}</h3>` + slotsHtml;
@@ -346,7 +415,7 @@
         </div></div>` : "";
 
     ui.innerHTML = `<section class="panel">
-      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.nome)}${S.servico.eur ? " · " + esc(S.servico.eur) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
+      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.nome)}${S.servico.eur ? " · " + esc(precoPrincipal(S.servico)) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
       <h1 class="serif">Escolha o dia e a hora</h1>
       <p class="lead">${S.servico.sos ? "Atendimento prioritário: o calendário abre na vaga mais próxima. Escolha o primeiro horário que lhe for possível." : S.servico.whatsapp ? "Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp, por mensagem ou áudio." : "O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres."}</p>
       <div class="cal">
@@ -356,7 +425,10 @@
           <button type="button" class="cal-nav" id="mes-seg" aria-label="Mês seguinte">›</button>
         </div>
         <div class="cal-grid">${cells}</div>
-        <p class="cal-note">Horas de Portugal continental (Lisboa).</p>
+        <div class="fuso">
+          <label for="sel-fuso">Horários mostrados na hora de:</label>
+          <select id="sel-fuso">${opcoesFuso}</select>
+        </div>
       </div>
       <div class="slots">${slotsHtml}</div>
       ${espera}
@@ -365,12 +437,17 @@
     document.getElementById("alt-servico").onclick = () => irPara(1);
     document.getElementById("mes-ant").onclick = () => { S.mes = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }; S.dia = null; renderDiaHora(); };
     document.getElementById("mes-seg").onclick = () => { S.mes = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 }; S.dia = null; renderDiaHora(); };
+    document.getElementById("sel-fuso").onchange = (e) => {
+      S.fuso = e.target.value;
+      try { localStorage.setItem("em-fuso", S.fuso); } catch {}
+      aplicarFuso(); S.mes = null; S.dia = null; renderDiaHora();
+    };
     ui.querySelectorAll(".day.avail").forEach(b => b.onclick = () => { S.dia = b.dataset.dia; renderDiaHora(); });
     ui.querySelectorAll(".time").forEach(b => b.onclick = () => {
       const [psicologoId, data, hora] = b.dataset.k.split("|");
       const p = S.psicologos.get(psicologoId) || {};
       const orig = lista.find(s => s.psicologoId === psicologoId && s.data === data && s.hora === hora) || {};
-      S.slot = { psicologoId, data, hora, psicologoNome: p.nome || orig.psicologoNome || "" };
+      S.slot = { psicologoId, data, hora, ms: orig.ms, vData: orig.vData, vHora: orig.vHora, psicologoNome: p.nome || orig.psicologoNome || "" };
       irPara(3);
     });
     const be = document.getElementById("btn-espera");
@@ -407,8 +484,8 @@
       <div class="recap">
         <div><span>Serviço</span><strong>${esc(s.nome)}</strong></div>
         <div><span>Psicóloga</span><strong>${s.primeira ? "Atribuída pela equipa" : esc(sl.psicologoNome)}</strong></div>
-        <div><span>Data e hora</span><strong>${fmtDia(sl.data)} · ${sl.hora}</strong></div>
-        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(s.eur)} · ${esc(s.brl)}` : "A combinar"}</strong></div>
+        <div><span>Data e hora</span><strong>${fmtDia(sl.vData)} · ${sl.vHora}</strong><small>Na hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? ` (${esc(notaHoraPsicologa(sl))})` : ""}</small></div>
+        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(precoPrincipal(s))} · ${esc(precoSecundario(s))}` : "A combinar"}</strong></div>
       </div>
       <h1 class="serif">Os seus dados de contacto</h1>
       <p class="lead">${s.whatsapp ? "Indique o número de telemóvel com WhatsApp onde quer ser contactada/o." : "Precisamos destes dados para confirmar a consulta e enviar o link da videochamada."}</p>
@@ -482,7 +559,7 @@
     ui.innerHTML = `<section class="panel success">
       <div class="icon">✓</div>
       <h1 class="serif">Consulta marcada</h1>
-      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. A marcação de <strong>${esc(s.nome)}</strong> ficou feita para <strong>${fmtDia(sl.data)}, às ${sl.hora}</strong>.</p>
+      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. A marcação de <strong>${esc(s.nome)}</strong> ficou feita para <strong>${fmtDia(sl.vData)}, às ${sl.vHora}</strong> (hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? `, ou seja, ${esc(notaHoraPsicologa(sl))}` : ""}).</p>
       <div class="pay">
         <p><strong>Próximos passos</strong></p>
         <p style="margin-top:6px">${s.whatsapp ? "Vamos confirmar a marcação e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp." : s.sos ? "Vamos contactá-la/o com a maior brevidade para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada." : "Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada."}</p>

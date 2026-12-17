@@ -484,6 +484,11 @@
     <div class="modal-linha"><b>Telefone:</b> <span id="dp-telefone"></span></div>
     <div class="modal-linha"><b>Especialidade:</b> <span id="dp-especialidade"></span></div>
     <div class="modal-linha"><b>Papel:</b> <span id="dp-papel"></span></div>
+    <div class="modal-linha" style="margin-top:10px;">
+      <label for="dp-fuso" style="font-weight:600; display:block; margin-bottom:4px;">Fuso horário da agenda</label>
+      <select id="dp-fuso" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.88rem;"></select>
+      <p style="font-size:0.78rem; color:#888; margin:6px 0 0;">As horas que este psicólogo abre na Agenda ficam neste fuso. Os clientes veem-nas convertidas para a hora do país onde estão.</p>
+    </div>
 
     <div id="dp-bloco-opcoes" style="margin-top:14px; padding-top:14px; border-top:1px solid #eee;">
       <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; cursor:pointer; margin-bottom:10px;">
@@ -820,6 +825,21 @@
 
   let listaPsicologosParaAtribuir = [];
 
+  // Fuso em que cada psicólogo abre os horários (campo "fuso" em psicologos/{id}).
+  // As horas gravadas na agenda e nas consultas ficam sempre nesse fuso; a
+  // página pública converte-as para a hora do cliente. Sem campo = Lisboa.
+  const FUSO_PADRAO = "Europe/Lisbon";
+  const FUSOS_AGENDA = [
+    ["Europe/Lisbon", "Portugal continental e Madeira (Lisboa)"],
+    ["Atlantic/Azores", "Açores"],
+    ["America/Sao_Paulo", "Brasil — Brasília, São Paulo, Rio, Nordeste"],
+    ["America/Manaus", "Brasil — Amazonas, Mato Grosso, Rondônia, Roraima"],
+    ["America/Rio_Branco", "Brasil — Acre"],
+    ["Europe/London", "Reino Unido e Irlanda"],
+    ["Europe/Paris", "Europa Central (Espanha, França, Alemanha…)"],
+  ];
+  const cidadeFuso = (tz) => ({ "Europe/Lisbon": "Lisboa", "America/Sao_Paulo": "Brasília" })[tz] || String(tz).split("/").pop().replace(/_/g, " ");
+
   async function carregarListaPsicologosParaAtribuir() {
     try {
       const snap = await getDocs(collection(db, "psicologos"));
@@ -834,6 +854,7 @@
           especialidade: docSnap.data().especialidade || "",
           atendePrimeiraConsulta: !!docSnap.data().atendePrimeiraConsulta,
           permissoes: docSnap.data().permissoes || {},
+          fuso: docSnap.data().fuso || FUSO_PADRAO,
         });
       });
     } catch (err) {
@@ -896,6 +917,11 @@
     chkAtendePrimeira.checked = !!p.atendePrimeiraConsulta;
     chkAtendePrimeira.onchange = (e) => alternarAtendePrimeiraConsulta(p.id, e.target.checked);
 
+    const selFuso = document.getElementById("dp-fuso");
+    const lista = FUSOS_AGENDA.some(f => f[0] === p.fuso) ? FUSOS_AGENDA : [[p.fuso, p.fuso], ...FUSOS_AGENDA];
+    selFuso.innerHTML = lista.map(([tz, nome]) => `<option value="${escapeHtml(tz)}"${tz === p.fuso ? " selected" : ""}>${escapeHtml(nome)}</option>`).join("");
+    selFuso.onchange = (e) => alterarFuso(p.id, e.target.value, p.fuso);
+
     const containerPermissoes = document.getElementById("dp-permissoes");
     containerPermissoes.innerHTML = p.role === "admin"
       ? ""
@@ -934,6 +960,23 @@
       console.error("Erro ao atualizar:", err);
       alert("Não foi possível guardar: " + err.message);
       carregarListaGerirPsicologos();
+    }
+  }
+
+  async function alterarFuso(id, novo, antigo) {
+    const aviso = "Atenção: os horários já abertos e as consultas já marcadas deste psicólogo NÃO mudam de hora. "
+      + "Por exemplo, \"15:00\" passa a querer dizer 15:00 em " + cidadeFuso(novo) + " em vez de 15:00 em " + cidadeFuso(antigo) + ".\n\nContinuar?";
+    if (!confirm(aviso)) { document.getElementById("dp-fuso").value = antigo; return; }
+    try {
+      await updateDoc(doc(db, "psicologos", id), { fuso: novo });
+      const p = listaPsicologosParaAtribuir.find(x => x.id === id);
+      if (p) p.fuso = novo;
+      document.getElementById("dp-fuso").onchange = (e) => alterarFuso(id, e.target.value, novo);
+      carregarAgenda();
+    } catch (err) {
+      console.error("Erro ao guardar o fuso:", err);
+      alert("Não foi possível guardar o fuso: " + err.message);
+      document.getElementById("dp-fuso").value = antigo;
     }
   }
 
@@ -1400,7 +1443,7 @@
       slotsDia.forEach(s => { mapa[`${s.psicologoId}|${s.hora}`] = s; });
 
       let html = "<table><thead><tr><th></th>";
-      psicologosAVer.forEach(p => { html += `<th>${p.nome}</th>`; });
+      psicologosAVer.forEach(p => { html += `<th>${escapeHtml(p.nome)}<br><small style="font-weight:400; color:#888;">hora de ${escapeHtml(cidadeFuso(p.fuso || FUSO_PADRAO))}</small></th>`; });
       html += "</tr></thead><tbody>";
 
       HORAS_DIA.forEach(hora => {

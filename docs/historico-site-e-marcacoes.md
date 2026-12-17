@@ -94,6 +94,15 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
 ---
 
+**Fusos horários (17/12):**
+- Cada psicóloga tem um fuso (campo `fuso` em `psicologos/{id}`, ex.: `America/Sao_Paulo`; sem campo = `Europe/Lisbon`). Define-se no admin, separador Psicólogos → tocar no nome → "Fuso horário da agenda". A grelha da Agenda mostra "hora de Lisboa/Brasília" por baixo de cada nome.
+- `disponibilidade` e `consultas` continuam a gravar `data`/`hora` **no fuso da psicóloga** (nada mudou na gravação nem nos IDs dos horários).
+- A página pública converte cada horário para o fuso do cliente (detetado pelo navegador, com seletor "Horários mostrados na hora de:" guardado em `localStorage` `em-fuso`). Funciona para qualquer país. Os horários já passados são escondidos pelo instante real, não pelo relógio local. Na "Primeira consulta", horários iguais de psicólogas em fusos diferentes contam como um só.
+- Resumo e confirmação mostram a hora do cliente e, se for diferente, a hora da psicóloga. Clientes com fuso do Brasil veem primeiro o preço em R$.
+- E-mails (`functions/index.js`, `notificarNovaConsulta`): "08/01/2027 às 15:00 (hora de Lisboa) · 12:00 em Brasília". **Só entra em vigor depois de publicar as functions** (ver `functions/`).
+- Mudar o fuso de uma psicóloga não altera horários já abertos nem consultas marcadas (o admin avisa antes de gravar).
+- `sw.js`: cache `essencialmente-shell-v5`.
+
 ## 4. Pendentes
 
 - [ ] Abrir horários na agenda (admin.html) — hoje não há vagas, por isso o calendário aparece vazio.
@@ -101,6 +110,7 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 - [ ] Ativar o encaminhamento contato@essencialmentepsi.com → essencialmente.p@gmail.com no Titan (Definições → Preferências → Encaminhamento → "Encaminhe e-mails"), quando o Titan reconhecer o DKIM; confirmar com o código enviado para o Gmail.
 - [ ] Registo da EssencialMente na ERS (depois, acrescentar o n.º no rodapé do site).
 - [ ] SEO: instalar Yoast SEO (descrições por página) e registar o site no Google Search Console.
+- [ ] Definir no admin o fuso de cada psicóloga (Psicólogos → nome → "Fuso horário da agenda") e publicar as functions para os e-mails mostrarem o fuso.
 - [ ] Possíveis evoluções da app: escolha de pacote na marcação, NIF para faturação, pagamento online — exigem campos novos no Firestore e atualização das regras de segurança e do admin.
 
 **E-mail de contacto (17/12):** o endereço público passou a ser **geral@essencialmentepsi.com** em todo o site (5 páginas) e no rodapé da app de marcações, em vez de contato@essencialmentepsi.com.

@@ -168,6 +168,50 @@ exports.marcarProximaConsulta = onCall({ region: REGIAO }, async (request) => {
   return { ok: true, novaConsultaId: novaConsultaRef.id };
 });
 
+// ---- Fusos horários ----
+// As consultas guardam "data"/"hora" no fuso da psicóloga (campo "fuso" em
+// psicologos/{id}; sem campo = Lisboa).
+const FUSO_PADRAO = "Europe/Lisbon";
+const CIDADES_FUSO = { "Europe/Lisbon": "Lisboa", "America/Sao_Paulo": "Brasília" };
+const cidadeFuso = (tz) => CIDADES_FUSO[tz] || String(tz).split("/").pop().replace(/_/g, " ");
+
+function partesNoFuso(ms, tz) {
+  const o = {};
+  new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
+  return { data: `${o.year}-${o.month}-${o.day}`, hora: `${o.hour === "24" ? "00" : o.hour}:${o.minute}` };
+}
+function desvioMin(ms, tz) {
+  const p = partesNoFuso(ms, tz);
+  const [y, m, d] = p.data.split("-").map(Number); const [h, mi] = p.hora.split(":").map(Number);
+  return (Date.UTC(y, m - 1, d, h, mi) - Math.floor(ms / 60000) * 60000) / 60000;
+}
+function instante(data, hora, tz) {
+  const [y, m, d] = data.split("-").map(Number); const [h, mi] = hora.split(":").map(Number);
+  const local = Date.UTC(y, m - 1, d, h, mi);
+  let t = local - desvioMin(local, tz) * 60000;
+  t = local - desvioMin(t, tz) * 60000;
+  return t;
+}
+const fmtData = (iso) => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
+
+// Ex.: "08/01/2027 às 15:00 (hora de Lisboa) · 12:00 em Brasília"
+function descreverDataHora(data, hora, fuso) {
+  if (!data || !hora) return `${data || "-"} às ${hora || "-"}`;
+  let tz = fuso || FUSO_PADRAO;
+  try { new Intl.DateTimeFormat("en", { timeZone: tz }); } catch (e) { tz = FUSO_PADRAO; }
+  let texto = `${fmtData(data)} às ${hora} (hora de ${cidadeFuso(tz)})`;
+  try {
+    const ms = instante(data, hora, tz);
+    ["Europe/Lisbon", "America/Sao_Paulo"].forEach(outro => {
+      if (desvioMin(ms, outro) === desvioMin(ms, tz)) return;
+      const p = partesNoFuso(ms, outro);
+      texto += ` · ${p.data !== data ? fmtData(p.data) + " às " : ""}${p.hora} em ${cidadeFuso(outro)}`;
+    });
+  } catch (e) { /* data inválida: fica só a hora gravada */ }
+  return texto;
+}
+
 // Dispara sempre que uma consulta é criada — seja pelo site público, pelo
 // admin ("Marcar nova consulta"), ou pela function marcarProximaConsulta.
 // Avisa o psicólogo atribuído, confirma ao cliente, e avisa os admins se
@@ -175,14 +219,20 @@ exports.marcarProximaConsulta = onCall({ region: REGIAO }, async (request) => {
 exports.notificarNovaConsulta = onDocumentCreated({ region: REGIAO, document: "consultas/{consultaId}", secrets: SECRETS_EMAIL }, async (event) => {
   const db = admin.firestore();
   const c = event.data.data();
-  const linhaDataHora = `${c.data || "-"} às ${c.hora || "-"}`;
 
   const privadoSnap = await event.data.ref.collection("privado").doc("dados").get();
   const contacto = privadoSnap.exists ? privadoSnap.data() : {};
 
+  let perfilPsicologo = {};
   if (c.psicologoId) {
     const psicologoSnap = await db.collection("psicologos").doc(c.psicologoId).get();
-    const perfilPsicologo = psicologoSnap.exists ? psicologoSnap.data() : {};
+    perfilPsicologo = psicologoSnap.exists ? psicologoSnap.data() : {};
+  }
+  // "data"/"hora" estão no fuso da psicóloga; o e-mail diz qual é e dá a
+  // hora equivalente em Lisboa e em Brasília, para não haver enganos.
+  const linhaDataHora = descreverDataHora(c.data, c.hora, perfilPsicologo.fuso);
+
+  if (c.psicologoId) {
     if (perfilPsicologo.email) {
       await enviarEmail({
         to: perfilPsicologo.email,
