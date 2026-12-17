@@ -256,7 +256,7 @@
   // ---------- Passo 1: Serviço ----------
   function cartaoServico(s, i) {
     const precoHtml = s.eur ? `<div class="price"><strong>${esc(s.eur)}</strong><span>${esc(s.brl)}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
-    return `<button class="svc" data-i="${i}" type="button">
+    return `<button class="svc${s.sos ? " sos" : ""}" data-i="${i}" type="button">
       <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
       <div class="meta"><span>⏱ ${esc(s.dur)}</span>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div></div>
       ${precoHtml}</button>`;
@@ -264,7 +264,9 @@
   function renderServico() {
     const servicos = [
       { nome: "Primeira consulta", primeira: true, eur: "50 €", brl: "R$ 300", dur: "50 min", tag: "Recomendada para começar", desc: "Conversamos sobre o que a/o traz e definimos objetivos. A psicóloga é atribuída pela equipa." },
-      ...S.tipos.map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
+      ...S.tipos.filter(t => !/sos|whatsapp/i.test(t.nome)).map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
+      { nome: "Aconselhamento via WhatsApp", whatsapp: true, eur: "30 €", brl: "R$ 180", dur: "50 min", tag: "Por mensagem ou áudio", desc: "Aconselhamento psicológico à distância, por chat ou áudio no WhatsApp, na hora marcada." },
+      { nome: "Consulta SOS", sos: true, eur: "60 €", brl: "R$ 360", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição. Mostramos as vagas mais próximas, incluindo no próprio dia." },
     ];
     S._servicos = servicos;
     ui.innerHTML = `<section class="panel">
@@ -272,12 +274,13 @@
       <p class="lead">Escolha o serviço para ver os dias e horários disponíveis.</p>
       <p class="group-label">É a primeira vez?</p>
       ${cartaoServico(servicos[0], 0)}
-      ${servicos.length > 1 ? `<p class="group-label">Acompanhamento</p>${servicos.slice(1).map((s, i) => cartaoServico(s, i + 1)).join("")}` : ""}
+      ${(() => { const acomp = servicos.map((s, i) => [s, i]).filter(([s]) => !s.primeira && !s.sos && !s.whatsapp); return acomp.length ? `<p class="group-label">Acompanhamento</p>${acomp.map(([s, i]) => cartaoServico(s, i)).join("")}` : ""; })()}
+      <p class="group-label">À distância, por WhatsApp</p>
+      ${cartaoServico(servicos.find(s => s.whatsapp), servicos.findIndex(s => s.whatsapp))}
       <div class="packs"><strong>Pacotes de psicoterapia individual:</strong> 4 sessões a 45 € · R$ 270 cada, ou 8 sessões a 42,50 € · R$ 255 cada. Combinamos consigo depois da primeira consulta.</div>
       <p class="group-label">Precisa de ajuda hoje?</p>
-      <a class="svc sos" href="https://wa.me/351918398277?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20consulta%20SOS." target="_blank" rel="noopener">
-        <div><h3>Consulta SOS</h3><p>Consulta no próprio dia, sujeita a disponibilidade. Pedido pelo WhatsApp.</p><div class="meta"><span>⏱ 50 min</span></div></div>
-        <div class="price"><strong>60 €</strong><span>R$ 360</span></div></a>
+      ${cartaoServico(servicos.find(s => s.sos), servicos.findIndex(s => s.sos))}
+      <p class="cal-note">A consulta SOS não substitui os serviços de urgência. Em perigo imediato, ligue 112 (Portugal) ou 188 / 192 (Brasil).</p>
     </section>`;
     ui.querySelectorAll("button.svc").forEach(b => b.addEventListener("click", () => {
       S.servico = S._servicos[Number(b.dataset.i)];
@@ -344,7 +347,7 @@
     ui.innerHTML = `<section class="panel">
       <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.nome)}${S.servico.eur ? " · " + esc(S.servico.eur) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
       <h1 class="serif">Escolha o dia e a hora</h1>
-      <p class="lead">O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres.</p>
+      <p class="lead">${S.servico.sos ? "Atendimento prioritário: o calendário abre na vaga mais próxima. Escolha o primeiro horário que lhe for possível." : S.servico.whatsapp ? "Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp, por mensagem ou áudio." : "O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres."}</p>
       <div class="cal">
         <div class="cal-head">
           <button type="button" class="cal-nav" id="mes-ant" aria-label="Mês anterior" ${y * 12 + (m - 1) <= mesAtual ? "disabled" : ""}>‹</button>
@@ -407,9 +410,9 @@
         <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(s.eur)} · ${esc(s.brl)}` : "A combinar"}</strong></div>
       </div>
       <h1 class="serif">Os seus dados de contacto</h1>
-      <p class="lead">Precisamos destes dados para confirmar a consulta e enviar o link da videochamada.</p>
+      <p class="lead">${s.whatsapp ? "Indique o número de telemóvel com WhatsApp onde quer ser contactada/o." : "Precisamos destes dados para confirmar a consulta e enviar o link da videochamada."}</p>
       <label for="m-nome">Nome completo *</label><input id="m-nome" autocomplete="name" placeholder="Ex.: Maria Silva">
-      <label for="m-telefone">Telemóvel *</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="Ex.: +351 912 345 678">
+      <label for="m-telefone">${s.whatsapp ? "Telemóvel com WhatsApp *" : "Telemóvel *"}</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="Ex.: +351 912 345 678">
       <label for="m-email">E-mail *</label><input id="m-email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com">
       <label class="check"><input type="checkbox" id="m-consent"> <span>Autorizo o tratamento dos meus dados para a marcação e o acompanhamento da consulta, com total sigilo.</span></label>
       <button type="button" class="btn full" id="btn-marcar">Confirmar marcação</button>
@@ -478,10 +481,10 @@
     ui.innerHTML = `<section class="panel success">
       <div class="icon">✓</div>
       <h1 class="serif">Consulta marcada</h1>
-      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. A sua ${esc(s.nome.toLowerCase())} ficou marcada para <strong>${fmtDia(sl.data)}, às ${sl.hora}</strong>.</p>
+      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. A marcação de <strong>${esc(s.nome)}</strong> ficou feita para <strong>${fmtDia(sl.data)}, às ${sl.hora}</strong>.</p>
       <div class="pay">
         <p><strong>Próximos passos</strong></p>
-        <p style="margin-top:6px">Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.</p>
+        <p style="margin-top:6px">${s.whatsapp ? "Vamos confirmar a marcação e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp." : s.sos ? "Vamos contactá-la/o com a maior brevidade para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada." : "Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada."}</p>
         <p style="margin-top:10px"><strong>Formas de pagamento:</strong> MB Way ou transferência bancária em Portugal; Pix no Brasil.</p>
       </div>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px;">
@@ -499,7 +502,15 @@
   }
 
   marcarPassos();
-  carregarDados().then(render).catch(err => {
+  function aplicarLinkDireto() {
+    const pedido = new URLSearchParams(location.search).get("servico");
+    if (!pedido) return;
+    renderServico();
+    const alvo = S._servicos.find(s => (pedido === "sos" && s.sos) || (pedido === "whatsapp" && s.whatsapp) || (pedido === "primeira" && s.primeira));
+    if (alvo) { S.servico = alvo; S.passo = 2; marcarPassos(); }
+  }
+
+  carregarDados().then(() => { aplicarLinkDireto(); render(); }).catch(err => {
     console.error("Erro ao carregar dados:", err);
     ui.innerHTML = `<section class="panel"><h1 class="serif">Não foi possível carregar a agenda</h1>
       <p class="lead">Atualize a página ou marque a sua consulta pelo <a href="https://wa.me/351918398277">WhatsApp</a>.</p></section>`;

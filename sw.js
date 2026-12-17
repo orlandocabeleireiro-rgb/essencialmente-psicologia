@@ -4,7 +4,7 @@
 // psicólogos) são geridos à parte pela cache offline do próprio Firestore —
 // isto só garante que a página em si carrega.
 
-const CACHE_NAME = 'essencialmente-shell-v2';
+const CACHE_NAME = 'essencialmente-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
