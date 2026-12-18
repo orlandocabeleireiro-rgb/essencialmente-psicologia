@@ -179,3 +179,11 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 - Stories da sondagem em `docs/materiais/stories/`.
 - Capas dos três livros na página Ler para cuidar (media 2781 Aurora, 2782 Sintomas, 2783 Vertigem), com a editora indicada (HarperCollins Brasil / Sextante). Retirado o "certificado de participação". Story 2 refeito com as capas.
 - Check-up emocional: na página inicial, link no topo ("Não sabe por onde começar? Faça o check-up emocional (2 min) →") e cartão #mapa renomeado ("Check-up emocional · 2 minutos · gratuito", botão "Fazer o check-up emocional"). Na página do Mapa, eyebrow "Check-up emocional" e, no resultado, link para o grupo Ler para cuidar. O nome "Mapa do Bem-Estar" mantém-se no título da página e no menu.
+
+## 18/12/2026 — Página "Conteúdos" (blog)
+
+- Página WordPress **/conteudos/** (ID 2787, `elementor_canvas`). Lista os artigos (posts) do WordPress via REST (`/wp-json/wp/v2/posts?per_page=100&_embed=wp:term,wp:featuredmedia`) em cartões com imagem destacada, categoria, data e tempo de leitura; filtro por categoria; o artigo abre na própria página em `/conteudos/?artigo=<slug>` com o estilo do site, nota "Texto informativo. Não substitui o acompanhamento psicológico." e chamada para consulta/check-up.
+- Categorias: Emoções (id 17, era "Ansiedade"), Relações (24), Adolescência e família (25), Mudar de país (26), Leituras (27). Os 3 artigos de 2023 sobre ansiedade estão em Emoções.
+- ATENÇÃO: o WordPress converte `&&` e `&` dentro de `<script>` no conteúdo das páginas em `&#038;`, o que parte o JS. No script desta página não há `&` (usa `?.`, ternários e `String.fromCharCode(38)`).
+- Link "Conteúdos" (`em-only-menu`, só no menu) adicionado a todas as páginas, a seguir ao "Mapa do Bem-Estar".
+- Os URLs antigos dos posts (`/2023/12/..`) continuam a abrir com o tema Kava antigo.
