@@ -20,7 +20,7 @@ s1 = HEAD + """
 <div style="position:absolute;top:430px;left:90px;right:90px;text-align:center">
 <p class="eyebrow">Novo na EssencialMente</p>
 <h1 class="serif" style="font-size:150px;line-height:.98;margin-top:50px">Em janeiro<br>vamos <em style="color:#1E4D4E">ler<br>juntas</em></h1>
-<p style="font-size:42px;line-height:1.4;margin-top:60px;color:#4E5C5A">Um grupo online de leitura e reflexão para mulheres, guiado pela psicóloga Hérica Melo.</p>
+<p style="font-size:42px;line-height:1.4;margin-top:60px;color:#4E5C5A">Um grupo online de leitura e reflexão para mulheres, com a psicóloga Hérica Melo e a mediadora de leitura Lívia Teixeira.</p>
 </div>
 <div style="position:absolute;top:1530px;left:0;right:0;text-align:center">
 <p class="serif" style="font-size:64px;color:#1E4D4E"><em>Ler para cuidar</em></p>
@@ -61,13 +61,14 @@ s3 = HEAD.replace("background:#F7F5F0;position:relative", "background:#1E4D4E;po
 <div style="position:absolute;top:420px;left:90px;right:90px">
 <p class="eyebrow" style="color:#BFD2C3">Lista de espera aberta</p>
 <h1 class="serif" style="font-size:132px;line-height:1;margin-top:40px">Quer<br><em>participar?</em></h1>
-<div style="margin-top:70px;font-size:38px;line-height:1.45;color:#D7E1D9">
+<div style="margin-top:56px;font-size:36px;line-height:1.4;color:#D7E1D9">
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">4 encontros por videochamada</p>
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">Sábados às 13h (Lisboa) · 10h (Brasília)</p>
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">23 e 30 de janeiro, 13 e 20 de fevereiro</p>
-<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25);border-bottom:1px solid rgba(247,245,240,.25)">Grupo pequeno, de 8 a 12 mulheres</p>
+<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">Grupo pequeno, de 8 a 12 mulheres</p>
+<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25);border-bottom:1px solid rgba(247,245,240,.25);color:#F7F5F0;font-weight:600">Encontro aberto gratuito: 10 de janeiro</p>
 </div>
-<div class="sticker" style="height:170px;margin-top:70px;border-color:#BFD2C3;color:#BFD2C3">espaço para o sticker de link</div>
+<div class="sticker" style="height:160px;margin-top:50px;border-color:#BFD2C3;color:#BFD2C3">espaço para o sticker de link</div>
 </div>
 <p class="foot" style="color:#BFD2C3">essencialmentepsi.com/ler-para-cuidar</p>
 """ + END
