@@ -66,7 +66,7 @@ s3 = HEAD.replace("background:#F7F5F0;position:relative", "background:#1E4D4E;po
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">Sábados às 13h (Lisboa) · 10h (Brasília)</p>
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">23 e 30 de janeiro, 13 e 20 de fevereiro</p>
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">Grupo pequeno, de 8 a 12 mulheres</p>
-<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25);border-bottom:1px solid rgba(247,245,240,.25);color:#F7F5F0;font-weight:600">Encontro aberto gratuito: 10 de janeiro</p>
+<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25);border-bottom:1px solid rgba(247,245,240,.25);color:#F7F5F0;font-weight:600">Encontro aberto gratuito: 9 de janeiro</p>
 </div>
 <div class="sticker" style="height:160px;margin-top:50px;border-color:#BFD2C3;color:#BFD2C3">espaço para o sticker de link</div>
 </div>
