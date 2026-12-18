@@ -187,3 +187,6 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 - ATENÇÃO: o WordPress converte `&&` e `&` dentro de `<script>` no conteúdo das páginas em `&#038;`, o que parte o JS. No script desta página não há `&` (usa `?.`, ternários e `String.fromCharCode(38)`).
 - Link "Conteúdos" (`em-only-menu`, só no menu) adicionado a todas as páginas, a seguir ao "Mapa do Bem-Estar".
 - Os URLs antigos dos posts (`/2023/12/..`) continuam a abrir com o tema Kava antigo.
+- Conteúdos: textos novos em Relações (comparar-se-com-os-outros, baseado na tese), Adolescência e família, Mudar de país e Leituras (cinco-livros-cinco-perguntas, a partir das resenhas do Skoob https://skoob.com.br/profile/2815388-hericamelo). Os 3 textos de 2023 sobre ansiedade foram reescritos.
+- Rodapé de todas as páginas: "Siga-nos" com ícones redondos (Instagram, Facebook, LinkedIn, ResearchGate, WhatsApp) em `.em-social`.
+- Página inicial: nova secção `#investigacao` "Investigação e publicações" a seguir a `#sobre` (19 publicações, 5 em destaque, botão para https://www.researchgate.net/profile/Herica-Melo).
