@@ -162,3 +162,11 @@ As páginas de Adolescentes (2629) e de Carreira (2630) mantêm-se: a de adolesc
 - Os cartões Palestras (mantém `id="consumo"`) e Grupos "Leituras que cuidam", estes com a indicação "em breve".
 
 Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só entrada, "Além da consulta" (`#alem`).
+
+**Perfis externos (18/12):**
+- **Google Business:** nova descrição (fala em "especialização", não em "especialista"; diz que a SOS é por videochamada). Ficou pendente de revisão da Google. O telefone principal (Brasil) e o horário não foram alterados, para não arriscar uma nova verificação do perfil.
+- **MundoPsicólogos:** nova descrição, sem "hipnoterapeuta" (guardada pela Hérica). Foi criado um logótipo horizontal para ela carregar; a "Sede em Teresina" ficou por rever.
+- **AcheClínicas:** o perfil tinha sido criado pelo site; a Hérica pediu para o reivindicar e está à espera de aprovação.
+- **Facebook:** nova bio ("Clínica 100% online para Portugal e Brasil · Psicologia que acolhe, ciência que orienta."), links para o site e para as marcações, email geral@ e Teresina retirada da localização. A capa nova (1640×624) foi feita, mas a Hérica ainda tem de a carregar; a atual diz "Hipnose Clínica".
+- **Doctoralia:** novo "Sobre mim". Criado o consultório online "EssencialMente – Psicologia Online", com o site das marcações, os telefones BR e PT, fuso de Brasília e 7 serviços sem preço. O consultório de Teresina foi apagado pela Hérica.
+- **Email:** geral@ (Titan) encaminha para essencialmente.p@gmail.com, com cópia guardada no Titan. A assinatura de email está num artefacto "Assinatura de email · EssencialMente" e usa o logótipo de marcacoes.essencialmentepsi.com/logo.png.
