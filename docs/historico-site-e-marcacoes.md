@@ -178,3 +178,4 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 - A lista de espera não usa a coleção `listaEspera` da app (fixa em "Primeira consulta").
 - Stories da sondagem em `docs/materiais/stories/`.
 - Capas dos três livros na página Ler para cuidar (media 2781 Aurora, 2782 Sintomas, 2783 Vertigem), com a editora indicada (HarperCollins Brasil / Sextante). Retirado o "certificado de participação". Story 2 refeito com as capas.
+- Check-up emocional: na página inicial, link no topo ("Não sabe por onde começar? Faça o check-up emocional (2 min) →") e cartão #mapa renomeado ("Check-up emocional · 2 minutos · gratuito", botão "Fazer o check-up emocional"). Na página do Mapa, eyebrow "Check-up emocional" e, no resultado, link para o grupo Ler para cuidar. O nome "Mapa do Bem-Estar" mantém-se no título da página e no menu.
