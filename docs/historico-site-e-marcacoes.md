@@ -173,7 +173,7 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 
 ## 18/12/2026 — Grupo "Ler para cuidar"
 
-- Nova página WordPress **/ler-para-cuidar/** (ID 2776, template `elementor_canvas`, mesma estrutura da página do Mapa): ciclo de leitura e reflexão para mulheres, 4 sábados às 13h00 de Lisboa / 10h00 de Brasília (24 e 31 de janeiro, 7 e 14 de fevereiro), livros em votação (*Aurora*, *Sintomas*, *Vertigem*), lista de espera por WhatsApp ou email, aviso de que não substitui psicoterapia e números de crise. Sem preço (CFP).
+- Nova página WordPress **/ler-para-cuidar/** (ID 2776, template `elementor_canvas`, mesma estrutura da página do Mapa): ciclo de leitura e reflexão para mulheres, 4 sábados às 13h00 de Lisboa / 10h00 de Brasília (23 e 30 de janeiro, 13 e 20 de fevereiro), livros em votação (*Aurora*, *Sintomas*, *Vertigem*), lista de espera por WhatsApp ou email, aviso de que não substitui psicoterapia e números de crise. Sem preço (CFP).
 - Na página inicial, em "Além da consulta", o cartão tracejado "Grupos 'Leituras que cuidam' · Em breve" foi substituído pelo cartão "Ler para cuidar" (fundo branco, borda sálvia) com link para a página.
 - A lista de espera não usa a coleção `listaEspera` da app (fixa em "Primeira consulta").
 - Stories da sondagem em `docs/materiais/stories/`.

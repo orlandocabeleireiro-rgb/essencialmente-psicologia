@@ -57,7 +57,7 @@ s3 = HEAD.replace("background:#F7F5F0;position:relative", "background:#1E4D4E;po
 <div style="margin-top:70px;font-size:38px;line-height:1.45;color:#D7E1D9">
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">4 encontros por videochamada</p>
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">Sábados às 13h (Lisboa) · 10h (Brasília)</p>
-<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">24 e 31 de janeiro, 7 e 14 de fevereiro</p>
+<p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25)">23 e 30 de janeiro, 13 e 20 de fevereiro</p>
 <p style="padding:26px 0;border-top:1px solid rgba(247,245,240,.25);border-bottom:1px solid rgba(247,245,240,.25)">Grupo pequeno, de 8 a 12 mulheres</p>
 </div>
 <div class="sticker" style="height:170px;margin-top:70px;border-color:#BFD2C3;color:#BFD2C3">espaço para o sticker de link</div>
