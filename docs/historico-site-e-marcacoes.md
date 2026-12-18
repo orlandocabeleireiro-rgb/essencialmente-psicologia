@@ -113,7 +113,7 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 
 - [ ] Abrir horários na agenda (admin.html) — hoje não há vagas, por isso o calendário aparece vazio.
 - [ ] Criar tipos de consulta com os nomes do site: Psicoterapia individual, Orientação de carreira, Orientação a pais de adolescentes, Psicoterapia de casal (hoje só existe "Acompanhamento").
-- [ ] Ativar o encaminhamento contato@essencialmentepsi.com → essencialmente.p@gmail.com no Titan (Definições → Preferências → Encaminhamento → "Encaminhe e-mails"), quando o Titan reconhecer o DKIM; confirmar com o código enviado para o Gmail.
+- [x] Encaminhamento ativo (18/12): **geral@essencialmentepsi.com → essencialmente.p@gmail.com**, com cópia mantida na caixa do Titan. O DKIM (`titan1._domainkey`) foi reconhecido pelo Titan e o nome de exibição de geral@ é "EssencialMente Psicologia". Para mudar: Titan → ⚙ → Preferências → Encaminhamento.
 - [ ] Registo da EssencialMente na ERS (depois, acrescentar o n.º no rodapé do site).
 - [ ] SEO: instalar Yoast SEO (descrições por página) e registar o site no Google Search Console.
 - [ ] Definir no admin o fuso de cada psicóloga (Psicólogos → nome → "Fuso horário da agenda") e publicar as functions para os e-mails mostrarem o fuso.
