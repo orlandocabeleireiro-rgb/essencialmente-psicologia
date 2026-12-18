@@ -177,3 +177,4 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 - Na página inicial, em "Além da consulta", o cartão tracejado "Grupos 'Leituras que cuidam' · Em breve" foi substituído pelo cartão "Ler para cuidar" (fundo branco, borda sálvia) com link para a página.
 - A lista de espera não usa a coleção `listaEspera` da app (fixa em "Primeira consulta").
 - Stories da sondagem em `docs/materiais/stories/`.
+- Capas dos três livros na página Ler para cuidar (media 2781 Aurora, 2782 Sintomas, 2783 Vertigem), com a editora indicada (HarperCollins Brasil / Sextante). Retirado o "certificado de participação". Story 2 refeito com as capas.
