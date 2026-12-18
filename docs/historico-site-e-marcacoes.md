@@ -170,3 +170,10 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 - **Facebook:** nova bio ("Clínica 100% online para Portugal e Brasil · Psicologia que acolhe, ciência que orienta."), links para o site e para as marcações, email geral@ e Teresina retirada da localização. A capa nova (1640×624) foi feita, mas a Hérica ainda tem de a carregar; a atual diz "Hipnose Clínica".
 - **Doctoralia:** novo "Sobre mim". Criado o consultório online "EssencialMente – Psicologia Online", com o site das marcações, os telefones BR e PT, fuso de Brasília e 7 serviços sem preço. O consultório de Teresina foi apagado pela Hérica.
 - **Email:** geral@ (Titan) encaminha para essencialmente.p@gmail.com, com cópia guardada no Titan. A assinatura de email está num artefacto "Assinatura de email · EssencialMente" e usa o logótipo de marcacoes.essencialmentepsi.com/logo.png.
+
+## 18/12/2026 — Grupo "Ler para cuidar"
+
+- Nova página WordPress **/ler-para-cuidar/** (ID 2776, template `elementor_canvas`, mesma estrutura da página do Mapa): ciclo de leitura e reflexão para mulheres, 4 sábados às 13h00 de Lisboa / 10h00 de Brasília (24 e 31 de janeiro, 7 e 14 de fevereiro), livros em votação (*Aurora*, *Sintomas*, *Vertigem*), lista de espera por WhatsApp ou email, aviso de que não substitui psicoterapia e números de crise. Sem preço (CFP).
+- Na página inicial, em "Além da consulta", o cartão tracejado "Grupos 'Leituras que cuidam' · Em breve" foi substituído pelo cartão "Ler para cuidar" (fundo branco, borda sálvia) com link para a página.
+- A lista de espera não usa a coleção `listaEspera` da app (fixa em "Primeira consulta").
+- Stories da sondagem em `docs/materiais/stories/`.
