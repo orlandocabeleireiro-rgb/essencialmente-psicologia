@@ -195,3 +195,8 @@ Na nav de todas as páginas, "Grupos e leitura" e "Palestras" passaram a uma só
 - ATENÇÃO: o mu-plugin `em-seo.php` continua ativo e imprime as suas próprias etiquetas antes das do Yoast nas páginas 2615, 2629–2632 e 2716 (duplicadas, mas com o mesmo conteúdo). Para limpar, apagar `wp-content/mu-plugins/em-seo.php` no Gestor de Ficheiros do cPanel; o Yoast já tem os mesmos dados.
 - Mapa do site do Yoast: https://essencialmentepsi.com/sitemap_index.xml (por submeter no Search Console).
 - Ler para cuidar em parceria com a mediadora de leitura Lívia Teixeira (co-coordenadora, com a Hérica, do clube Livros e Conexões). Valor único: 40 € / R$ 240, sem descontos. Página atualizada com "Quem conduz" e o "Encontro aberto de apresentação" gratuito (sábado 09/01, 13h Lisboa · 10h Brasília, inscrição por WhatsApp). Stories 1 e 3 atualizados.
+
+## 19/12/2026 — Identidade do Instagram pessoal (@hericamelopsi)
+
+- Paleta própria "terracota e areia": terracota `#B5654A` (escuro `#9E5440`), areia `#F6EEE3` / `#F0E0D2`, texto `#3B2A23`, verde-oliva `#7A7D4F` como ponte com a clínica. Mesmas letras do site (Cormorant Garamond + DM Sans). Posts em colaboração continuam com as cores da EssencialMente.
+- Destaques: clínica no estilo "só a palavra" (cores da marca); pessoal com formas orgânicas em terracota. Carrossel do artigo da Escala de Consumo Conspícuo (RPICS, DOI 10.31211/rpics.2027.13.1.438) em `mat/artigo`.
