@@ -14,6 +14,7 @@ Histórico detalhado das alterações de dezembro de 2026: [`docs/historico-site
   - Botões em forma de pílula (`border-radius:999px`), cartões com `border-radius:20px`.
   - Logótipo original (árvore em círculo + "EssencialMente · Psicologia Online"):
     `https://essencialmentepsi.com/wp-content/uploads/2023/11/Copia-de-Copia-de-Copy-of-Vermelho-Livro-Explosao-de-Cor-Divertida-Logotipo-Para-Educacao-2-e1790966569403.png`
+- Os preços aparecem só na app de marcações (`PRECOS` em `index.html`), não no site WordPress.
 - Respeitar `prefers-reduced-motion` em todas as animações.
 - Não alterar a forma como `index.html` grava as consultas (ver "Modelo de dados"): as regras do Firestore não estão neste repositório e podem rejeitar campos novos.
 - Sempre que houver alteração nas regras do Firestore, partilhar o conteúdo completo num bloco de código para copiar e colar.

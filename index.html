@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5V75TW7S');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Ads: medição de marcações -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18650049956"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18650049956');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EssencialMente | Marcar consulta de psicologia online</title>
+<meta name="description" content="Marque a sua consulta de psicologia online com a EssencialMente: psicoterapia individual e de casal, orientação de carreira, consulta SOS e aconselhamento via WhatsApp, para Portugal e Brasil.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
@@ -111,6 +118,10 @@
   .recap div:last-child{ border-bottom:none; background:var(--sage-soft); }
   .recap span{ color:var(--muted); font-size:14px; }
   .recap strong{ text-align:right; }
+  .recap small{ flex-basis:100%; text-align:right; color:var(--muted); font-size:13px; margin-top:-8px; }
+  .fuso{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:12px; font-size:13px; color:var(--muted); }
+  .fuso select{ flex:1 1 220px; min-width:0; padding:8px 10px; border:1px solid var(--card-line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; }
+  .fuso label{ display:inline; margin:0; font-size:13px; font-weight:500; letter-spacing:0; text-transform:none; }
 
   label{ display:block; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px; }
   input, textarea{ width:100%; font-family:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px; transition:border-color .2s, box-shadow .2s; }
@@ -172,7 +183,7 @@
 <footer>
   <div class="row">
     <div>EssencialMente · Psicologia online para Portugal e Brasil</div>
-    <div><a href="mailto:contato@essencialmentepsi.com">contato@essencialmentepsi.com</a> · <a href="https://wa.me/351918398277">WhatsApp</a> · <a href="https://www.instagram.com/essencialmente.psi/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="mailto:geral@essencialmentepsi.com">geral@essencialmentepsi.com</a> · <a id="rodape-whatsapp" href="https://wa.me/351918398277">WhatsApp</a> · <a href="https://www.instagram.com/essencialmente.psi/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <p class="small">Em caso de crise ou emergência, ligue 112 (Portugal) ou 188 / 192 (Brasil). As consultas online não substituem os serviços de urgência.</p>
 </footer>
@@ -258,30 +269,113 @@
 
   // ---------- Utilitários ----------
   const pad = (n) => String(n).padStart(2, "0");
-  const dataHojeStr = () => { const a = new Date(); return `${a.getFullYear()}-${pad(a.getMonth() + 1)}-${pad(a.getDate())}`; };
-  const horaAgoraStr = () => { const a = new Date(); return `${pad(a.getHours())}:${pad(a.getMinutes())}`; };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   const DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
   const fmtDia = (iso) => { const [y, m, d] = iso.split("-").map(Number); const dt = new Date(y, m - 1, d); return `${DIAS[dt.getDay()]}, ${d} de ${MESES[m - 1]}`; };
 
+  // ---------- Fusos horários ----------
+  // Cada psicóloga abre os horários na hora do seu país (campo "fuso" em
+  // psicologos/{id}, definido no admin; sem campo = hora de Lisboa). Os
+  // documentos guardam "data"/"hora" nesse fuso e NÃO mudam. Aqui só se
+  // converte para mostrar ao cliente na hora do sítio onde ele está.
+  const FUSO_PADRAO = "Europe/Lisbon";
+  const FUSOS = [
+    ["Europe/Lisbon", "Portugal continental e Madeira"],
+    ["Atlantic/Azores", "Açores"],
+    ["America/Sao_Paulo", "Brasil — Brasília, São Paulo, Rio, Nordeste"],
+    ["America/Manaus", "Brasil — Amazonas, Mato Grosso, Rondônia, Roraima"],
+    ["America/Rio_Branco", "Brasil — Acre"],
+    ["America/Noronha", "Brasil — Fernando de Noronha"],
+    ["Europe/London", "Reino Unido e Irlanda"],
+    ["Europe/Paris", "Europa Central (Espanha, França, Alemanha, Suíça…)"],
+    ["America/New_York", "EUA e Canadá — costa leste"],
+  ];
+  const FUSOS_BRASIL = /^America\/(Sao_Paulo|Manaus|Rio_Branco|Noronha|Fortaleza|Recife|Bahia|Belem|Maceio|Araguaina|Santarem|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Eirunepe)$/;
+  const fusoValido = (tz) => { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; } };
+  const nomeFuso = (tz) => (FUSOS.find(f => f[0] === tz) || [])[1] || String(tz).split("/").pop().replace(/_/g, " ");
+  const cidadeFuso = (tz) => ({ "Europe/Lisbon": "Lisboa", "Atlantic/Madeira": "Lisboa", "Atlantic/Azores": "Açores", "America/Sao_Paulo": "Brasília", "America/Noronha": "Fernando de Noronha", "Europe/London": "Londres", "Europe/Paris": "Paris", "America/New_York": "Nova Iorque" })[tz] || String(tz).split("/").pop().replace(/_/g, " ");
+  // Data e hora (AAAA-MM-DD, HH:MM) de um instante num fuso.
+  function partesNoFuso(ms, tz) {
+    const o = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
+    return { data: `${o.year}-${o.month}-${o.day}`, hora: `${o.hour === "24" ? "00" : o.hour}:${o.minute}` };
+  }
+  function desvioMin(ms, tz) {
+    const p = partesNoFuso(ms, tz);
+    const [y, m, d] = p.data.split("-").map(Number); const [h, mi] = p.hora.split(":").map(Number);
+    return (Date.UTC(y, m - 1, d, h, mi) - Math.floor(ms / 60000) * 60000) / 60000;
+  }
+  // Instante (ms) de uma data/hora "de parede" num fuso.
+  function instante(data, hora, tz) {
+    const [y, m, d] = data.split("-").map(Number); const [h, mi] = hora.split(":").map(Number);
+    const local = Date.UTC(y, m - 1, d, h, mi);
+    let t = local - desvioMin(local, tz) * 60000;
+    t = local - desvioMin(t, tz) * 60000; // segunda passagem acerta mudanças de hora
+    return t;
+  }
+  const fusoPsicologa = (id) => { const f = S.psicologos.get(id)?.fuso; return f && fusoValido(f) ? f : FUSO_PADRAO; };
+  function fusoInicialCliente() {
+    try { const g = localStorage.getItem("em-fuso"); if (g && fusoValido(g)) return g; } catch {}
+    try { const d = Intl.DateTimeFormat().resolvedOptions().timeZone; if (d && fusoValido(d)) return d; } catch {}
+    return FUSO_PADRAO;
+  }
+  const hojeCliente = () => partesNoFuso(Date.now(), S.fuso).data;
+  // Variante da língua: Brasil se o fuso do cliente for do Brasil; Portugal se
+  // for de Portugal; noutros países, pela língua do navegador (pt-BR = Brasil).
+  function variante() {
+    if (FUSOS_BRASIL.test(S.fuso)) return "br";
+    if (/^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(S.fuso)) return "pt";
+    const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).map(l => String(l).toLowerCase());
+    const pt = langs.find(l => l.startsWith("pt"));
+    return pt === "pt-br" ? "br" : "pt";
+  }
+  const clienteNoBrasil = () => variante() === "br";
+  // Texto em português de Portugal ou do Brasil.
+  const tx = (pt, br) => clienteNoBrasil() ? br : pt;
+  const WHATSAPP_PT = "https://wa.me/351918398277";
+  const WHATSAPP_BR = "https://wa.me/5586994324278";
+  const linkWhatsApp = () => tx(WHATSAPP_PT, WHATSAPP_BR);
+  // Partes fixas da página (cabeçalho dos passos, rodapé, língua do documento).
+  function aplicarVariante() {
+    document.documentElement.lang = tx("pt-PT", "pt-BR");
+    const p3 = document.querySelector('.steps li[data-step="3"]');
+    if (p3) p3.lastChild.textContent = tx("Os seus dados", "Seus dados");
+    const nav = document.querySelector(".steps"); if (nav) nav.setAttribute("aria-label", tx("Passos da marcação", "Etapas do agendamento"));
+    const wa = document.getElementById("rodape-whatsapp"); if (wa) wa.href = linkWhatsApp();
+  }
+  // Preço na moeda do país do cliente primeiro.
+  const precoPrincipal = (s) => clienteNoBrasil() ? s.brl : s.eur;
+  const precoSecundario = (s) => clienteNoBrasil() ? s.eur : s.brl;
+  // Converte cada horário para o fuso do cliente (vData / vHora).
+  function aplicarFuso() { S.slots.forEach(s => { const v = partesNoFuso(s.ms, S.fuso); s.vData = v.data; s.vHora = v.hora; }); }
+  // "15:00 (hora de Lisboa)" quando a psicóloga está noutro fuso.
+  function notaHoraPsicologa(sl) {
+    const tz = fusoPsicologa(sl.psicologoId);
+    if (desvioMin(sl.ms, tz) === desvioMin(sl.ms, S.fuso)) return "";
+    return `${sl.data !== sl.vData ? fmtDia(sl.data) + ", " : ""}${sl.hora} na hora de ${cidadeFuso(tz)}`;
+  }
+
   // Valores mostrados ao cliente (o nome vem da coleção "tiposConsulta").
   const PRECOS = [
-    { chave: /casal/i, eur: "65 €", brl: "R$ 390", dur: "60 min", desc: "Comunicação, conflitos e padrões da relação." },
-    { chave: /carreira|vocacional/i, eur: "45 €", brl: "R$ 270", dur: "50 min", desc: "Pacote de 4 sessões, com plano de ação no fim.", nota: "por sessão" },
-    { chave: /pais|parental/i, eur: "50 €", brl: "R$ 300", dur: "50 min", desc: "Apoio a pais e mães de adolescentes." },
-    { chave: /adolesc/i, eur: "50 €", brl: "R$ 300", dur: "50 min", desc: "Acompanhamento para adolescentes e jovens." },
+    { chave: /casal/i, eur: "60 €", brl: "R$ 360", dur: "60 min", desc: "Comunicação, conflitos e padrões da relação." },
+    { chave: /carreira|vocacional/i, eur: "35 €", brl: "R$ 210", dur: "50 min", desc: "Programa de 4 sessões, com plano de ação no fim.", nota: "por sessão" },
+    { chave: /pais|parental/i, eur: "45 €", brl: "R$ 280", dur: "50 min", desc: "Apoio a pais e mães de adolescentes." },
+    { chave: /adolesc/i, eur: "45 €", brl: "R$ 280", dur: "50 min", desc: "Acompanhamento para adolescentes e jovens." },
     { chave: /grupo/i, eur: "", brl: "", dur: "90 min", desc: "Ciclos de 6 a 8 encontros online." },
-    { chave: /./, eur: "50 €", brl: "R$ 300", dur: "50 min", desc: "Acompanhamento regular em Terapia Cognitivo-Comportamental." },
+    { chave: /./, eur: "45 €", brl: "R$ 280", dur: "50 min", desc: "Acompanhamento regular em Terapia Cognitivo-Comportamental." },
   ];
   const infoServico = (nome) => PRECOS.find(p => p.chave.test(nome));
 
   // ---------- Estado ----------
-  const S = { passo: 1, servico: null, mes: null, dia: null, slot: null, psicologos: new Map(), slots: [], tipos: [] };
+  const S = { passo: 1, servico: null, mes: null, dia: null, slot: null, psicologos: new Map(), slots: [], tipos: [], fuso: FUSO_PADRAO };
+  S.fuso = fusoInicialCliente();
   const ui = document.getElementById("app");
 
   function marcarPassos() {
+    aplicarVariante();
     document.querySelectorAll(".steps li").forEach(li => {
       const n = Number(li.dataset.step);
       li.classList.toggle("active", n === S.passo);
@@ -293,16 +387,19 @@
 
   // ---------- Dados ----------
   async function carregarDados() {
-    const agoraChave = dataHojeStr() + horaAgoraStr();
     const [snapPsi, snapDisp, snapTipos] = await Promise.all([
       getDocs(collection(db, "psicologos")),
       getDocs(query(collection(db, "disponibilidade"), where("reservado", "==", false))),
       getDocs(query(collection(db, "tiposConsulta"), orderBy("criadoEm", "asc"))).catch(() => ({ docs: [] })),
     ]);
     snapPsi.forEach(d => S.psicologos.set(d.id, { id: d.id, ...d.data() }));
+    const agora = Date.now();
     S.slots = snapDisp.docs.map(d => d.data())
-      .filter(d => d.data && d.hora && `${d.data}${d.hora}` > agoraChave && S.psicologos.has(d.psicologoId))
-      .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+      .filter(d => d.data && d.hora && S.psicologos.has(d.psicologoId))
+      .map(d => ({ ...d, ms: instante(d.data, d.hora, fusoPsicologa(d.psicologoId)) }))
+      .filter(d => d.ms > agora)
+      .sort((a, b) => a.ms - b.ms);
+    aplicarFuso();
     S.tipos = snapTipos.docs.map(d => d.data()).filter(t => t.nome && t.nome !== "Primeira consulta");
   }
 
@@ -313,8 +410,8 @@
       const unicos = new Map();
       S.slots.forEach(s => {
         if (!S.psicologos.get(s.psicologoId)?.atendePrimeiraConsulta) return;
-        const k = `${s.data}|${s.hora}`;
-        if (!unicos.has(k)) unicos.set(k, s);
+        // Psicólogas em fusos diferentes podem ter o mesmo instante com horas diferentes.
+        if (!unicos.has(s.ms)) unicos.set(s.ms, s);
       });
       return [...unicos.values()];
     }
@@ -323,16 +420,18 @@
 
   // ---------- Passo 1: Serviço ----------
   function cartaoServico(s, i) {
-    const precoHtml = s.eur ? `<div class="price"><strong>${esc(s.eur)}</strong><span>${esc(s.brl)}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
-    return `<button class="svc" data-i="${i}" type="button">
-      <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
+    const precoHtml = s.eur ? `<div class="price"><strong>${esc(precoPrincipal(s))}</strong><span>${esc(precoSecundario(s))}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
+    return `<button class="svc${s.sos ? " sos" : ""}" data-i="${i}" type="button">
+      <div><h3>${esc(s.titulo || s.nome)}</h3><p>${esc(s.desc)}</p>
       <div class="meta"><span>⏱ ${esc(s.dur)}</span>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div></div>
       ${precoHtml}</button>`;
   }
   function renderServico() {
     const servicos = [
-      { nome: "Primeira consulta", primeira: true, eur: "50 €", brl: "R$ 300", dur: "50 min", tag: "Recomendada para começar", desc: "Conversamos sobre o que a/o traz e definimos objetivos. A psicóloga é atribuída pela equipa." },
-      ...S.tipos.map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
+      { nome: "Primeira consulta", titulo: "Primeira consulta / Triagem", primeira: true, eur: "30 €", brl: "R$ 180", dur: "30 min", tag: "Recomendada para começar", desc: tx("Uma conversa inicial para perceber o que a/o traz e definir o acompanhamento e a psicóloga mais indicados.", "Uma conversa inicial para entender o que traz você até aqui e definir o acompanhamento e a psicóloga mais indicados.") },
+      ...S.tipos.filter(t => !/sos|whatsapp/i.test(t.nome)).map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
+      { nome: "Aconselhamento via WhatsApp", whatsapp: true, eur: "25 €", brl: "R$ 150", dur: "50 min", tag: "Por mensagem ou áudio", desc: "Aconselhamento psicológico à distância, por chat ou áudio no WhatsApp, na hora marcada." },
+      { nome: "Consulta SOS", sos: true, eur: "55 €", brl: "R$ 330", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição. Mostramos as vagas mais próximas, incluindo no próprio dia." },
     ];
     S._servicos = servicos;
     ui.innerHTML = `<section class="panel">
@@ -340,12 +439,12 @@
       <p class="lead">Escolha o serviço para ver os dias e horários disponíveis.</p>
       <p class="group-label">É a primeira vez?</p>
       ${cartaoServico(servicos[0], 0)}
-      ${servicos.length > 1 ? `<p class="group-label">Acompanhamento</p>${servicos.slice(1).map((s, i) => cartaoServico(s, i + 1)).join("")}` : ""}
-      <div class="packs"><strong>Pacotes de psicoterapia individual:</strong> 4 sessões a 45 € · R$ 270 cada, ou 8 sessões a 42,50 € · R$ 255 cada. Combinamos consigo depois da primeira consulta.</div>
+      ${(() => { const acomp = servicos.map((s, i) => [s, i]).filter(([s]) => !s.primeira && !s.sos && !s.whatsapp); return acomp.length ? `<p class="group-label">Acompanhamento</p>${acomp.map(([s, i]) => cartaoServico(s, i)).join("")}` : ""; })()}
+      <p class="group-label">${tx("À distância, por WhatsApp", "A distância, por WhatsApp")}</p>
+      ${cartaoServico(servicos.find(s => s.whatsapp), servicos.findIndex(s => s.whatsapp))}
       <p class="group-label">Precisa de ajuda hoje?</p>
-      <a class="svc sos" href="https://wa.me/351918398277?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20consulta%20SOS." target="_blank" rel="noopener">
-        <div><h3>Consulta SOS</h3><p>Consulta no próprio dia, sujeita a disponibilidade. Pedido pelo WhatsApp.</p><div class="meta"><span>⏱ 50 min</span></div></div>
-        <div class="price"><strong>60 €</strong><span>R$ 360</span></div></a>
+      ${cartaoServico(servicos.find(s => s.sos), servicos.findIndex(s => s.sos))}
+      <p class="cal-note">A consulta SOS não substitui os serviços de urgência. Em perigo imediato, ligue 112 (Portugal) ou 188 / 192 (Brasil).</p>
     </section>`;
     ui.querySelectorAll("button.svc").forEach(b => b.addEventListener("click", () => {
       S.servico = S._servicos[Number(b.dataset.i)];
@@ -357,15 +456,17 @@
   // ---------- Passo 2: Dia e hora ----------
   function renderDiaHora() {
     const lista = slotsDoServico();
-    const dias = new Set(lista.map(s => s.data));
+    const dias = new Set(lista.map(s => s.vData));
     if (!S.mes) {
-      const primeiro = lista[0]?.data || dataHojeStr();
+      const primeiro = lista[0]?.vData || hojeCliente();
       const [y, m] = primeiro.split("-").map(Number);
       S.mes = { y, m };
-      if (lista.length && !S.dia) S.dia = lista[0].data;
+      if (lista.length && !S.dia) S.dia = lista[0].vData;
     }
     const { y, m } = S.mes;
-    const hoje = new Date(); const mesAtual = hoje.getFullYear() * 12 + hoje.getMonth();
+    const [hy, hm] = hojeCliente().split("-").map(Number); const mesAtual = hy * 12 + (hm - 1);
+    const opcoesFuso = (FUSOS.some(f => f[0] === S.fuso) ? FUSOS : [[S.fuso, nomeFuso(S.fuso)], ...FUSOS])
+      .map(([tz, nome]) => `<option value="${esc(tz)}"${tz === S.fuso ? " selected" : ""}>${esc(nome)}</option>`).join("");
     const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;
     const nDias = new Date(y, m, 0).getDate();
     let cells = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d => `<div class="wd">${d}</div>`).join("");
@@ -380,10 +481,10 @@
     if (!lista.length) {
       slotsHtml = `<div class="empty"><p>De momento não há horários disponíveis para este serviço.</p></div>`;
     } else if (S.dia) {
-      const doDia = lista.filter(s => s.data === S.dia);
+      const doDia = lista.filter(s => s.vData === S.dia);
       if (S.servico.primeira) {
-        slotsHtml = `<div class="pro"><div class="pro-name">Horários disponíveis</div><div class="pro-role">A psicóloga é atribuída pela equipa depois da marcação.</div>
-          <div class="times">${doDia.map(s => `<button type="button" class="time" data-k="${esc(s.psicologoId)}|${s.data}|${s.hora}">${s.hora}</button>`).join("")}</div></div>`;
+        slotsHtml = `<div class="pro"><div class="pro-name">Horários disponíveis</div><div class="pro-role">${tx("A psicóloga é atribuída pela equipa depois da marcação.", "A psicóloga é designada pela equipe depois do agendamento.")}</div>
+          <div class="times">${doDia.map(s => `<button type="button" class="time" data-k="${esc(s.psicologoId)}|${s.data}|${s.hora}">${s.vHora}</button>`).join("")}</div></div>`;
       } else {
         const porPsi = new Map();
         doDia.forEach(s => { if (!porPsi.has(s.psicologoId)) porPsi.set(s.psicologoId, []); porPsi.get(s.psicologoId).push(s); });
@@ -392,27 +493,27 @@
           const nome = p.nome || arr[0].psicologoNome || "Psicóloga";
           const papel = p.titulo || p.especialidade || "Psicóloga";
           return `<div class="pro"><div class="pro-name">${esc(nome)}</div><div class="pro-role">${esc(papel)}</div>
-            <div class="times">${arr.map(s => `<button type="button" class="time" data-k="${esc(id)}|${s.data}|${s.hora}">${s.hora}</button>`).join("")}</div></div>`;
+            <div class="times">${arr.map(s => `<button type="button" class="time" data-k="${esc(id)}|${s.data}|${s.hora}">${s.vHora}</button>`).join("")}</div></div>`;
         }).join("");
       }
       slotsHtml = `<h3 class="serif">${cap(fmtDia(S.dia))}</h3>` + slotsHtml;
     }
 
     const espera = S.servico.primeira ? `<div class="wait">
-        <button type="button" class="link-btn" id="btn-espera">Nenhum horário serve? Peça-nos que entremos em contacto</button>
+        <button type="button" class="link-btn" id="btn-espera">${tx("Nenhum horário serve? Peça-nos que entremos em contacto", "Nenhum horário serve? Peça para entrarmos em contato")}</button>
         <div class="wait-form" id="wait-form">
           <input id="w-nome" placeholder="Nome" autocomplete="name">
           <input id="w-email" type="email" placeholder="E-mail" autocomplete="email">
-          <input id="w-tel" type="tel" placeholder="Telemóvel" autocomplete="tel">
+          <input id="w-tel" type="tel" placeholder="${tx("Telemóvel", "Celular")}" autocomplete="tel">
           <textarea id="w-notas" rows="3" placeholder="Preferências de dia ou hora (opcional)"></textarea>
-          <button type="button" class="btn" id="w-enviar">Pedir contacto</button>
+          <button type="button" class="btn" id="w-enviar">${tx("Pedir contacto", "Pedir contato")}</button>
           <p class="msg" id="w-msg"></p>
         </div></div>` : "";
 
     ui.innerHTML = `<section class="panel">
-      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.nome)}${S.servico.eur ? " · " + esc(S.servico.eur) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
+      <div class="summary"><div><div class="lbl">Serviço</div><div class="val">${esc(S.servico.titulo || S.servico.nome)}${S.servico.eur ? " · " + esc(precoPrincipal(S.servico)) : ""}</div></div><button type="button" class="link-btn" id="alt-servico">Alterar</button></div>
       <h1 class="serif">Escolha o dia e a hora</h1>
-      <p class="lead">O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres.</p>
+      <p class="lead">${S.servico.sos ? tx("Atendimento prioritário: o calendário abre na vaga mais próxima. Escolha o primeiro horário que lhe for possível.", "Atendimento prioritário: o calendário abre na vaga mais próxima. Escolha o primeiro horário possível para você.") : S.servico.whatsapp ? tx("Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp, por mensagem ou áudio.", "No horário agendado, a psicóloga entra em contato com você pelo WhatsApp, por mensagem ou áudio.") : "O calendário abre no primeiro dia com vagas. Os dias destacados têm horários livres."}</p>
       <div class="cal">
         <div class="cal-head">
           <button type="button" class="cal-nav" id="mes-ant" aria-label="Mês anterior" ${y * 12 + (m - 1) <= mesAtual ? "disabled" : ""}>‹</button>
@@ -420,7 +521,10 @@
           <button type="button" class="cal-nav" id="mes-seg" aria-label="Mês seguinte">›</button>
         </div>
         <div class="cal-grid">${cells}</div>
-        <p class="cal-note">Horas de Portugal continental (Lisboa).</p>
+        <div class="fuso">
+          <label for="sel-fuso">Horários mostrados na hora de:</label>
+          <select id="sel-fuso">${opcoesFuso}</select>
+        </div>
       </div>
       <div class="slots">${slotsHtml}</div>
       ${espera}
@@ -429,12 +533,17 @@
     document.getElementById("alt-servico").onclick = () => irPara(1);
     document.getElementById("mes-ant").onclick = () => { S.mes = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }; S.dia = null; renderDiaHora(); };
     document.getElementById("mes-seg").onclick = () => { S.mes = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 }; S.dia = null; renderDiaHora(); };
+    document.getElementById("sel-fuso").onchange = (e) => {
+      S.fuso = e.target.value;
+      try { localStorage.setItem("em-fuso", S.fuso); } catch {}
+      aplicarFuso(); S.mes = null; S.dia = null; renderDiaHora();
+    };
     ui.querySelectorAll(".day.avail").forEach(b => b.onclick = () => { S.dia = b.dataset.dia; renderDiaHora(); });
     ui.querySelectorAll(".time").forEach(b => b.onclick = () => {
       const [psicologoId, data, hora] = b.dataset.k.split("|");
       const p = S.psicologos.get(psicologoId) || {};
       const orig = lista.find(s => s.psicologoId === psicologoId && s.data === data && s.hora === hora) || {};
-      S.slot = { psicologoId, data, hora, psicologoNome: p.nome || orig.psicologoNome || "" };
+      S.slot = { psicologoId, data, hora, ms: orig.ms, vData: orig.vData, vHora: orig.vHora, psicologoNome: p.nome || orig.psicologoNome || "" };
       irPara(3);
     });
     const be = document.getElementById("btn-espera");
@@ -457,7 +566,7 @@
         clienteNome: nome, clienteEmail: email, clienteTelefone: telefone,
         tipo: "Primeira consulta", notas: notas, visualizado: false, criadoEm: serverTimestamp(),
       });
-      msg.className = "msg ok"; msg.textContent = "Pedido enviado! Vamos entrar em contacto para marcar a sua consulta.";
+      msg.className = "msg ok"; msg.textContent = tx("Pedido enviado! Vamos entrar em contacto para marcar a sua consulta.", "Pedido enviado! Vamos entrar em contato para agendar a sua consulta.");
     } catch (err) {
       console.error("Erro ao enviar pedido de contacto:", err);
       msg.className = "msg err"; msg.textContent = "Não foi possível enviar. Tente novamente.";
@@ -469,18 +578,18 @@
     const s = S.servico, sl = S.slot;
     ui.innerHTML = `<section class="panel">
       <div class="recap">
-        <div><span>Serviço</span><strong>${esc(s.nome)}</strong></div>
-        <div><span>Psicóloga</span><strong>${s.primeira ? "Atribuída pela equipa" : esc(sl.psicologoNome)}</strong></div>
-        <div><span>Data e hora</span><strong>${fmtDia(sl.data)} · ${sl.hora}</strong></div>
-        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(s.eur)} · ${esc(s.brl)}` : "A combinar"}</strong></div>
+        <div><span>Serviço</span><strong>${esc(s.titulo || s.nome)}</strong></div>
+        <div><span>Psicóloga</span><strong>${s.primeira ? tx("Atribuída pela equipa", "Designada pela equipe") : esc(sl.psicologoNome)}</strong></div>
+        <div><span>Data e hora</span><strong>${fmtDia(sl.vData)} · ${sl.vHora}</strong><small>Na hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? ` (${esc(notaHoraPsicologa(sl))})` : ""}</small></div>
+        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(precoPrincipal(s))} · ${esc(precoSecundario(s))}` : "A combinar"}</strong></div>
       </div>
-      <h1 class="serif">Os seus dados de contacto</h1>
-      <p class="lead">Precisamos destes dados para confirmar a consulta e enviar o link da videochamada.</p>
+      <h1 class="serif">${tx("Os seus dados de contacto", "Seus dados de contato")}</h1>
+      <p class="lead">${s.whatsapp ? tx("Indique o número de telemóvel com WhatsApp onde quer ser contactada/o.", "Informe o número de celular com WhatsApp em que quer ser contatada/o.") : "Precisamos destes dados para confirmar a consulta e enviar o link da videochamada."}</p>
       <label for="m-nome">Nome completo *</label><input id="m-nome" autocomplete="name" placeholder="Ex.: Maria Silva">
-      <label for="m-telefone">Telemóvel *</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="Ex.: +351 912 345 678">
+      <label for="m-telefone">${s.whatsapp ? tx("Telemóvel com WhatsApp *", "Celular com WhatsApp *") : tx("Telemóvel *", "Celular *")}</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="${tx("Ex.: +351 912 345 678", "Ex.: +55 11 91234-5678")}">
       <label for="m-email">E-mail *</label><input id="m-email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com">
-      <label class="check"><input type="checkbox" id="m-consent"> <span>Autorizo o tratamento dos meus dados para a marcação e o acompanhamento da consulta, com total sigilo.</span></label>
-      <button type="button" class="btn full" id="btn-marcar">Confirmar marcação</button>
+      <label class="check"><input type="checkbox" id="m-consent"> <span>${tx("Autorizo o tratamento dos meus dados para a marcação e o acompanhamento da consulta, com total sigilo.", "Autorizo o tratamento dos meus dados para o agendamento e o acompanhamento da consulta, com total sigilo.")}</span></label>
+      <button type="button" class="btn full" id="btn-marcar">${tx("Confirmar marcação", "Confirmar agendamento")}</button>
       <p class="msg" id="msg-marcar"></p>
       <p style="margin-top:16px; text-align:center;"><button type="button" class="link-btn" id="voltar-hora">← Escolher outra hora</button></p>
     </section>`;
@@ -494,7 +603,7 @@
     const nome = document.getElementById("m-nome").value.trim();
     const email = document.getElementById("m-email").value.trim();
     const telefone = document.getElementById("m-telefone").value.trim();
-    if (!nome || !email || !telefone) { msg.className = "msg err"; msg.textContent = "Preencha o nome, o telemóvel e o e-mail."; return; }
+    if (!nome || !email || !telefone) { msg.className = "msg err"; msg.textContent = tx("Preencha o nome, o telemóvel e o e-mail.", "Preencha o nome, o celular e o e-mail."); return; }
     if (!/^\S+@\S+\.\S+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Verifique o endereço de e-mail."; return; }
     if (!document.getElementById("m-consent").checked) { msg.className = "msg err"; msg.textContent = "Para continuar, confirme a autorização do tratamento de dados."; return; }
 
@@ -511,7 +620,7 @@
       notaInterna: "",
       criadoEm: serverTimestamp(),
     };
-    btn.disabled = true; msg.className = "msg"; msg.textContent = "A marcar…";
+    btn.disabled = true; msg.className = "msg"; msg.textContent = tx("A marcar…", "Agendando…");
     const novaConsultaRef = doc(collection(db, "consultas"));
     const slotRef = doc(db, "disponibilidade", `${sl.psicologoId}_${sl.data}_${sl.hora}`);
     const privadoRef = doc(db, "consultas", novaConsultaRef.id, "privado", "dados");
@@ -535,7 +644,7 @@
         msg.textContent = "Essa hora acabou de ser reservada por outra pessoa. Escolha outra, por favor.";
         S.slots = S.slots.filter(s => !(s.psicologoId === sl.psicologoId && s.data === sl.data && s.hora === sl.hora));
       } else {
-        msg.textContent = "Não foi possível marcar a consulta. Tente novamente ou fale connosco pelo WhatsApp.";
+        msg.textContent = tx("Não foi possível marcar a consulta. Tente novamente ou fale connosco pelo WhatsApp.", "Não foi possível agendar a consulta. Tente novamente ou fale com a gente pelo WhatsApp.");
       }
     }
   }
@@ -543,18 +652,20 @@
   // ---------- Passo 4: Confirmação ----------
   function renderConfirmacao() {
     const s = S.servico, sl = S.slot;
+    try { (window.dataLayer = window.dataLayer || []).push({ event: "marcacao_confirmada", servico: s.titulo || s.nome }); } catch (e) {}
+    try { if (typeof gtag === "function") gtag("event", "conversion", { send_to: "AW-18650049956/ZeldCNnXi9IdEKTbhL1F", value: 1.0, currency: "EUR" }); } catch (e) {}
     ui.innerHTML = `<section class="panel success">
       <div class="icon">✓</div>
       <h1 class="serif">Consulta marcada</h1>
-      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. A sua ${esc(s.nome.toLowerCase())} ficou marcada para <strong>${fmtDia(sl.data)}, às ${sl.hora}</strong>.</p>
+      <p class="lead">Obrigada, ${esc(S.cliente.nome.split(" ")[0])}. ${tx("A marcação de", "O agendamento de")} <strong>${esc(s.titulo || s.nome)}</strong> ${tx("ficou feita para", "foi feito para")} <strong>${fmtDia(sl.vData)}, às ${sl.vHora}</strong> (hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? `, ou seja, ${esc(notaHoraPsicologa(sl))}` : ""}).</p>
       <div class="pay">
         <p><strong>Próximos passos</strong></p>
-        <p style="margin-top:6px">Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.</p>
+        <p style="margin-top:6px">${s.whatsapp ? tx("Vamos confirmar a marcação e enviar os dados de pagamento. Na hora marcada, a psicóloga contacta-a/o pelo WhatsApp.", "Vamos confirmar o agendamento e enviar os dados de pagamento. No horário agendado, a psicóloga entra em contato com você pelo WhatsApp.") : s.sos ? tx("Vamos contactá-la/o com a maior brevidade para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato com você o mais rápido possível para confirmar a consulta SOS, enviar os dados de pagamento e o link da videochamada.") : tx("Vamos entrar em contacto para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.", "Vamos entrar em contato para confirmar a consulta e enviar os dados de pagamento e o link da videochamada.")}</p>
         <p style="margin-top:10px"><strong>Formas de pagamento:</strong> MB Way ou transferência bancária em Portugal; Pix no Brasil.</p>
       </div>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px;">
         <a class="btn" href="https://essencialmentepsi.com/">Voltar ao site</a>
-        <a class="btn line" href="https://wa.me/351918398277">Falar pelo WhatsApp</a>
+        <a class="btn line" href="${linkWhatsApp()}">Falar pelo WhatsApp</a>
       </div>
     </section>`;
   }
@@ -567,10 +678,18 @@
   }
 
   marcarPassos();
-  carregarDados().then(render).catch(err => {
+  function aplicarLinkDireto() {
+    const pedido = new URLSearchParams(location.search).get("servico");
+    if (!pedido) return;
+    renderServico();
+    const alvo = S._servicos.find(s => (pedido === "sos" && s.sos) || (pedido === "whatsapp" && s.whatsapp) || (pedido === "primeira" && s.primeira));
+    if (alvo) { S.servico = alvo; S.passo = 2; marcarPassos(); }
+  }
+
+  carregarDados().then(() => { aplicarLinkDireto(); render(); }).catch(err => {
     console.error("Erro ao carregar dados:", err);
     ui.innerHTML = `<section class="panel"><h1 class="serif">Não foi possível carregar a agenda</h1>
-      <p class="lead">Atualize a página ou marque a sua consulta pelo <a href="https://wa.me/351918398277">WhatsApp</a>.</p></section>`;
+      <p class="lead">${tx("Atualize a página ou marque a sua consulta pelo", "Atualize a página ou agende a sua consulta pelo")} <a href="${linkWhatsApp()}">WhatsApp</a>.</p></section>`;
   });
 </script>
 
