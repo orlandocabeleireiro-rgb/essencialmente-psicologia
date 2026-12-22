@@ -359,7 +359,12 @@
   }
   // Preço na moeda do país do cliente primeiro.
   // País escolhido pelo cliente: "pt", "br" ou "outro" (null = automático pelo fuso).
-  function paisGuardado() { try { const p = localStorage.getItem("em-pais"); if (p === "pt" || p === "br" || p === "outro") return p; } catch {} return null; }
+  function paisGuardado() {
+    // O site principal pode indicar o país no link (?pais=br); fica guardado para as próximas visitas.
+    try { const u = new URLSearchParams(location.search).get("pais"); if (u === "pt" || u === "br" || u === "outro") { try { localStorage.setItem("em-pais", u); } catch {} return u; } } catch {}
+    try { const p = localStorage.getItem("em-pais"); if (p === "pt" || p === "br" || p === "outro") return p; } catch {}
+    return null;
+  }
   function paisAtual() {
     if (S.pais) return S.pais;
     if (FUSOS_BRASIL.test(S.fuso)) return "br";
