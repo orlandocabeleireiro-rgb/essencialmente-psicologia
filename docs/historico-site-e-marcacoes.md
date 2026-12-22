@@ -116,7 +116,8 @@ A antiga "Home Nova" (ID 2416) passou a rascunho (pode ser reposta).
 - [x] Encaminhamento ativo (18/12): **geral@essencialmentepsi.com → essencialmente.p@gmail.com**, com cópia mantida na caixa do Titan. O DKIM (`titan1._domainkey`) foi reconhecido pelo Titan e o nome de exibição de geral@ é "EssencialMente Psicologia". Para mudar: Titan → ⚙ → Preferências → Encaminhamento.
 - [ ] Registo da EssencialMente na ERS (depois, acrescentar o n.º no rodapé do site).
 - [ ] SEO: instalar Yoast SEO (descrições por página) e registar o site no Google Search Console.
-- [ ] Definir no admin o fuso de cada psicóloga (Psicólogos → nome → "Fuso horário da agenda") e publicar as functions para os e-mails mostrarem o fuso.
+- [ ] Definir no admin o fuso de cada psicóloga (Psicólogos → nome → "Fuso horário da agenda").
+- [x] Publicar `notificarNovaConsulta` com o fuso nos e-mails (22/12). As functions só se publicam com a conta Google pessoal do Orlando (proprietária do projeto Firebase); as contas essencialmente.p e hericamelopsi não têm permissão. No Cloud Shell: `npx firebase-tools deploy --only functions:NOME --project essencialmente-psicologia`.
 - [ ] Possíveis evoluções da app: escolha de pacote na marcação, NIF para faturação, pagamento online — exigem campos novos no Firestore e atualização das regras de segurança e do admin.
 
 **E-mail de contacto (17/12):** o endereço público passou a ser **geral@essencialmentepsi.com** em todo o site (5 páginas) e no rodapé da app de marcações, em vez de contato@essencialmentepsi.com.
