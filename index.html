@@ -589,6 +589,7 @@
       <label for="m-telefone">${s.whatsapp ? tx("Telemóvel com WhatsApp *", "Celular com WhatsApp *") : tx("Telemóvel *", "Celular *")}</label><input id="m-telefone" type="tel" autocomplete="tel" placeholder="${tx("Ex.: +351 912 345 678", "Ex.: +55 11 91234-5678")}">
       <label for="m-email">E-mail *</label><input id="m-email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com">
       <label class="check"><input type="checkbox" id="m-consent"> <span>${tx("Autorizo o tratamento dos meus dados para a marcação e o acompanhamento da consulta, com total sigilo.", "Autorizo o tratamento dos meus dados para o agendamento e o acompanhamento da consulta, com total sigilo.")}</span></label>
+      <p style="margin:14px 0 10px; font-size:14px; color:#4E5C5A; line-height:1.5;">${tx("Pode cancelar ou reagendar sem custo até 24 horas antes.", "Você pode cancelar ou reagendar sem custo até 24 horas antes.")} <a href="https://essencialmentepsi.com/politica-de-cancelamento/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">${tx("Ver política de cancelamento", "Ver política de cancelamento")}</a></p>
       <button type="button" class="btn full" id="btn-marcar">${tx("Confirmar marcação", "Confirmar agendamento")}</button>
       <p class="msg" id="msg-marcar"></p>
       <p style="margin-top:16px; text-align:center;"><button type="button" class="link-btn" id="voltar-hora">← Escolher outra hora</button></p>
