@@ -145,6 +145,10 @@
   footer{ background:var(--ink); color:#D7E1D9; padding:40px 5vw; font-size:14px; }
   footer .row{ max-width:820px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
   footer a{ color:#D7E1D9; }
+  .pais{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:18px 0 4px; font-size:14px; color:var(--ink-soft, #4E5C5A); }
+  .pais .op{ display:inline-flex; border:1px solid #D8D4C9; border-radius:999px; padding:3px; background:#fff; }
+  .pais button{ border:0; background:transparent; font:inherit; font-size:14px; padding:7px 14px; border-radius:999px; cursor:pointer; color:#1D2B2B; }
+  .pais button[aria-pressed="true"]{ background:var(--forest, #1E4D4E); color:#fff; }
   footer .social{ display:flex; gap:10px; margin-top:12px; }
   footer .social a{ width:40px; height:40px; border-radius:50%; border:1px solid #4A5F62; display:inline-flex; align-items:center; justify-content:center; color:#D7E1D9; transition:background .25s ease, border-color .25s ease, transform .25s ease; }
   footer .social a:hover{ background:#5F806A; border-color:#5F806A; color:#FFFFFF; transform:translateY(-2px); }
@@ -331,6 +335,8 @@
   // Variante da língua: Brasil se o fuso do cliente for do Brasil; Portugal se
   // for de Portugal; noutros países, pela língua do navegador (pt-BR = Brasil).
   function variante() {
+    if (S.pais === "br") return "br";
+    if (S.pais === "pt") return "pt";
     if (FUSOS_BRASIL.test(S.fuso)) return "br";
     if (/^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(S.fuso)) return "pt";
     const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).map(l => String(l).toLowerCase());
@@ -352,8 +358,16 @@
     const wa = document.getElementById("rodape-whatsapp"); if (wa) wa.href = linkWhatsApp();
   }
   // Preço na moeda do país do cliente primeiro.
-  const precoPrincipal = (s) => clienteNoBrasil() ? s.brl : s.eur;
-  const precoSecundario = (s) => clienteNoBrasil() ? s.eur : s.brl;
+  // País escolhido pelo cliente: "pt", "br" ou "outro" (null = automático pelo fuso).
+  function paisGuardado() { try { const p = localStorage.getItem("em-pais"); if (p === "pt" || p === "br" || p === "outro") return p; } catch {} return null; }
+  function paisAtual() {
+    if (S.pais) return S.pais;
+    if (FUSOS_BRASIL.test(S.fuso)) return "br";
+    if (/^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(S.fuso)) return "pt";
+    return "outro";
+  }
+  // Preço só na moeda do país escolhido: reais no Brasil, euros nos outros casos.
+  const precoPrincipal = (s) => paisAtual() === "br" ? s.brl : s.eur;
   // Converte cada horário para o fuso do cliente (vData / vHora).
   function aplicarFuso() { S.slots.forEach(s => { const v = partesNoFuso(s.ms, S.fuso); s.vData = v.data; s.vHora = v.hora; }); }
   // "15:00 (hora de Lisboa)" quando a psicóloga está noutro fuso.
@@ -377,6 +391,7 @@
   // ---------- Estado ----------
   const S = { passo: 1, servico: null, mes: null, dia: null, slot: null, psicologos: new Map(), slots: [], tipos: [], fuso: FUSO_PADRAO };
   S.fuso = fusoInicialCliente();
+  S.pais = paisGuardado();
   const ui = document.getElementById("app");
 
   function marcarPassos() {
@@ -425,7 +440,7 @@
 
   // ---------- Passo 1: Serviço ----------
   function cartaoServico(s, i) {
-    const precoHtml = s.eur ? `<div class="price"><strong>${esc(precoPrincipal(s))}</strong><span>${esc(precoSecundario(s))}${s.nota ? " " + esc(s.nota) : ""}</span></div>` : `<div class="price"><span>Valor a combinar</span></div>`;
+    const precoHtml = s.eur ? `<div class="price"><strong>${esc(precoPrincipal(s))}</strong>${s.nota ? `<span>${esc(s.nota)}</span>` : ""}</div>` : `<div class="price"><span>Valor a combinar</span></div>`;
     return `<button class="svc${s.sos ? " sos" : ""}" data-i="${i}" type="button">
       <div><h3>${esc(s.titulo || s.nome)}</h3><p>${esc(s.desc)}</p>
       <div class="meta"><span>⏱ ${esc(s.dur)}</span>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ""}</div></div>
@@ -442,6 +457,7 @@
     ui.innerHTML = `<section class="panel">
       <h1 class="serif">Que tipo de consulta procura?</h1>
       <p class="lead">Escolha o serviço para ver os dias e horários disponíveis.</p>
+      <div class="pais" role="group" aria-label="${tx("País onde vive", "País onde mora")}"><span>${tx("Onde vive?", "Onde você mora?")}</span><span class="op">${[["pt", "Portugal"], ["br", "Brasil"], ["outro", tx("Outro país", "Outro país")]].map(([v, n]) => `<button type="button" data-pais="${v}" aria-pressed="${paisAtual() === v}">${n}</button>`).join("")}</span></div>
       <p class="group-label">É a primeira vez?</p>
       ${cartaoServico(servicos[0], 0)}
       ${(() => { const acomp = servicos.map((s, i) => [s, i]).filter(([s]) => !s.primeira && !s.sos && !s.whatsapp); return acomp.length ? `<p class="group-label">Acompanhamento</p>${acomp.map(([s, i]) => cartaoServico(s, i)).join("")}` : ""; })()}
@@ -451,6 +467,12 @@
       ${cartaoServico(servicos.find(s => s.sos), servicos.findIndex(s => s.sos))}
       <p class="cal-note">A consulta SOS não substitui os serviços de urgência. Em perigo imediato, ligue 112 (Portugal) ou 188 / 192 (Brasil).</p>
     </section>`;
+    ui.querySelectorAll(".pais button").forEach(b => b.addEventListener("click", () => {
+      S.pais = b.dataset.pais;
+      try { localStorage.setItem("em-pais", S.pais); } catch {}
+      aplicarVariante();
+      renderServico();
+    }));
     ui.querySelectorAll("button.svc").forEach(b => b.addEventListener("click", () => {
       S.servico = S._servicos[Number(b.dataset.i)];
       S.dia = null; S.slot = null; S.mes = null;
@@ -586,7 +608,7 @@
         <div><span>Serviço</span><strong>${esc(s.titulo || s.nome)}</strong></div>
         <div><span>Psicóloga</span><strong>${s.primeira ? tx("Atribuída pela equipa", "Designada pela equipe") : esc(sl.psicologoNome)}</strong></div>
         <div><span>Data e hora</span><strong>${fmtDia(sl.vData)} · ${sl.vHora}</strong><small>Na hora de ${esc(cidadeFuso(S.fuso))}${notaHoraPsicologa(sl) ? ` (${esc(notaHoraPsicologa(sl))})` : ""}</small></div>
-        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(precoPrincipal(s))} · ${esc(precoSecundario(s))}` : "A combinar"}</strong></div>
+        <div><span>Valor da consulta</span><strong>${s.eur ? `${esc(precoPrincipal(s))}${s.nota ? " " + esc(s.nota) : ""}` : "A combinar"}</strong></div>
       </div>
       <h1 class="serif">${tx("Os seus dados de contacto", "Seus dados de contato")}</h1>
       <p class="lead">${s.whatsapp ? tx("Indique o número de telemóvel com WhatsApp onde quer ser contactada/o.", "Informe o número de celular com WhatsApp em que quer ser contatada/o.") : "Precisamos destes dados para confirmar a consulta e enviar o link da videochamada."}</p>
