@@ -15,6 +15,22 @@
     --forest:#2d4327; --sage:#7a9b5c; --teal-text:#2f4f4a;
     --sage-light:#eef1e7; --cream:#faf8f3; --ink:#2b2b26;
   }
+  /* ── Temas das festividades (escolhidos na aba Tema) — só mudam o
+     destaque (--forest); o resto do painel mantém-se igual. ── */
+  :root[data-theme="natal"]     { --forest:#B23A3A; }
+  :root[data-theme="anonovo"]   { --forest:#A68A3D; }
+  :root[data-theme="carnaval"]  { --forest:#8C4FBF; }
+  :root[data-theme="diadopai"]  { --forest:#3E6B9E; }
+  :root[data-theme="pascoa"]    { --forest:#C98BA0; }
+  :root[data-theme="saojoao"]   { --forest:#C97A2E; }
+  :root[data-theme="halloween"] { --forest:#D97B29; }
+  #theme-fx{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:900; }
+  #theme-fx span{ position:absolute; top:-40px; opacity:.65; animation:themeFall linear infinite; will-change:transform; }
+  @keyframes themeFall{
+    0%   { transform:translate3d(0,0,0) rotate(0deg); }
+    100% { transform:translate3d(var(--drift,20px),110vh,0) rotate(var(--spin,180deg)); }
+  }
+  @media (prefers-reduced-motion: reduce){ #theme-fx{ display:none; } }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{ font-family:'Inter', sans-serif; background:var(--cream); color:var(--ink); }
   header{ display:flex; align-items:center; justify-content:space-between; padding:20px 5vw; border-bottom:1px solid #e7e3d9; }
@@ -109,6 +125,7 @@
     <button class="admin-tab-btn so-admin" data-aba="psicologos">Psicólogos</button>
     <button class="admin-tab-btn so-admin" data-aba="tipos">Tipos de consulta</button>
     <button class="admin-tab-btn so-admin" data-aba="backup">Backup</button>
+    <button class="admin-tab-btn so-admin" data-aba="tema">Tema</button>
     <button class="admin-tab-btn" data-aba="conta">A minha conta</button>
   </div>
 
@@ -324,6 +341,25 @@
     </div>
   </div>
 
+  <div id="bloco-tema" class="aba-conteudo" data-aba="tema" style="display:none; margin-bottom:32px; background:#fff; border:1px solid #e7e3d9; border-radius:10px; padding:24px; max-width:420px;">
+    <h3 style="font-family:'Fraunces', serif; color:var(--forest); margin-bottom:16px; font-size:1.1rem;">Tema da aplicação</h3>
+    <p style="font-size:0.85rem; color:#888; margin-bottom:14px;">
+      Muda a cor de destaque e mostra um efeito a cair no ecrã, no site público e no painel, para todos. Fica ativo até escolheres outro ou "Sem tema".
+    </p>
+    <select id="tema-select" style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:6px;">
+      <option value="">Sem tema</option>
+      <option value="natal">🎄 Natal</option>
+      <option value="anonovo">🥂 Ano Novo</option>
+      <option value="carnaval">🎭 Carnaval</option>
+      <option value="diadopai">❤️ Dia do Pai</option>
+      <option value="pascoa">🐣 Páscoa</option>
+      <option value="saojoao">🌿 São João</option>
+      <option value="halloween">🎃 Halloween</option>
+    </select>
+    <button id="btn-guardar-tema" style="width:100%; padding:11px; background:var(--forest); color:#fff; border:none; border-radius:6px; cursor:pointer;">Guardar tema</button>
+    <p id="msg-tema" style="font-size:0.85rem; margin-top:10px;"></p>
+  </div>
+
   <div id="bloco-conta" class="aba-conteudo" data-aba="conta" style="display:none; margin-bottom:32px; background:#fff; border:1px solid #e7e3d9; border-radius:10px; padding:24px; max-width:420px;">
     <h3 style="font-family:'Fraunces', serif; color:var(--forest); margin-bottom:16px; font-size:1.1rem;">Os meus dados</h3>
     <label style="font-size:0.85rem; font-weight:600; color:var(--teal-text); display:block; margin-bottom:4px;">Email (de login)</label>
@@ -536,6 +572,75 @@
 
   const auth = getAuth(app);
   const functionsApp = getFunctions(app, "us-central1");
+
+  // ── Tema da aplicação (festividades) ──
+  // Mesmo mecanismo do site público: escolhido na aba "Tema" (só admin),
+  // guardado partilhado em settings/app, visível a todos (admin e
+  // psicólogos) assim que entram no painel.
+  const TEMAS = {
+    natal:     ['❄','❅','❆'],
+    anonovo:   ['🥂','✨','🎉'],
+    carnaval:  ['🎭','🎊','✨'],
+    diadopai:  ['❤️','🎩'],
+    pascoa:    ['🌸','🐣'],
+    saojoao:   ['🌿','🎈'],
+    halloween: ['🦇','🍂'],
+  };
+
+  function renderTemaEfeito(chave) {
+    document.getElementById("theme-fx")?.remove();
+    const simbolos = TEMAS[chave];
+    if (!simbolos) return;
+    const fx = document.createElement("div");
+    fx.id = "theme-fx";
+    fx.setAttribute("aria-hidden", "true");
+    const total = window.innerWidth < 600 ? 10 : 16;
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement("span");
+      el.textContent = simbolos[i % simbolos.length];
+      el.style.left = (Math.random() * 100) + "%";
+      el.style.fontSize = (12 + Math.random() * 10) + "px";
+      el.style.animationDuration = (9 + Math.random() * 8) + "s";
+      el.style.animationDelay = (-Math.random() * 15) + "s";
+      el.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      el.style.setProperty("--spin", (Math.random() * 360 - 180) + "deg");
+      fx.appendChild(el);
+    }
+    document.body.appendChild(fx);
+  }
+
+  function aplicarTema(chave) {
+    const valido = TEMAS[chave] ? chave : "";
+    try { localStorage.setItem("em_tema", valido); } catch (err) {}
+    if (valido) document.documentElement.dataset.theme = valido;
+    else delete document.documentElement.dataset.theme;
+    renderTemaEfeito(valido);
+    const select = document.getElementById("tema-select");
+    if (select) select.value = valido;
+  }
+
+  try { aplicarTema(localStorage.getItem("em_tema") || ""); } catch (err) {}
+
+  getDoc(doc(db, "settings", "app"))
+    .then(snap => aplicarTema(snap.exists() ? (snap.data().theme || "") : ""))
+    .catch(err => console.warn("Não foi possível obter o tema:", err.code));
+
+  document.getElementById("btn-guardar-tema").addEventListener("click", async () => {
+    const tema = document.getElementById("tema-select").value;
+    const msg = document.getElementById("msg-tema");
+    msg.style.color = "var(--ink)";
+    msg.textContent = "A guardar...";
+    try {
+      await setDoc(doc(db, "settings", "app"), { theme: tema });
+      aplicarTema(tema);
+      msg.style.color = "#3c6b2f";
+      msg.textContent = "Tema guardado.";
+    } catch (err) {
+      console.error("Erro ao guardar tema:", err);
+      msg.style.color = "#b3452c";
+      msg.textContent = "Não foi possível guardar: " + err.message;
+    }
+  });
 
   const loginBox = document.getElementById("login-box");
   const painel = document.getElementById("painel");
@@ -754,6 +859,7 @@
     document.querySelector('.admin-tab-btn[data-aba="espera"]').style.display = temPermissao("verTodasConsultas") ? "inline-block" : "none";
     document.querySelector('.admin-tab-btn[data-aba="tipos"]').style.display = temPermissao("giretipos") ? "inline-block" : "none";
     document.querySelector('.admin-tab-btn[data-aba="backup"]').style.display = temPermissao("exportarBackup") ? "inline-block" : "none";
+    document.querySelector('.admin-tab-btn[data-aba="tema"]').style.display = role === "admin" ? "inline-block" : "none";
     document.getElementById("bloco-migrar-contactos").style.display = role === "admin" ? "block" : "none";
     document.getElementById("bloco-nova-consulta").style.display = temPermissao("verTodasConsultas") ? "block" : "none";
     mostrarAba("agenda");
