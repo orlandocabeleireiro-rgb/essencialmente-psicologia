@@ -22,6 +22,23 @@
     --forest:#1E4D4E; --forest-dark:#163B3C; --sage:#5F806A; --sage-light:#E4EBE3; --sage-soft:#F0F4EF;
     --cream:#F7F5F0; --ink:#1D2B2B; --muted:#4E5C5A; --line:#D8D4C9; --card-line:#E3E0D7; --error:#A33A22; --ok:#2F5D3A;
   }
+  /* ── Temas das festividades (escolhidos no admin) — só mudam o
+     destaque (--forest/--forest-dark); o resto da identidade visual
+     mantém-se igual. ── */
+  :root[data-theme="natal"]     { --forest:#B23A3A; --forest-dark:#8C2C2C; }
+  :root[data-theme="anonovo"]   { --forest:#A68A3D; --forest-dark:#8A7230; }
+  :root[data-theme="carnaval"]  { --forest:#8C4FBF; --forest-dark:#6E3A99; }
+  :root[data-theme="diadopai"]  { --forest:#3E6B9E; --forest-dark:#2F5278; }
+  :root[data-theme="pascoa"]    { --forest:#C98BA0; --forest-dark:#A96A82; }
+  :root[data-theme="saojoao"]   { --forest:#C97A2E; --forest-dark:#A6611F; }
+  :root[data-theme="halloween"] { --forest:#D97B29; --forest-dark:#B2601C; }
+  #theme-fx{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:900; }
+  #theme-fx span{ position:absolute; top:-40px; opacity:.65; animation:themeFall linear infinite; will-change:transform; }
+  @keyframes themeFall{
+    0%   { transform:translate3d(0,0,0) rotate(0deg); }
+    100% { transform:translate3d(var(--drift,20px),110vh,0) rotate(var(--spin,180deg)); }
+  }
+  @media (prefers-reduced-motion: reduce){ #theme-fx{ display:none; } }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{ font-family:'DM Sans', system-ui, sans-serif; background:var(--cream); color:var(--ink); line-height:1.55; font-size:16px; -webkit-font-smoothing:antialiased; }
   button{ font-family:inherit; }
@@ -175,7 +192,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
   import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-check.js";
-  import { getFirestore, enableIndexedDbPersistence, collection, getDocs, addDoc, doc, query, where, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  import { getFirestore, enableIndexedDbPersistence, collection, getDocs, getDoc, addDoc, doc, query, where, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
   import { getAuth } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 
   const firebaseConfig = {
@@ -198,6 +215,57 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
   const auth = getAuth(app);
   window.db = db; window.auth = auth;
+
+  // ── Tema da aplicação (festividades) ──
+  // Escolhido pelo admin, guardado partilhado em settings/app (todos veem
+  // o mesmo). É só um destaque de cor + um efeito a cair no ecrã — nada
+  // mais do visual muda. Aplica-se já a partir do que ficou em cache no
+  // aparelho, antes mesmo do Firestore responder, para não "piscar".
+  const TEMAS = {
+    natal:     ['❄','❅','❆'],
+    anonovo:   ['🥂','✨','🎉'],
+    carnaval:  ['🎭','🎊','✨'],
+    diadopai:  ['❤️','🎩'],
+    pascoa:    ['🌸','🐣'],
+    saojoao:   ['🌿','🎈'],
+    halloween: ['🦇','🍂'],
+  };
+
+  function renderTemaEfeito(chave) {
+    document.getElementById("theme-fx")?.remove();
+    const simbolos = TEMAS[chave];
+    if (!simbolos) return;
+    const fx = document.createElement("div");
+    fx.id = "theme-fx";
+    fx.setAttribute("aria-hidden", "true");
+    const total = window.innerWidth < 600 ? 10 : 16;
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement("span");
+      el.textContent = simbolos[i % simbolos.length];
+      el.style.left = (Math.random() * 100) + "%";
+      el.style.fontSize = (12 + Math.random() * 10) + "px";
+      el.style.animationDuration = (9 + Math.random() * 8) + "s";
+      el.style.animationDelay = (-Math.random() * 15) + "s";
+      el.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      el.style.setProperty("--spin", (Math.random() * 360 - 180) + "deg");
+      fx.appendChild(el);
+    }
+    document.body.appendChild(fx);
+  }
+
+  function aplicarTema(chave) {
+    const valido = TEMAS[chave] ? chave : "";
+    try { localStorage.setItem("em_tema", valido); } catch (err) {}
+    if (valido) document.documentElement.dataset.theme = valido;
+    else delete document.documentElement.dataset.theme;
+    renderTemaEfeito(valido);
+  }
+
+  try { aplicarTema(localStorage.getItem("em_tema") || ""); } catch (err) {}
+
+  getDoc(doc(db, "settings", "app"))
+    .then(snap => aplicarTema(snap.exists() ? (snap.data().theme || "") : ""))
+    .catch(err => console.warn("Não foi possível obter o tema:", err.code));
 
   // ---------- Utilitários ----------
   const pad = (n) => String(n).padStart(2, "0");
