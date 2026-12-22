@@ -4,6 +4,9 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5V75TW7S');</script>
 <!-- End Google Tag Manager -->
+<!-- Google Ads: medição de marcações -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18650049956"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18650049956');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EssencialMente | Marcar consulta de psicologia online</title>
@@ -582,6 +585,7 @@
   function renderConfirmacao() {
     const s = S.servico, sl = S.slot;
     try { (window.dataLayer = window.dataLayer || []).push({ event: "marcacao_confirmada", servico: s.titulo || s.nome }); } catch (e) {}
+    try { if (typeof gtag === "function") gtag("event", "conversion", { send_to: "AW-18650049956/ZeldCNnXi9IdEKTbhL1F", value: 1.0, currency: "EUR" }); } catch (e) {}
     ui.innerHTML = `<section class="panel success">
       <div class="icon">✓</div>
       <h1 class="serif">Consulta marcada</h1>
