@@ -360,12 +360,12 @@
 
   // Valores mostrados ao cliente (o nome vem da coleção "tiposConsulta").
   const PRECOS = [
-    { chave: /casal/i, eur: "75 €", brl: "R$ 400", dur: "60 min", desc: "Comunicação, conflitos e padrões da relação." },
-    { chave: /carreira|vocacional/i, eur: "160 €", brl: "R$ 900", dur: "50 min", desc: "Programa de 4 sessões, com plano de ação no fim.", nota: "pelas 4 sessões" },
-    { chave: /pais|parental/i, eur: "55 €", brl: "R$ 280", dur: "50 min", desc: "Apoio a pais e mães de adolescentes." },
-    { chave: /adolesc/i, eur: "50 €", brl: "R$ 280", dur: "50 min", desc: "Acompanhamento para adolescentes e jovens." },
+    { chave: /casal/i, eur: "75 €", brl: "R$ 375", dur: "60 min", desc: "Comunicação, conflitos e padrões da relação." },
+    { chave: /carreira|vocacional/i, eur: "160 €", brl: "R$ 800", dur: "50 min", desc: "Programa de 4 sessões, com plano de ação no fim.", nota: "pelas 4 sessões" },
+    { chave: /pais|parental/i, eur: "55 €", brl: "R$ 275", dur: "50 min", desc: "Apoio a pais e mães de adolescentes." },
+    { chave: /adolesc/i, eur: "50 €", brl: "R$ 250", dur: "50 min", desc: "Acompanhamento para adolescentes e jovens." },
     { chave: /grupo/i, eur: "", brl: "", dur: "90 min", desc: "Ciclos de 6 a 8 encontros online." },
-    { chave: /./, eur: "50 €", brl: "R$ 280", dur: "50 min", desc: "Acompanhamento regular em Terapia Cognitivo-Comportamental." },
+    { chave: /./, eur: "50 €", brl: "R$ 250", dur: "50 min", desc: "Acompanhamento regular em Terapia Cognitivo-Comportamental." },
   ];
   const infoServico = (nome) => PRECOS.find(p => p.chave.test(nome));
 
@@ -428,10 +428,10 @@
   }
   function renderServico() {
     const servicos = [
-      { nome: "Primeira consulta", titulo: "Primeira consulta / Triagem", primeira: true, eur: "30 €", brl: "R$ 180", dur: "30 min", tag: "Recomendada para começar", desc: tx("Uma conversa inicial para perceber o que a/o traz e definir o acompanhamento e a psicóloga mais indicados.", "Uma conversa inicial para entender o que traz você até aqui e definir o acompanhamento e a psicóloga mais indicados.") },
+      { nome: "Primeira consulta", titulo: "Primeira consulta / Triagem", primeira: true, eur: "30 €", brl: "R$ 150", dur: "30 min", tag: "Recomendada para começar", desc: tx("Uma conversa inicial para perceber o que a/o traz e definir o acompanhamento e a psicóloga mais indicados.", "Uma conversa inicial para entender o que traz você até aqui e definir o acompanhamento e a psicóloga mais indicados.") },
       ...S.tipos.filter(t => !/sos|whatsapp/i.test(t.nome)).map(t => { const inf = infoServico(t.nome); return { nome: t.nome, eur: inf.eur, brl: inf.brl, dur: inf.dur, desc: inf.desc, nota: inf.nota }; }),
-      { nome: "Aconselhamento via WhatsApp", whatsapp: true, eur: "35 €", brl: "R$ 200", dur: "50 min", tag: "Por mensagem ou áudio", desc: "Aconselhamento psicológico à distância, por chat ou áudio no WhatsApp, na hora marcada." },
-      { nome: "Consulta SOS", sos: true, eur: "60 €", brl: "R$ 330", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição. Mostramos as vagas mais próximas, incluindo no próprio dia." },
+      { nome: "Aconselhamento via WhatsApp", whatsapp: true, eur: "35 €", brl: "R$ 175", dur: "50 min", tag: "Por mensagem ou áudio", desc: "Aconselhamento psicológico à distância, por chat ou áudio no WhatsApp, na hora marcada." },
+      { nome: "Consulta SOS", sos: true, eur: "60 €", brl: "R$ 300", dur: "50 min", tag: "Atendimento prioritário", desc: "Para momentos de maior aflição. Mostramos as vagas mais próximas, incluindo no próprio dia." },
     ];
     S._servicos = servicos;
     ui.innerHTML = `<section class="panel">
