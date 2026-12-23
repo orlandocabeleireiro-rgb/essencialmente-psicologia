@@ -1,0 +1,178 @@
+</header>
+<style>
+.fl{--pe:#1E4D4E;--pe2:#163B3C;--sa:#5F806A;--sac:#E4EBE3;--cr:#F7F5F0;--tx:#1D2B2B;--t2:#4E5C5A;--ln:#D8D4C9}
+.fl .fl-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+.fl .fl-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none;padding:0}
+.fl .fl-chips li{background:#fff;border:1px solid var(--ln);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--tx);display:flex;align-items:center;gap:8px}
+.fl .fl-chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sa)}
+.fl .fl-edicao{background:var(--pe);color:var(--cr);border-radius:20px;padding:36px;position:relative;overflow:hidden}
+.fl .fl-edicao::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(228,235,227,.18),rgba(228,235,227,0) 70%)}
+.fl .fl-edicao .fl-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#BFD0C2}
+.fl .fl-edicao .fl-big{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1.05;margin-top:10px}
+.fl .fl-cal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+.fl .fl-cal span{background:rgba(247,245,240,.1);border:1px solid rgba(247,245,240,.18);border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;line-height:1.25}
+.fl .fl-cal b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+.fl .fl-duo{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:14px;color:#DDE6DE}
+.fl .fl-duo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pe);max-width:none}
+.fl .fl-duo img+img{margin-left:-20px}
+.fl .fl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:32px}
+.fl .fl-frase{background:#fff;border:1px solid #E3E0D7;border-radius:20px;padding:24px 24px 24px 56px;position:relative;font-size:17px;line-height:1.45;transition:transform .3s,box-shadow .3s}
+.fl .fl-frase::before{content:"“";position:absolute;left:20px;top:8px;font-family:'Cormorant Garamond',serif;font-size:56px;color:var(--sa);line-height:1}
+.fl .fl-frase:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(30,77,78,.08)}
+.fl .fl-leva{display:flex;gap:14px;align-items:flex-start;padding:20px 0;border-top:1px solid var(--ln)}
+.fl .fl-leva i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sac);color:var(--pe);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px}
+.fl .fl-tl{position:relative;margin-top:48px;padding-left:72px;list-style:none}
+.fl .fl-tl::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--ln)}
+.fl .fl-tl-bar{position:absolute;left:27px;top:8px;width:2px;height:0;background:var(--sa);transition:height .15s linear}
+.fl .fl-tl li{position:relative;padding:0 0 40px}
+.fl .fl-tl li:last-child{padding-bottom:0}
+.fl .fl-dot{position:absolute;left:-72px;top:0;width:56px;height:56px;border-radius:50%;background:var(--cr);border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--sa);transition:background .4s,border-color .4s,color .4s}
+.fl .fl-tl li.fl-on .fl-dot{background:var(--pe);border-color:var(--pe);color:var(--cr)}
+.fl .fl-tl .fl-dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sa);font-weight:600}
+.fl .fl-tl h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1.15;margin-top:4px}
+.fl .fl-tl .fl-q{color:var(--t2);font-style:italic;margin-top:2px}
+.fl .fl-enc{display:flex;gap:6px;margin-top:36px;height:14px;border-radius:999px;overflow:hidden}
+.fl .fl-enc span{display:block;height:100%}
+.fl .fl-encl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin-top:24px}
+.fl .fl-encl div{border-top:3px solid var(--c);padding-top:12px}
+.fl .fl-encl b{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--pe)}
+.fl .fl-passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px;counter-reset:p}
+.fl .fl-passo{background:#fff;border-radius:20px;padding:28px;position:relative;counter-increment:p}
+.fl .fl-passo::before{content:counter(p);display:flex;width:40px;height:40px;border-radius:50%;background:var(--sac);color:var(--pe);align-items:center;justify-content:center;font-weight:700;margin-bottom:18px}
+.fl .fl-passo h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;line-height:1.15}
+.fl .fl-passo p{color:var(--t2);font-size:15px;margin-top:8px}
+.fl .fl-passo small{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--pe);background:var(--sac);border-radius:999px;padding:5px 12px}
+.fl .fl-pessoa{background:#fff;border-radius:20px;padding:28px;display:flex;gap:24px;align-items:flex-start;flex:1 1 380px;min-width:0}
+.fl .fl-pessoa img{width:120px;height:120px;object-fit:cover;border-radius:50%;max-width:none;flex:none}
+.fl .fl-faq details{border-bottom:1px solid var(--ln)}
+.fl .fl-faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;font-size:18px;font-weight:500}
+.fl .fl-faq summary::-webkit-details-marker{display:none}
+.fl .fl-faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--sac);color:var(--pe);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .3s}
+.fl .fl-faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.fl .fl-faq details p{color:var(--t2);padding:0 44px 22px 0;margin:0}
+.fl .fl-fim{background:var(--pe);border-radius:20px;padding:64px 40px;text-align:center;color:var(--cr);position:relative;overflow:hidden}
+.fl .fl-fim::before{content:"";position:absolute;left:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(95,128,106,.45),rgba(95,128,106,0) 70%)}
+.fl .fl-fim .em-btn{background:var(--cr);color:var(--pe);position:relative}
+.fl-sticky{position:fixed;left:16px;right:88px;bottom:18px;z-index:60;display:none;text-align:center;background:#1E4D4E;color:#F7F5F0;border-radius:999px;padding:15px 20px;font-weight:600;font-size:16px;box-shadow:0 10px 30px rgba(22,59,60,.3);transform:translateY(140%);transition:transform .35s ease}
+.fl-sticky.fl-show{transform:none}
+.fl-js .fl-r{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.fl-js .fl-r.fl-in{opacity:1;transform:none}
+@media (max-width:860px){.fl .fl-hero{grid-template-columns:1fr;gap:36px}.fl-sticky{display:block}}
+@media (max-width:560px){.fl .fl-edicao{padding:28px}.fl .fl-edicao .fl-big{font-size:36px}.fl .fl-tl{padding-left:60px}.fl .fl-tl::before,.fl .fl-tl-bar{left:21px}.fl .fl-dot{left:-60px;width:44px;height:44px;font-size:18px}.fl .fl-tl h3{font-size:25px}.fl .fl-pessoa{flex-direction:column;padding:24px}.fl .fl-fim{padding:48px 24px}}
+@media (prefers-reduced-motion:reduce){.fl-js .fl-r{opacity:1;transform:none;transition:none}.fl .fl-frase,.fl .fl-dot,.fl-sticky,.fl .fl-tl-bar{transition:none}}
+</style>
+<div class="fl">
+<section class="em-wrap" style="padding-top:40px;padding-bottom:80px">
+<p class="em-crumb" style="font-size:14px;color:#4E5C5A"><a href="https://essencialmentepsi.com/">Início</a> · <a href="https://essencialmentepsi.com/#grupos">Grupos</a> · Florescer</p>
+<div class="fl-hero" style="margin-top:40px">
+<div>
+<p class="em-eyebrow">Programa terapêutico em grupo · Lançamento em breve</p>
+<h1 class="em-serif">Florescer: <em style="color:#1E4D4E">uma jornada de volta para si</em></h1>
+<p class="em-muted" style="margin-top:24px;max-width:640px;font-size:19px">Oito encontros online para mulheres que vivem no limite, entre o trabalho, a família e as expectativas dos outros. Um espaço para reconhecer a sobrecarga, a ansiedade e a culpa, aprender a pôr limites e voltar a cuidar de si.</p>
+<ul class="fl-chips"><li>8 encontros de 90 min</li><li>Online, por videochamada</li><li>Quartas · 20h Lisboa / 17h Brasília</li><li>Grupo de 6 a 8 mulheres</li><li>Duas psicólogas</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px"><a class="em-btn em-btn-dark" href="https://wa.me/351918398277?text=Ol%C3%A1!%20Quero%20ser%20avisada%20do%20lan%C3%A7amento%20do%20Florescer.">Quero ser avisada</a><a class="em-btn em-btn-line" href="#percurso">Ver o percurso</a></div>
+</div>
+<div class="fl-edicao fl-r">
+<p class="fl-k">Primeira edição</p>
+<p class="fl-big">13 de janeiro a 10 de março de 2027</p>
+<div class="fl-cal"><span><b>13</b>jan</span><span><b>20</b>jan</span><span><b>27</b>jan</span><span><b>3</b>fev</span><span><b>17</b>fev</span><span><b>24</b>fev</span><span><b>3</b>mar</span><span><b>10</b>mar</span></div>
+<div class="fl-duo"><img src="https://essencialmentepsi.com/wp-content/uploads/2026/12/herica-melo-psicologa-hd.jpg" alt="" width="44" height="44"><img src="https://essencialmentepsi.com/wp-content/uploads/2026/12/sara-castro-psicologa-hd.jpg" alt="" width="44" height="44"><span>Com Hérica Melo e Sara Càsttro</span></div>
+</div>
+</div>
+</section>
+<section style="background:#1E4D4E">
+<div class="em-wrap" style="padding-top:64px;padding-bottom:64px">
+<p class="em-serif fl-r" style="color:#F7F5F0;font-size:34px;line-height:1.25;max-width:820px;font-style:italic">“Você não precisa esperar chegar à exaustão para reconhecer que também merece cuidado.”</p>
+</div>
+</section>
+<section class="em-wrap" style="padding-top:96px;padding-bottom:40px">
+<p class="em-eyebrow">Para quem é</p>
+<h2 class="em-serif">Reconhece-se nalguma destas frases?</h2>
+<p class="em-muted" style="margin-top:12px;max-width:640px">O Florescer é para mulheres a partir dos 18 anos, em Portugal, no Brasil ou noutro país.</p>
+<div class="fl-grid"><p class="fl-frase fl-r">Sinto que tenho de dar conta de tudo e de todos.</p><p class="fl-frase fl-r">A minha cabeça não para, mesmo quando o dia acaba.</p><p class="fl-frase fl-r">Nunca sinto que fiz o suficiente.</p><p class="fl-frase fl-r">Sinto culpa quando descanso ou penso em mim.</p><p class="fl-frase fl-r">Custa-me dizer não.</p><p class="fl-frase fl-r">Deixei o sono, o corpo e o lazer para depois.</p></div>
+</section>
+<section class="em-wrap" style="padding-top:72px;padding-bottom:96px">
+<div style="display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 320px;min-width:0"><p class="em-eyebrow">O que pode levar</p><h2 class="em-serif">Oito semanas depois</h2><p class="em-muted" style="margin-top:14px">Cada encontro termina com uma pequena prática para a semana, para que o que se trabalha no grupo chegue ao seu dia a dia.</p></div>
+<div style="flex:1.4 1 420px;min-width:0"><div class="fl-leva fl-r"><i>✓</i><span>Mais consciência das suas necessidades emocionais.</span></div><div class="fl-leva fl-r"><i>✓</i><span>Estratégias para lidar com a ansiedade e a sobrecarga.</span></div><div class="fl-leva fl-r"><i>✓</i><span>Uma relação mais gentil consigo e menos autocobrança.</span></div><div class="fl-leva fl-r"><i>✓</i><span>Formas concretas de pôr limites sem culpa.</span></div><div class="fl-leva fl-r"><i>✓</i><span>Um plano de autocuidado possível, à medida da sua vida.</span></div><div class="fl-leva fl-r"><i>✓</i><span>Mais clareza sobre o que é importante para si.</span></div></div>
+</div>
+</section>
+<section id="percurso" style="background:#FFFFFF;border-top:1px solid #E3E0D7;border-bottom:1px solid #E3E0D7;scroll-margin-top:80px">
+<div class="em-wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 300px;min-width:0"><div style="position:sticky;top:120px"><p class="em-eyebrow">O percurso</p><h2 class="em-serif">Oito encontros, um tema de cada vez</h2><p class="em-muted" style="margin-top:14px">Do peso da sobrecarga até ao reencontro com o que lhe faz sentido. Às quartas-feiras, às 20h de Lisboa (17h de Brasília).</p></div></div>
+<div style="flex:1.4 1 420px;min-width:0">
+<ol class="fl-tl"><span class="fl-tl-bar" aria-hidden="true"></span>
+<li class="fl-r"><span class="fl-dot">01</span><p class="fl-dt">13 de janeiro</p><h3>Sobrecarga emocional</h3><p class="fl-q">quando tudo depende de mim</p></li>
+<li class="fl-r"><span class="fl-dot">02</span><p class="fl-dt">20 de janeiro</p><h3>Ansiedade</h3><p class="fl-q">a minha mente não consegue parar</p></li>
+<li class="fl-r"><span class="fl-dot">03</span><p class="fl-dt">27 de janeiro</p><h3>Autocobrança e perfeccionismo</h3><p class="fl-q">nunca sou boa o suficiente</p></li>
+<li class="fl-r"><span class="fl-dot">04</span><p class="fl-dt">3 de fevereiro</p><h3>Culpa</h3><p class="fl-q">quem cuida de mim?</p></li>
+<li class="fl-r"><span class="fl-dot">05</span><p class="fl-dt">17 de fevereiro</p><h3>Autoestima e identidade</h3><p class="fl-q">onde foi parar a mulher que sou?</p></li>
+<li class="fl-r"><span class="fl-dot">06</span><p class="fl-dt">24 de fevereiro</p><h3>Limites</h3><p class="fl-q">aprender a dizer não sem culpa</p></li>
+<li class="fl-r"><span class="fl-dot">07</span><p class="fl-dt">3 de março</p><h3>Autocuidado</h3><p class="fl-q">a minha saúde também precisa de atenção</p></li>
+<li class="fl-r"><span class="fl-dot">08</span><p class="fl-dt">10 de março</p><h3>Propósito</h3><p class="fl-q">eu quero voltar a florescer</p></li>
+</ol>
+</div>
+</div>
+</section>
+<section class="em-wrap" style="padding-top:96px;padding-bottom:88px">
+<p class="em-eyebrow">Como é cada encontro</p>
+<h2 class="em-serif">90 minutos, com tempo para tudo</h2>
+<p class="em-muted" style="margin-top:12px;max-width:680px">Uma abordagem com base na Terapia Cognitivo-Comportamental, com práticas de respiração, atenção plena e autocompaixão. Cada mulher partilha só o que quiser.</p>
+<div class="fl-enc fl-r" aria-hidden="true"><span style="flex:10;background:#BFD0C2"></span><span style="flex:20;background:#5F806A"></span><span style="flex:30;background:#1E4D4E"></span><span style="flex:20;background:#5F806A"></span><span style="flex:10;background:#BFD0C2"></span></div>
+<div class="fl-encl"><div class="fl-r" style="--c:#BFD0C2"><b>10 min</b><p class="em-muted" style="font-size:15px">Acolhimento e check-in emocional</p></div><div class="fl-r" style="--c:#5F806A"><b>20 min</b><p class="em-muted" style="font-size:15px">O tema da semana, explicado de forma simples</p></div><div class="fl-r" style="--c:#1E4D4E"><b>30 min</b><p class="em-muted" style="font-size:15px">Um exercício prático</p></div><div class="fl-r" style="--c:#5F806A"><b>20 min</b><p class="em-muted" style="font-size:15px">Partilha em grupo</p></div><div class="fl-r" style="--c:#BFD0C2"><b>10 min</b><p class="em-muted" style="font-size:15px">Síntese e uma pequena prática para a semana</p></div></div>
+</section>
+<section id="como-entrar" style="background:#E4EBE3;scroll-margin-top:80px">
+<div class="em-wrap" style="padding-top:88px;padding-bottom:88px">
+<p class="em-eyebrow">Como entrar</p>
+<h2 class="em-serif">Quatro passos, sem pressa</h2>
+<div class="fl-passos"><div class="fl-passo fl-r"><h3>Deixe o seu contacto</h3><p>Avisamos assim que a pré-inscrição abrir.</p><small>Agora</small></div><div class="fl-passo fl-r"><h3>Conversa inicial gratuita</h3><p>20 a 30 minutos online, para nos conhecermos e percebermos se o grupo é o mais indicado para si.</p><small>4 a 9 de janeiro</small></div><div class="fl-passo fl-r"><h3>Confirmação da vaga</h3><p>Recebe as datas, as condições e o termo de participação.</p><small>Até 11 de janeiro</small></div><div class="fl-passo fl-r"><h3>Primeiro encontro</h3><p>Começamos juntas, num grupo pequeno e fechado.</p><small>13 de janeiro</small></div></div>
+</div>
+</section>
+<section style="padding-top:88px;padding-bottom:88px">
+<div class="em-wrap">
+<p class="em-eyebrow">Quem conduz</p>
+<h2 class="em-serif">Duas psicólogas, em todos os encontros</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:32px"><div class="fl-pessoa fl-r"><img src="https://essencialmentepsi.com/wp-content/uploads/2026/12/herica-melo-psicologa-hd.jpg" alt="Hérica Melo, psicóloga" width="120" height="120" style="object-position:center 20%"><div style="min-width:0"><p class="em-serif" style="font-size:28px;margin:0">Hérica Melo</p><p class="em-muted" style="margin-top:6px">Psicóloga há 18 anos, doutorada em Psicologia, com especialização em Terapia Cognitivo-Comportamental. OPP 029584 · CRP 21/00803.</p></div></div><div class="fl-pessoa fl-r"><img src="https://essencialmentepsi.com/wp-content/uploads/2026/12/sara-castro-psicologa-hd.jpg" alt="Sara Càsttro, psicóloga" width="120" height="120"><div style="min-width:0"><p class="em-serif" style="font-size:28px;margin:0">Sara Càsttro</p><p class="em-muted" style="margin-top:6px">Psicóloga há 17 anos, mestra em Saúde e Comunidade, com especialização em Saúde Mental e Neuropsicologia. Formação em psicanálise. CRP 21/01181.</p></div></div></div>
+</div>
+</section>
+<section class="em-wrap" style="padding-top:24px;padding-bottom:88px">
+<div style="display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 300px;min-width:0"><p class="em-eyebrow">Perguntas frequentes</p><h2 class="em-serif">Antes de decidir</h2><p class="em-muted" style="margin-top:14px">Ficou alguma dúvida? Fale connosco pelo <a href="https://wa.me/351918398277" style="color:#1E4D4E;font-weight:600">WhatsApp</a>.</p></div>
+<div class="fl-faq" style="flex:1.4 1 420px;min-width:0;border-top:1px solid #D8D4C9">
+<details><summary>Quando começa?</summary><p>A primeira edição está prevista para 13 de janeiro de 2027, com encontros às quartas-feiras, às 20h de Lisboa (17h de Brasília), até 10 de março. Quem deixar o contacto é avisada em primeiro lugar.</p></details>
+<details><summary>É psicoterapia?</summary><p>É um programa terapêutico em grupo, conduzido por psicólogas, com um tema definido para cada encontro. Não substitui o acompanhamento individual quando este é necessário.</p></details>
+<details><summary>Tenho de falar nos encontros?</summary><p>Cada pessoa partilha só o que quiser. O que se diz no grupo fica no grupo.</p></details>
+<details><summary>Os encontros são gravados?</summary><p>Não. Os encontros são ao vivo, numa sala online privada, e não ficam gravados, para proteger a privacidade de todas.</p></details>
+<details><summary>Posso participar do Brasil ou de outro país?</summary><p>Sim. Os encontros são online e o horário foi pensado para Portugal e para o Brasil: 20h em Lisboa, 17h em Brasília.</p></details>
+<details><summary>Quanto custa?</summary><p>O valor e as condições são apresentados na conversa inicial, que é gratuita e sem compromisso.</p></details>
+<details><summary>E se eu precisar de mais apoio?</summary><p>A conversa inicial serve também para isso. Se o grupo não for o mais indicado neste momento, propomos outra forma de acompanhamento.</p></details>
+</div>
+</div>
+</section>
+<section class="em-wrap" style="padding-bottom:88px">
+<div class="fl-fim fl-r" id="fl-fim">
+<p class="em-serif" style="font-size:40px;line-height:1.15;position:relative;color:#F7F5F0">Também merece ser cuidada.</p>
+<p style="margin:14px auto 28px;max-width:520px;color:#DDE6DE;position:relative">Deixe o seu contacto e avisamos assim que a pré-inscrição para o Florescer abrir.</p>
+<a class="em-btn" href="https://wa.me/351918398277?text=Ol%C3%A1!%20Quero%20ser%20avisada%20do%20lan%C3%A7amento%20do%20Florescer.">Quero ser avisada</a>
+</div>
+</section>
+<section class="em-wrap" style="padding-bottom:96px">
+<p class="em-eyebrow">Também na EssencialMente</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px"><a href="https://essencialmentepsi.com/ler-para-cuidar/" class="em-card" style="display:block;padding:24px;color:#1D2B2B"><span class="em-serif" style="display:block;font-size:24px;line-height:1.2">Ler para cuidar</span><span style="display:block;margin-top:10px;font-weight:600;color:#1E4D4E;font-size:15px">Grupo de leitura e reflexão →</span></a><a href="https://essencialmentepsi.com/ansiedade-autoestima-e-relacoes/" class="em-card" style="display:block;padding:24px;color:#1D2B2B"><span class="em-serif" style="display:block;font-size:24px;line-height:1.2">Ansiedade e emoções</span><span style="display:block;margin-top:10px;font-weight:600;color:#1E4D4E;font-size:15px">Consultas individuais →</span></a><a href="https://essencialmentepsi.com/mapa-do-bem-estar/" class="em-card" style="display:block;padding:24px;color:#1D2B2B"><span class="em-serif" style="display:block;font-size:24px;line-height:1.2">Check-up emocional</span><span style="display:block;margin-top:10px;font-weight:600;color:#1E4D4E;font-size:15px">2 minutos →</span></a></div>
+</section>
+</div>
+<a class="fl-sticky" id="fl-sticky" href="https://wa.me/351918398277?text=Ol%C3%A1!%20Quero%20ser%20avisada%20do%20lan%C3%A7amento%20do%20Florescer.">Quero ser avisada</a>
+<script>
+(function(){
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement;
+var els=[].slice.call(document.querySelectorAll('.fl-r'));
+if(!rm){if('IntersectionObserver' in window){root.classList.add('fl-js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fl-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el,i){el.style.transitionDelay=((i%3)*80)+'ms';io.observe(el);});}}
+var tl=document.querySelector('.fl-tl');var bar=document.querySelector('.fl-tl-bar');var items=[].slice.call(document.querySelectorAll('.fl-tl li'));
+var st=document.getElementById('fl-sticky');var fim=document.getElementById('fl-fim');var hero=document.querySelector('.fl-hero');
+function tick(){var vh=window.innerHeight;
+if(tl){var r=tl.getBoundingClientRect();var p=(vh*0.6-r.top)/r.height;p=Math.max(0,Math.min(1,p));bar.style.height=(p*(r.height-16))+'px';items.forEach(function(li){var t=li.getBoundingClientRect().top;if(vh*0.6-t>0){li.classList.add('fl-on');}else{li.classList.remove('fl-on');}});}
+if(st){var hb=hero.getBoundingClientRect().bottom;var ft=fim.getBoundingClientRect().top;var show=false;if(0>hb){show=true;}if(vh>ft){show=false;}if(show){st.classList.add('fl-show');}else{st.classList.remove('fl-show');}}}
+window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+})();
+</script>
